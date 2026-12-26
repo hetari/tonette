@@ -21,6 +21,7 @@ import { Entry } from "@/components/text";
 import { groups } from "@/lib/controls";
 import { downloads, stars } from "@/lib/counts";
 import { exampleGroups } from "@/lib/examples";
+import { sets } from "@/lib/library";
 import { mixControls } from "@/lib/set";
 
 /** What the contents menu lists. */
@@ -64,9 +65,9 @@ export default async function Home() {
                 Design UI sound effects for your website or app. Press anything
                 below to hear it and change it, and the others move with it, so
                 they stay one set. Then install it, and tune the sounds in your
-                own app, on localhost. There are no audio files: every sound is
-                made by code as it plays. Or hear them on CDs, bricks and
-                marbles in the{" "}
+                own app, on localhost. The ones it comes with need no audio
+                files: they’re made by code as they play. Or hear them on CDs,
+                bricks and marbles in the{" "}
                 <Link href="/playground" className={textLinkClass}>
                   playground
                 </Link>
@@ -113,7 +114,12 @@ export default async function Home() {
               <p className="text-body text-pretty">
                 A preset gives all of them its character, and the sliders move
                 each from where it is, so they change together and still differ.
-                They stay within what’s comfortable to hear.
+                They stay within what’s comfortable to hear. The list has all{" "}
+                {sets.length} presets of the{" "}
+                <Link href="/library" className={textLinkClass}>
+                  library
+                </Link>
+                , such as a piano and a typewriter. Point at one to hear it.
               </p>
               <dl className="flex flex-col gap-2 text-body">
                 {mixControls.map(({ key, label, about }) => (
@@ -158,7 +164,7 @@ export default async function Home() {
             ))}
           </section>
 
-          <SiteFooter menu="crowded" />
+          <SiteFooter />
         </div>
       </main>
       <Panel />

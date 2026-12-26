@@ -61,17 +61,23 @@ export function savingNow(now: boolean) {
   } catch {}
 }
 
+export interface Can {
+  saves: boolean;
+  /** Where it gets the library's presets from, if it can put one in the app. */
+  library?: string;
+}
+
 /**
- * Whether it can save as well. One from before that keeps running until the
- * dev server is started again, even when the panel is a newer one by now.
+ * What it can do. One from before that keeps running until the dev server is
+ * started again, even when the panel is a newer one by now.
  */
-export async function canSave() {
-  if (!hasHelper()) return false;
-  try {
-    return !!(await (await fetch(address()!)).json()).saves;
-  } catch {
-    return false;
-  }
+export async function whatItCan(): Promise<Can> {
+  if (hasHelper())
+    try {
+      const { saves, library } = await (await fetch(address()!)).json();
+      return { saves: !!saves, library };
+    } catch {}
+  return { saves: false };
 }
 
 export async function saveWith(save: SaveRequest): Promise<SaveAnswer> {

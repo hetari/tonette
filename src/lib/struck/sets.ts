@@ -3,7 +3,7 @@ import { isReal, type Sound } from "../engine";
 import { levelOf, limits, outline } from "../limits";
 import type { Sounds } from "../match";
 import { setFrom } from "../set";
-import { presets, soundIds, type SoundId } from "../sounds";
+import { originals, presets, soundIds, type SoundId } from "../sounds";
 import type { MaterialId } from "./objects";
 
 // The sets that sound like something real. Each sound of one has the settings
@@ -59,10 +59,14 @@ function named(sound: Sound, material: MaterialId, id: SoundId): Sound {
   return { ...sound, volume, real: nameOf(material, id) };
 }
 
+/** What it all starts from, for an app that has something else by now. */
+export const ORIGINAL: PresetName = "Original";
+
 const made = new Map<string, Sounds>();
 /** All the sounds of a preset or a real set, or nothing if there's none. */
 export function setNamed(name: string | undefined): Sounds | undefined {
   if (!name) return undefined;
+  if (name === ORIGINAL) return originals;
   const before = made.get(name);
   if (before) return before;
   const real = sets.find((set) => set.name === name);

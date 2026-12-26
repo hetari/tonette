@@ -1,10 +1,12 @@
-import type { Changes } from "@/lib/changes";
+import type { Changes, FilePreset } from "@/lib/changes";
 import { listen, type Options } from "../toolbar/listen";
 import type { mount as Mount } from "../toolbar/panel";
 import type { SoundSet } from "../toolbar/sounds";
 import { give } from "./give";
 
 export interface StartOptions extends Options {
+  /** A preset of the library, as `npx tonette add` puts it in the app. */
+  preset?: FilePreset;
   /** The sounds that differ, and any under a name of your own. */
   sounds?: SoundSet;
   /** What's changed about the sounds, as the panel says it. */
@@ -18,7 +20,7 @@ let stop: (() => void) | undefined;
  * and is left out where nobody works on the app.
  */
 export function begin(
-  { sounds, changes, links, typing, hover }: StartOptions,
+  { preset, sounds, changes, links, typing, hover }: StartOptions,
   panel?: () => Promise<{ mount: typeof Mount }>,
 ) {
   // An app can be drawn on a server first.
@@ -28,9 +30,10 @@ export function begin(
   let gone = false;
   let remove: (() => void) | undefined;
   const deaf = listen({ links, typing, hover });
-  const given = give({ sounds, changes });
+  const given = give({ preset, sounds, changes });
   void panel?.().then(({ mount }) => {
-    if (!gone) remove = mount({ sounds, changes, hover }, { links, typing });
+    if (!gone)
+      remove = mount({ preset, sounds, changes, hover }, { links, typing });
   });
   const mine = () => {
     if (gone) return;

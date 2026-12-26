@@ -1,4 +1,5 @@
-import { isReal, unnamed, type Sound } from "./engine";
+import { madeFrom } from "./changes";
+import { isReal, type Sound } from "./engine";
 import type { Sounds } from "./match";
 import type { Place } from "./saving";
 import { applyEditsTo, withValues, type Edits } from "./set";
@@ -151,10 +152,10 @@ export const isOutcome = ({ from, where }: Part) =>
 
 /** What a part plays. */
 export const partSound = (sounds: Sounds, part: Part): Sound =>
-  unnamed({
-    ...applyEditsTo(sounds[part.from ?? "tap"], part.edits),
-    ...part.detached,
-  });
+  madeFrom(
+    applyEditsTo(sounds[part.from ?? "tap"], part.edits),
+    part.detached ?? {},
+  );
 
 /** A sound someone's code has under a name of its own, as a part. */
 export function partFrom(name: string, sound: Sound, sounds: Sounds): Part {
@@ -166,6 +167,16 @@ export function partFrom(name: string, sound: Sound, sounds: Sounds): Part {
     alike(id) > alike(best) ? id : best,
   );
   return { label: titled(name), from, ...howItDiffers(sounds[from], sound) };
+}
+
+export function difference(from: Sound, to: Sound): Partial<Sound> {
+  const keys = (Object.keys(to) as (keyof Sound)[]).filter(
+    (key) => from[key] !== to[key],
+  );
+  return {
+    ...Object.fromEntries(keys.map((key) => [key, to[key]])),
+    ...(isReal(from) && !to.real && { real: "none" }),
+  };
 }
 
 /** What makes one sound into another, exactly. */

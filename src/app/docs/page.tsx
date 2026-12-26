@@ -5,6 +5,7 @@ import { OutsideLink, textLinkClass } from "@/components/outside-link";
 import type { Section } from "@/components/section-nav";
 import { Code, CodeBlock, Entry, New, TextSection } from "@/components/text";
 import { TextPage } from "@/components/text-page";
+import { sets } from "@/lib/library";
 import { pageMetadata } from "@/lib/page-metadata";
 import { guides, site } from "@/lib/site";
 
@@ -40,6 +41,7 @@ const sections = [
       { id: "play", title: "Play a sound" },
       { id: "one-thing", title: "Give one thing its sound" },
       { id: "change-the-set", title: "Change the set" },
+      { id: "a-preset", title: "A preset from the library" },
       { id: "mute", title: "Let people mute it" },
       { id: "without-react", title: "Without React" },
     ],
@@ -277,6 +279,33 @@ export default function Docs() {
             </CodeBlock>
           </Part>
           <Part
+            id="a-preset"
+            about={
+              <>
+                The{" "}
+                <Link href="/library" className={textLinkClass}>
+                  library
+                </Link>{" "}
+                has {sets.length} presets, like a piano, a typewriter and water.
+                One command puts one in your app and turns it on, and the panel
+                tunes it like any other.
+              </>
+            }
+          >
+            <CodeBlock>
+              <New>npx tonette@latest add upright</New>
+            </CodeBlock>
+            <p className="text-body text-pretty">
+              Where it can’t be certain, it changes nothing in your code and
+              says which lines to add.{" "}
+              <OutsideLink
+                href={`${guide("using-the-sounds")}#a-preset-from-the-library`}
+              >
+                More about presets
+              </OutsideLink>
+            </p>
+          </Part>
+          <Part
             id="mute"
             about="Not everyone wants sounds, so put this in your app’s settings. It’s a switch and a volume slider, and remembers what they choose."
           >
@@ -309,7 +338,7 @@ export default function Docs() {
         <div className="flex flex-col gap-10">
           <Part
             id="production"
-            about="There’s nothing to switch off. Your production build keeps the sounds, about 11 KB zipped, and leaves the panel out."
+            about="There’s nothing to switch off. Your production build keeps the sounds, about 12 KB zipped, and leaves the panel out."
           />
           <Part
             id="update"

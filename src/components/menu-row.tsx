@@ -181,7 +181,7 @@ export function MenuRow({
             }}
             onClick={() => choose(i, false)}
             className={cn(
-              "flex h-8 cursor-pointer items-center justify-between rounded-full pr-2 pl-3 text-xs text-foreground select-none pointer-coarse:h-10",
+              "flex h-8 cursor-pointer items-center justify-between rounded-2xl pr-2 pl-3 text-xs text-foreground select-none pointer-coarse:h-10",
               i === at && "bg-fill",
             )}
           >

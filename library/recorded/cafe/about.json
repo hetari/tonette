@@ -1,0 +1,259 @@
+{
+ "spoon-1": {
+  "hit": 8,
+  "loud": -16.7
+ },
+ "spoon-2": {
+  "hit": 18,
+  "loud": -13
+ },
+ "spoon-3": {
+  "hit": 12,
+  "loud": -13.1
+ },
+ "spoon-4": {
+  "hit": 8,
+  "loud": -16.2
+ },
+ "spoon-5": {
+  "hit": 12,
+  "loud": -13.2
+ },
+ "spoon-6": {
+  "hit": 8,
+  "loud": -13.2
+ },
+ "spoon-7": {
+  "hit": 8,
+  "loud": -15.6
+ },
+ "spoon-8": {
+  "hit": 8,
+  "loud": -18
+ },
+ "clink-1": {
+  "hit": 8,
+  "loud": -15.5
+ },
+ "clink-2": {
+  "hit": 8,
+  "loud": -17.5
+ },
+ "clink-3": {
+  "hit": 8,
+  "loud": -18
+ },
+ "clink-4": {
+  "hit": 6,
+  "loud": -16.1
+ },
+ "clink-5": {
+  "hit": 6,
+  "loud": -15.5
+ },
+ "cup-1": {
+  "hit": 8,
+  "loud": -13.6
+ },
+ "cup-2": {
+  "hit": 10,
+  "loud": -16.6
+ },
+ "cup-3": {
+  "hit": 8,
+  "loud": -16.4
+ },
+ "cup-4": {
+  "hit": 10,
+  "loud": -16.4
+ },
+ "cup-5": {
+  "hit": 8,
+  "loud": -10.6
+ },
+ "saucer-1": {
+  "hit": 8,
+  "loud": -14.4
+ },
+ "saucer-2": {
+  "hit": 10,
+  "loud": -6.8
+ },
+ "saucer-3": {
+  "hit": 8,
+  "loud": -13.9
+ },
+ "saucer-4": {
+  "hit": 12,
+  "loud": -10.4
+ },
+ "lid-1": {
+  "hit": 12,
+  "loud": -10.8
+ },
+ "lid-2": {
+  "hit": 12,
+  "loud": -8
+ },
+ "tap-1": {
+  "hit": 8,
+  "loud": -17.2
+ },
+ "tap-2": {
+  "hit": 8,
+  "loud": -14.4
+ },
+ "tap-3": {
+  "hit": 8,
+  "loud": -9.2
+ },
+ "jar-1": {
+  "hit": 16,
+  "loud": -18.9
+ },
+ "jar-2": {
+  "hit": 18,
+  "loud": -20.7
+ },
+ "jar-3": {
+  "hit": 16,
+  "loud": -17.6
+ },
+ "jar-4": {
+  "hit": 20,
+  "loud": -19.1
+ },
+ "jar-5": {
+  "hit": 10,
+  "loud": -15.8
+ },
+ "glass-1": {
+  "hit": 0,
+  "loud": -10,
+  "hz": 313.29
+ },
+ "glass-2": {
+  "hit": 0,
+  "loud": -9.8,
+  "hz": 370.85
+ },
+ "glass-3": {
+  "hit": 0,
+  "loud": -10.3,
+  "hz": 392.9
+ },
+ "glass-4": {
+  "hit": 0,
+  "loud": -10.8,
+  "hz": 467.24
+ },
+ "glass-5": {
+  "hit": 0,
+  "loud": -10.8,
+  "hz": 495.03
+ },
+ "glass-6": {
+  "hit": 0,
+  "loud": -10.8,
+  "hz": 630.94
+ },
+ "glass-7": {
+  "hit": 0,
+  "loud": -12.2,
+  "hz": 746.86
+ },
+ "glass-8": {
+  "hit": 0,
+  "loud": -14.2,
+  "hz": 836.39
+ },
+ "glass-9": {
+  "hit": 0,
+  "loud": -11.2,
+  "hz": 886.12
+ },
+ "glass-10": {
+  "hit": 0,
+  "loud": -9.8,
+  "hz": 1048.92
+ },
+ "glass-11": {
+  "hit": 0,
+  "loud": -9.8,
+  "hz": 1177.38
+ },
+ "glass-12": {
+  "hit": 0,
+  "loud": -9.7,
+  "hz": 1393.69
+ },
+ "steam-1": {
+  "hit": 5,
+  "loud": -8.5
+ },
+ "steam-2": {
+  "hit": 5,
+  "loud": -8.4
+ },
+ "pour-1": {
+  "hit": 5,
+  "loud": -13.6
+ },
+ "pour-2": {
+  "hit": 5,
+  "loud": -18.2
+ },
+ "grind-1": {
+  "hit": 5,
+  "loud": -16.4
+ },
+ "grind-2": {
+  "hit": 5,
+  "loud": -15.3
+ },
+ "knock-1": {
+  "hit": 118,
+  "loud": -17.5
+ },
+ "stir-1": {
+  "hit": 12,
+  "loud": -7.5
+ },
+ "cutlery-1": {
+  "hit": 10,
+  "loud": -12.4
+ },
+ "cutlery-2": {
+  "hit": 2,
+  "loud": -14.7
+ },
+ "cutlery-3": {
+  "hit": 4,
+  "loud": -12.6
+ },
+ "bag-1": {
+  "hit": 5,
+  "loud": -17.4
+ },
+ "bag-2": {
+  "hit": 5,
+  "loud": -19
+ },
+ "fizz-1": {
+  "hit": 5,
+  "loud": -8.9
+ },
+ "bell-1": {
+  "hit": 40,
+  "loud": -9.9,
+  "hz": 2311.56
+ },
+ "till-1": {
+  "hit": 48,
+  "loud": -11.9
+ },
+ "door-1": {
+  "hit": 5,
+  "loud": -5.5
+ }
+}

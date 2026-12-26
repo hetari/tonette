@@ -26,7 +26,7 @@ export default function Colophon() {
         </>
       }
     >
-      <LinkPreviews>
+      <LinkPreviews className="flex flex-col gap-14">
         <dl className="flex flex-col gap-3.5 text-body">
           <Entry label="Made by">
             <To href="https://x.com/maybepratik" preview="pratik">

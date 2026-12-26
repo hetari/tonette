@@ -1,89 +1,107 @@
+import Link from "next/link";
 import { buttonClass } from "@/components/button";
 import { IconCupHot } from "@/components/icons";
 import { Links } from "@/components/links";
-import { author, links, morePages, pages, supportUrl } from "@/lib/site";
+import { LinkPreviews } from "@/components/previews/link-previews";
+import { author, links, morePages, pages, site, supportUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+const groups = [
+  { name: "Product", links: pages },
+  {
+    name: "Resources",
+    links: [...morePages, { label: "llms.txt", href: "/llms.txt" }],
+  },
+  { name: "Connect", links },
+];
+
+/** The logo, as in the browser tab (`icon.svg`). */
+function Logo() {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className="size-5">
+      <path
+        fillRule="evenodd"
+        d="M2 1.5a1.5 1.5 0 0 1 3 0V2a2 2 0 0 0 4 0v-.5a1.5 1.5 0 0 1 3 0V2a2 2 0 0 0 2 2h.5a1.5 1.5 0 0 1 0 3H14a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h.5a1.5 1.5 0 0 1 0 3H7a5 5 0 0 1-5-5V7.5a.5.5 0 0 0-.5-.5 1.5 1.5 0 0 1 0-3 .5.5 0 0 0 .5-.5ZM5 9a2 2 0 0 1 4 0v2a2 2 0 0 1-4 0Z"
+      />
+    </svg>
+  );
+}
+
 /**
- * The end of a page: the other pages, where else to find this, who made it and
- * how to thank them. On a phone the links are three columns, a kind each, and
- * the last one starts where the button under it does.
+ * The end of every page, the same on all of them: what this is, every page in
+ * three groups, and who made it. It's one grid, so the button at the end starts
+ * where the last group does. A wide page has what this is beside the groups.
  */
-export function SiteFooter({
-  menu,
-}: {
-  /**
-   * The page's contents menu, if it has one. The footer then leaves out the
-   * pages that menu has. A crowded one, the home page's, has them only in a
-   * high enough window.
-   */
-  menu?: "roomy" | "crowded";
-}) {
-  const crowded = menu === "crowded";
+export function SiteFooter({ wide = false }: { wide?: boolean }) {
   return (
     <footer
       className={cn(
-        "grid grid-cols-3 items-center gap-y-6 border-t pt-4 text-[13px]/[1.5] min-[22rem]:grid-cols-[1fr_1fr_auto] sm:flex sm:justify-between sm:gap-x-8 sm:gap-y-3",
-        !crowded && "sm:flex-wrap",
+        "grid grid-cols-3 gap-x-4 gap-y-10 border-t pt-10 text-[13px]/[1.5] min-[22rem]:grid-cols-[1fr_1fr_auto]",
+        wide && "md:grid-cols-[1fr_auto_auto_auto] md:gap-x-20 md:gap-y-16",
       )}
     >
       <div
         className={cn(
-          "contents sm:flex sm:flex-wrap sm:gap-x-5",
-          !crowded && "sm:order-last sm:w-full",
+          "col-span-full flex flex-col items-start gap-3",
+          wide && "md:col-span-1",
         )}
       >
-        <Links
-          links={pages}
-          className={cn(
-            // A row of their own on a wider screen.
-            "flex-col self-start sm:w-full sm:flex-row sm:gap-x-5",
-            menu === "roomy" && "nav:hidden",
-            crowded && "tall:hidden",
-          )}
-        />
-        <Links
-          links={[...morePages, { label: "llms.txt", href: "/llms.txt" }]}
-          className="flex-col self-start sm:flex-row sm:gap-x-5"
-        />
-        <Links
-          links={links.map((link) => ({
-            ...link,
-            // The home page has it at the top.
-            className:
-              crowded && link.label === "GitHub" ? "sm:hidden" : undefined,
-          }))}
-          className="flex-col self-start sm:flex-row sm:gap-x-5"
-        />
+        <Link
+          href="/"
+          className="flex items-center gap-2 rounded-full text-sm/[1.5] font-[525]"
+        >
+          <Logo />
+          {site.name}
+        </Link>
+        <p className="text-body text-balance">
+          UI sound effects for websites and apps.
+        </p>
       </div>
-      <p
-        className={cn(
-          "text-muted-foreground min-[22rem]:col-span-2",
-          crowded && "sm:hidden",
-        )}
-      >
-        Made by{" "}
+      <nav aria-label="All pages" className="contents">
+        {groups.map(({ name, links }) => (
+          <div key={name}>
+            <p className="pb-1.5 font-[525]">{name}</p>
+            <Links links={links} label={name} className="flex-col" />
+          </div>
+        ))}
+      </nav>
+      <div className="col-span-full grid grid-cols-subgrid items-center border-t pt-5">
+        <LinkPreviews
+          only={["pratik"]}
+          className={cn(
+            "text-muted-foreground min-[22rem]:col-span-2",
+            wide && "md:col-span-3",
+          )}
+        >
+          <p className="whitespace-nowrap">
+            Made by{" "}
+            <a
+              href={author.href}
+              target="_blank"
+              rel="noreferrer"
+              data-preview="pratik"
+              className="py-2 text-foreground"
+            >
+              {author.name}
+            </a>
+          </p>
+        </LinkPreviews>
         <a
-          href={author.href}
+          href={supportUrl}
           target="_blank"
           rel="noreferrer"
-          className="py-2 text-foreground"
+          className={buttonClass(
+            "quiet",
+            cn(
+              "col-span-2 justify-self-end pl-3 min-[22rem]:col-span-1",
+              wide && "md:col-span-1",
+            ),
+          )}
         >
-          {author.name}
+          <IconCupHot size={16} />
+          Buy me a coffee
         </a>
-      </p>
-      <a
-        href={supportUrl}
-        target="_blank"
-        rel="noreferrer"
-        className={buttonClass(
-          "quiet",
-          "col-span-2 justify-self-end pl-3 min-[22rem]:col-span-1",
-        )}
-      >
-        <IconCupHot size={16} />
-        Buy me a coffee
-      </a>
+      </div>
     </footer>
   );
 }

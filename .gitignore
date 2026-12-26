@@ -13,3 +13,8 @@ next-env.d.ts
 /dist/
 /toolbar/dist/
 /toolbar/*.tgz
+/library/out/
+/public/library/*.zip
+
+# Real recordings the sounds are made from, large and fetched again when needed.
+/library/recordings/

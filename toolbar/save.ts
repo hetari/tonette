@@ -1,12 +1,24 @@
-import { hoverFrom, type Changes } from "@/lib/changes";
+import { hoverFrom, type Changes, type FilePreset } from "@/lib/changes";
 import { changedOnly, isOutcome, nameInCode } from "@/lib/parts";
 import { same } from "@/lib/saved";
-import { savedChanges, type Mark, type Reason } from "@/lib/saving";
-import { newsFor, withNews, type Panel } from "./changes";
+import {
+  movedTo,
+  savedChanges,
+  withoutPreset,
+  type Mark,
+  type Reason,
+} from "@/lib/saving";
+import {
+  newsFor,
+  withNews,
+  withPicked,
+  type Panel,
+  type Saving,
+} from "./changes";
 import { allOf, partOf, textOf } from "./find";
 import { saveWith } from "./helper";
 import { hoverHere, hoverInCode } from "./pointing";
-import { toMark, type Saving, type Todo } from "./prompt";
+import { toMark, type Todo } from "./prompt";
 
 // Has the helper in the app's dev server put what's changed in the code.
 
@@ -55,6 +67,8 @@ function markFor(
 export interface Saved {
   /** The app's `changes` now, if they're in the code. */
   changes?: Changes;
+  /** The preset of the library that came with it, and what that left. */
+  came?: { preset: FilePreset; changes: Changes };
   /** Whether anything was written, as it may have been there or be left. */
   wrote: boolean;
   /** The elements that have their sound now. */
@@ -66,17 +80,19 @@ export interface Saved {
   file?: string;
 }
 
-export async function saveAll({ given, was, now }: Saving): Promise<Saved> {
+export async function saveAll(saving: Saving): Promise<Saved> {
+  const { given, was, now, preset } = withPicked(saving);
   const news = newsFor(given, was, now);
   const wanted = toMark(now);
   const marks = wanted.map((todo) => markFor(todo, now));
   const request = {
-    given: given.changes ?? {},
+    given: saving.given.changes ?? {},
     next: withNews(given, news),
     marks: marks.filter((mark) => !!mark),
     ...(!same(hoverFrom(was), hoverFrom(now)) && {
       hover: { given: hoverFrom(was), next: hoverFrom(now) },
     }),
+    ...(preset && { preset: preset.id }),
   };
   const without = (kept: string[]) =>
     savedChanges(
@@ -88,8 +104,15 @@ export async function saveAll({ given, was, now }: Saving): Promise<Saved> {
       ...request,
       next: without(request.marks.map(({ key }) => key)),
     });
+    const came = answer.preset;
+    // Its files are the app's own by now.
+    const said = (changes: Changes) =>
+      came ? movedTo(changes, preset!.folder, came.folder) : changes;
     return {
-      changes: answer.changes ? without(answer.marks) : undefined,
+      ...(came && {
+        came: { preset: came, changes: withoutPreset(request.given) },
+      }),
+      changes: answer.changes ? said(without(answer.marks)) : undefined,
       marked: answer.marks,
       left: wanted.length - answer.marks.length,
       wrote: answer.wrote,

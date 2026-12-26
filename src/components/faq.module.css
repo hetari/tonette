@@ -1,0 +1,32 @@
+/* A question opens to the height of its answer, which slides out from under it.
+   A browser that can't do that yet opens it at once. So does the keyboard. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .item {
+      interpolate-size: allow-keywords;
+    }
+
+    .item::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        height 200ms var(--ease-drawer),
+        opacity 120ms var(--ease-out),
+        content-visibility 200ms allow-discrete;
+    }
+
+    .item[open]::details-content {
+      height: auto;
+      opacity: 1;
+      transition:
+        height 260ms var(--ease-drawer),
+        opacity 260ms var(--ease-out),
+        content-visibility 260ms allow-discrete;
+    }
+
+    .item:has(summary:focus-visible)::details-content {
+      transition: none;
+    }
+  }
+}

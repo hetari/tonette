@@ -1,19 +1,16 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { buttonClass } from "@/components/button";
+import type { ComponentProps, ReactNode } from "react";
 import { ChoiceRow } from "@/components/choice-row";
 import { MenuRow } from "@/components/menu-row";
 import { LinkButton } from "@/components/link-button";
+import { chosenIn, NOT_THERE, PresetRow } from "@/components/preset-row";
 import { SliderRow } from "@/components/slider-row";
-import { groups, type Control } from "@/lib/controls";
+import { groups, shownFor, type Control } from "@/lib/controls";
 import type { Sound } from "@/lib/engine";
-import { same } from "@/lib/saved";
 import { mixControls } from "@/lib/set";
 import { soundIds } from "@/lib/sounds";
-import { setNamed, setNames } from "@/lib/struck/sets";
 import {
-  applyPreset,
   clearEdits,
   current,
   edit,
@@ -47,7 +44,10 @@ export function Group({
   );
 }
 
-/** A quiet button beside a group's name. */
+/** A quiet button or link beside a group's name. */
+export const groupButtonClass =
+  "relative rounded-md text-xs/5 text-muted-foreground transition-colors duration-150 ease-out before:absolute before:-inset-x-2 before:-inset-y-2.5 hover:text-foreground";
+
 function GroupButton({
   title,
   onClick,
@@ -62,7 +62,7 @@ function GroupButton({
       type="button"
       title={title}
       onClick={onClick}
-      className="relative rounded-md text-xs/5 text-muted-foreground transition-colors duration-150 ease-out before:absolute before:-inset-x-2 before:-inset-y-2.5 hover:text-foreground"
+      className={groupButtonClass}
     >
       {children}
     </button>
@@ -83,45 +83,38 @@ function Row({ settled, children }: { settled: boolean; children: ReactNode }) {
   );
 }
 
-const characters = setNames.map((name) => ({ name, base: setNamed(name)! }));
-
 /** Ready-made characters, and the sliders that change every sound. */
-export function AllSounds({ settled }: { settled: boolean }) {
+export function AllSounds({
+  settled,
+  more,
+  ...presets
+}: ComponentProps<typeof PresetRow> & {
+  settled: boolean;
+  /** What else there is to do with the chosen one, by its name in the library. */
+  more?: (id: string, name: string) => ReactNode;
+}) {
   const { base, mix, edits, detached } = useStudio();
+  const chosen = chosenIn(base, presets.own);
+  const inLibrary = chosen && !NOT_THERE.includes(chosen.id);
   return (
     <>
       <Group
         name="Presets"
         action={
-          soundIds.some((id) => edits[id] || detached[id]) && (
-            <GroupButton
-              title="Links every sound again, in line with the set"
-              onClick={clearEdits}
-            >
-              Clear edits
-            </GroupButton>
-          )
+          <span className="flex gap-4">
+            {soundIds.some((id) => edits[id] || detached[id]) && (
+              <GroupButton
+                title="Links every sound again, in line with the set"
+                onClick={clearEdits}
+              >
+                Clear edits
+              </GroupButton>
+            )}
+            {inLibrary && more?.(chosen.id, chosen.name)}
+          </span>
         }
       >
-        <div className="flex flex-wrap gap-1.5">
-          {characters.map((preset) => {
-            const chosen = same(preset.base, base);
-            return (
-              <button
-                key={preset.name}
-                type="button"
-                aria-pressed={chosen}
-                onClick={() => applyPreset(preset.base, preset.name)}
-                className={buttonClass(
-                  "quiet",
-                  cn("px-3 text-xs", chosen && "bg-fill hover:bg-fill"),
-                )}
-              >
-                {preset.name}
-              </button>
-            );
-          })}
-        </div>
+        <PresetRow {...presets} />
       </Group>
       <Group
         name="Every sound"
@@ -151,7 +144,7 @@ export function AllSounds({ settled }: { settled: boolean }) {
 
 /** One setting of the panel's sound, if it does anything as the rest are. */
 export function Setting({
-  control,
+  control: usual,
   settled,
 }: {
   control: Control;
@@ -159,6 +152,7 @@ export function Setting({
 }) {
   const studio = useStudio();
   const { own, set, edits, detached, sound } = current(studio);
+  const control = shownFor(usual, sound);
   if (control.when && !control.when(sound)) return null;
   const { key } = control;
   const linked = !(detached && key in detached);

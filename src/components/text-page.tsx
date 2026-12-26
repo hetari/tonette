@@ -48,7 +48,7 @@ export function TextPage({
             <p className="text-body text-balance">{about}</p>
           </header>
           {children}
-          <SiteFooter menu="roomy" />
+          <SiteFooter />
         </div>
       </main>
     </>

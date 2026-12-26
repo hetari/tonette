@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -14,7 +15,11 @@ import { useMorph } from "@/components/morph";
 import { Collapse } from "@/components/collapse";
 import { MuteButton } from "@/components/mute-button";
 import { PanelHead } from "@/components/panel-head";
-import { AllSounds, OneSound } from "@/components/panel-settings";
+import {
+  AllSounds,
+  groupButtonClass,
+  OneSound,
+} from "@/components/panel-settings";
 import { TryNote } from "@/components/try-note";
 import { downloadWav } from "@/lib/download";
 import { exampleGroups } from "@/lib/examples";
@@ -166,7 +171,19 @@ export function Panel() {
               )}
             >
               {all ? (
-                <AllSounds settled={settled} />
+                <AllSounds
+                  settled={settled}
+                  more={(id, name) => (
+                    <Link
+                      href={`/library/${id}`}
+                      title="With the command that puts it in your app"
+                      onClick={() => track("library_open", { from: "panel" })}
+                      className={groupButtonClass}
+                    >
+                      Get {name}
+                    </Link>
+                  )}
+                />
               ) : view === "selection" ? (
                 <>
                   {selection.rows}

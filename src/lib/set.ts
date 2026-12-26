@@ -5,7 +5,7 @@ import {
   type Slider,
   type SliderControl,
 } from "./controls";
-import type { Sound } from "./engine";
+import { isFile, type Sound } from "./engine";
 import {
   levelOf,
   limits,
@@ -115,6 +115,12 @@ function transpose(
 /** The rest of what brightness does, up to `by` 1 or down to -1. */
 function brighten(sound: Sound, by: number) {
   const { metal, depth, strike } = sound;
+  if (isFile(sound)) {
+    // All there is to turn, as the rest is how the others are made.
+    const left = by > 0 ? 1 - strike : strike;
+    sound.strike = fit(slider("strike"), strike + left * by);
+    return;
+  }
   // A harder strike is what makes something brighter, if it's struck.
   const struck = sound.material !== "none";
   if (struck)
@@ -196,6 +202,8 @@ function lengthen(
   mix: Mix,
   slides: boolean,
 ) {
+  // How long a file is heard isn't in its settings, and it came in order.
+  if (isFile(sound)) return stretch(sound, mix.length, mix.room, slides);
   const { long } = levelOf(id);
   // The room decides how long the quickest ones are heard, so they allow for
   // the most it does.
@@ -222,6 +230,8 @@ function lengthen(
 
 // Up to this many decibels quieter.
 const QUIETER = 16;
+// A file is as loud as it should be already, so there's less to add.
+const LOUDER = 6;
 
 /** Louder or quieter, between what's comfortable and what can be heard. */
 function settle(
@@ -230,6 +240,11 @@ function settle(
   sound: Sound,
   loudness: number,
 ) {
+  if (isFile(sound)) {
+    const by = loudness * (loudness > 0 ? LOUDER : QUIETER);
+    const volume = fit(slider("volume"), sound.volume * 10 ** (by / 20));
+    return { ...sound, volume: Math.max(volume, 0.01) };
+  }
   const { loud } = levelOf(id);
   const now = outline(sound).loudness;
   const was = before ? outline(before).loudness : now;

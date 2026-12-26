@@ -54,7 +54,7 @@
 
 /* On the home page: room for the contents with the other pages under them, when
    its longest section is open. */
-@custom-variant tall (@media (width >= 80rem) and (height >= 47.625rem));
+@custom-variant tall (@media (width >= 80rem) and (height >= 49.25rem));
 /* There too: no room for its contents alone at their usual height. */
 @custom-variant low (@media (height < 38.875rem));
 
@@ -87,6 +87,10 @@
 @theme {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* A card with things in its corners. A corner in a corner is rounded by what
+     the outer one is, less the gap: 16px at 12px in, and 20px at 8px in. */
+  --radius-card: 28px;
 
   /* Where the panel fits beside the column, and where the contents do too. */
   --breakpoint-panel: 56rem;

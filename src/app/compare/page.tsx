@@ -1,163 +1,249 @@
-import type { ReactNode } from "react";
+import Link from "next/link";
+import { buttonClass } from "@/components/button";
+import { CompareData } from "@/components/compare-data";
 import { ComparisonTable } from "@/components/comparison-table";
-import { OutsideLink } from "@/components/outside-link";
-import { Entry } from "@/components/text";
-import { TextPage } from "@/components/text-page";
+import { Faq, Folds } from "@/components/faq";
+import type { Question } from "@/components/faq-data";
+import { OutsideLink, textLinkClass } from "@/components/outside-link";
+import { PageData } from "@/components/page-data";
+import { Code } from "@/components/text";
+import { WidePage, WideSection } from "@/components/wide-page";
+import { checked, packages, sites, versus } from "@/lib/compare";
+import { moments, sets } from "@/lib/library";
 import { pageMetadata } from "@/lib/page-metadata";
-import { repo, site } from "@/lib/site";
+import { packageName, repo, site } from "@/lib/site";
+
+// What people search for, word for word. The line under it is the answer.
+const title = "The best UI sound libraries for React and the web";
+
+// Under 160 characters, or search results cut it off.
+const description = `The best UI sound libraries for React and the web, compared: ${site.name}, UI SFX, use-sound, Howler.js, soundcn and more, by sounds, size and setup.`;
 
 export const metadata = pageMetadata({
   title: "Compare",
-  tab: "Tonette vs use-sound, Howler.js, react-sounds and soundcn: React UI Sound Libraries",
-  description: `${site.name} beside use-sound, Howler.js, react-sounds, soundcn and Cuelume: what each one comes with, how much it adds, and which one suits your app.`,
+  tab: "Best UI Sound Libraries for React and the Web, Compared",
+  description,
   path: "/compare",
 });
 
-/** When everything on this page was last looked up. */
-const CHECKED = "December 25, 2026";
-
-const sections = [
+/** What none of the others has, or not all at once. */
+const reasons = [
   {
-    id: "side-by-side",
-    title: "Side by side",
-    about: "What each one comes with, before you add to it.",
+    title: "It plays by itself",
+    text: "Add one line, and buttons, switches, tabs, menus and dialogs sound. It goes by the roles and states your HTML has already, so there’s nothing to call and nothing to mark.",
   },
   {
-    id: "which-one",
-    title: "Which one to pick",
-    about: "Each of these is good at something. Go by what you need.",
+    title: "You tune it by ear, in your app",
+    text: "While you build, a panel sits in your own app. Change a sound, hear it on the real button, and Save writes it to your code. Your production build leaves the panel out.",
   },
   {
-    id: "limits",
-    title: `What ${site.name} can’t do`,
-    about: "Better to know before you install it.",
-  },
-];
-
-/** Where each one is, and who it's for. */
-const others = [
-  {
-    name: "use-sound",
-    href: "https://github.com/joshwcomeau/use-sound",
-    pick: "You have audio files of your own, and want a small hook that plays them.",
+    title: "It can match your site",
+    text: "Give it a link, and it reads the corners, timing, spacing and lightness of the page. Then it makes a set that suits it: square corners click, round ones hum.",
   },
   {
-    name: "Howler.js",
-    href: "https://github.com/goldfire/howler.js",
-    pick: "You already have MP3 or WAV files and want a well-tested audio player that works in any framework.",
-  },
-  {
-    name: "react-sounds",
-    href: "https://github.com/e3ntity/react-sounds",
-    pick: "You want ready-made files, like rain, coins and chimes, without looking for them yourself.",
-  },
-  {
-    name: "soundcn",
-    href: "https://github.com/kapishdima/soundcn",
-    pick: "You use shadcn/ui, and want to pick from over 700 and have each one copied into your code.",
-  },
-  {
-    name: "Cuelume",
-    href: "https://github.com/danielwh2/cuelume",
-    pick: "You want a small, careful set made by code too, on the elements you mark, in any framework.",
-  },
-  {
-    name: "web-kits audio",
-    href: "https://github.com/raphaelsalaja/audio",
-    pick: "You’d rather write each sound yourself, as a short description in code.",
-  },
-  {
-    name: "Tone.js",
-    href: "https://github.com/Tonejs/Tone.js",
-    pick: "You’re making music or an instrument, not an interface.",
+    title: "The files are there too",
+    text: `Not on the web, or not using a package? The library has ${sets.length} presets of the same ${moments.length} sounds as MP3 files, and an MCP server that lets a coding agent suggest some and add them.`,
   },
 ];
 
-function Chapter({
-  of: { id, title, about },
-  children,
-}: {
-  of: (typeof sections)[number];
-  children: ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="flex flex-col gap-5"
-    >
-      <div className="flex flex-col gap-1">
-        <h2 id={`${id}-title`} className="text-title">
-          {title}
-        </h2>
-        <p className="text-body text-pretty">{about}</p>
-      </div>
-      {children}
-    </section>
-  );
-}
+const limits = [
+  {
+    title: "Recordings",
+    text: "A voice, a crowd or a song needs an audio file, and a player like Howler.js. These are sounds for an interface.",
+  },
+  {
+    title: "Native apps",
+    text: "The package runs in a browser. For iPhone, Android or a game, download the files from the library.",
+  },
+  {
+    title: "A long history",
+    text: "The first version is from December 2026. Until 1.0, a new middle number can change how something works or sounds.",
+  },
+];
+
+// Each is asked the way people search for it, and its first sentence is the
+// whole answer, as that's what a search or an assistant quotes.
+const questions: Question[] = [
+  {
+    ask: "What is the best UI sound library for React?",
+    answer: `${site.name}, if you want a whole app to sound right from one line. If you have audio files of your own, use-sound is a small hook that plays them. If you want the most ready-made cues, look at UI SFX, and if you use shadcn/ui, at soundcn or sensory-ui.`,
+  },
+  {
+    ask: "What is a good alternative to use-sound?",
+    answer: (
+      <>
+        {site.name}, if you don’t have audio files, as it comes with 44 sounds
+        and plays them without a hook in each component. If you do have files
+        and want more than a hook, use Howler.js, which use-sound is built on.{" "}
+        <Link
+          href="/guides/tonette-vs-use-sound-howler"
+          className={textLinkClass}
+        >
+          The guide
+        </Link>{" "}
+        has the code for each.
+      </>
+    ),
+  },
+  {
+    ask: "What is a good alternative to Howler.js for UI sounds?",
+    answer: (
+      <>
+        A library that brings its own sounds, such as {site.name}, UI SFX,
+        Cuelume, Foley or tiks. Howler.js plays files you find and wire up
+        yourself, which suits music and games better than clicks and toggles.{" "}
+        {site.name} works without React too, from{" "}
+        <Code>{`${packageName}/vanilla`}</Code>.
+      </>
+    ),
+  },
+  {
+    ask: "Which UI sound libraries need no audio files?",
+    answer: `${site.name}, UI SFX, sensory-ui, Cuelume, Foley and tiks. They make each sound in the browser with the Web Audio API, so there’s nothing to host or load. use-sound, Howler.js, react-sounds and soundcn play recordings.`,
+  },
+  {
+    ask: "Which of them work with Vue, Svelte or plain HTML?",
+    answer: `${site.name}, UI SFX, Howler.js, Cuelume, Foley and tiks. The rest are for React, and sensory-ui also needs Next.js and shadcn/ui.`,
+  },
+  {
+    ask: "Where can I download free UI sounds without an account?",
+    answer: (
+      <>
+        From{" "}
+        <Link href="/library" className={textLinkClass}>
+          {site.name}’s library
+        </Link>
+        , UI SFX, SND, Kenney, openfoley and Mixkit. Freesound asks you to log
+        in, and each of its sounds has a licence of its own, so check it before
+        you use one in a product.
+      </>
+    ),
+  },
+];
 
 export default function Compare() {
-  const [table, pick, limits] = sections;
   return (
-    <TextPage
-      path="/compare"
-      title="Compare Tonette to use-sound, Howler.js, react-sounds and soundcn"
-      about={`${site.name} beside other ways to give an app its sounds, and when one of those suits you better.`}
-      sections={sections.map(({ id, title }) => ({ id, title }))}
+    <WidePage
+      title={title}
+      about={
+        <>
+          {site.name} is the best pick for a whole app: one line of code adds 44
+          sounds, with no audio files. UI SFX has more cues, and{" "}
+          <span className="whitespace-nowrap">use-sound</span> and Howler.js
+          play files of your own.
+        </>
+      }
+      action={
+        <Link href="/docs" className={buttonClass("quiet")}>
+          Install {site.name}
+        </Link>
+      }
     >
-      <Chapter of={table}>
-        <ComparisonTable labelledBy={`${table.id}-title`} />
-        <div className="flex flex-col gap-4 text-body text-pretty">
-          <p>
-            Cuelume plays what you mark, and soundcn’s size and licence depend
-            on the sounds you add. Howler.js is about 7 KB for its core build.
-            Sizes are zipped, without React or audio files. {site.name} is 17 KB
-            if you change the whole set.
-          </p>
-          <p>
-            Checked on {CHECKED}. Out of date?{" "}
-            <OutsideLink href={`https://github.com/${repo}/issues/new/choose`}>
-              Say so on GitHub
-            </OutsideLink>
-            .
-          </p>
-        </div>
-      </Chapter>
+      <PageData
+        trail={[{ title: "Compare", path: "/compare" }]}
+        article={{ title, description, updated: checked.date }}
+      />
+      <CompareData />
 
-      <Chapter of={pick}>
-        <dl className="flex flex-col gap-3.5 text-body">
-          <Entry label={site.name}>
-            Your whole app should sound right from one line, and you want to
-            tune it by ear while you use it.
-          </Entry>
-          {others.map(({ name, href, pick }) => (
-            <Entry
-              key={name}
-              label={<OutsideLink href={href}>{name}</OutsideLink>}
-            >
-              {pick}
-            </Entry>
+      <WideSection
+        id="packages"
+        title="UI sound packages, side by side"
+        about={`${packages.rows.length} npm packages and registries. ${site.name} is ours.`}
+        className="pt-24"
+      >
+        <ComparisonTable of={packages} labelledBy="packages-title" />
+        <p className="mx-auto max-w-[600px] pt-8 text-center text-body text-balance">
+          Sounds are counted in one preset. Sizes are zipped, without React or
+          audio files. soundcn and{" "}
+          <span className="whitespace-nowrap">sensory-ui</span> copy code into
+          your project, so theirs vary. The code of all ten is MIT.
+        </p>
+      </WideSection>
+
+      <WideSection
+        id="why"
+        title={`What sets ${site.name} apart`}
+        about="Four things you won’t find together anywhere else here."
+      >
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {reasons.map(({ title, text }) => (
+            <li key={title} className="rounded-3xl bg-card p-6">
+              <h3 className="pb-1 text-title">{title}</h3>
+              <p className="max-w-[440px] text-body text-pretty">{text}</p>
+            </li>
           ))}
-        </dl>
-      </Chapter>
+        </ul>
+      </WideSection>
 
-      <Chapter of={limits}>
-        <dl className="flex flex-col gap-3.5 text-body">
-          <Entry label="Recordings">
-            A voice, a crowd or a song needs an audio file. These are sounds for
-            an interface.
-          </Entry>
-          <Entry label="Native apps">
-            It runs in a browser. For anything else, save a sound as a WAV file
-            on the homepage.
-          </Entry>
-          <Entry label="A long history">
-            The first version is from December 2026. Until 1.0, a new middle
-            number can change how something works or sounds.
-          </Entry>
-        </dl>
-      </Chapter>
-    </TextPage>
+      <WideSection
+        id="sites"
+        title="Where to download free UI sounds"
+        about="For native apps, games and videos."
+      >
+        <ComparisonTable of={sites} labelledBy="sites-title" />
+        <p className="mx-auto max-w-[600px] pt-8 text-center text-body text-balance">
+          Matching sets have the same interactions, each in another style. All
+          are free for commercial use, but on Freesound that depends on the
+          sound.
+        </p>
+      </WideSection>
+
+      <WideSection
+        id="versus"
+        title={`${site.name} vs the alternatives`}
+        about="How they differ, and when to pick the other one."
+        narrow
+      >
+        <Folds
+          items={versus.map(({ name, text, pick }) => ({
+            title: `${site.name} vs ${name}`,
+            content: (
+              <>
+                {text}{" "}
+                <span className="text-foreground">
+                  Pick {/ and |,/.test(name) ? "one of them" : name} if
+                </span>{" "}
+                {pick}
+              </>
+            ),
+          }))}
+        />
+      </WideSection>
+
+      <WideSection
+        id="limits"
+        title={`What ${site.name} can’t do`}
+        about="Better to know before you install it."
+      >
+        <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-3">
+          {limits.map(({ title, text }) => (
+            <li key={title}>
+              <h3 className="pb-1 text-title">{title}</h3>
+              <p className="text-body text-pretty">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </WideSection>
+
+      <WideSection
+        id="questions"
+        title="UI sound library FAQ"
+        narrow
+        className="pb-28"
+      >
+        <Faq questions={questions} />
+        <p className="pt-8 text-center text-body text-balance">
+          Checked on{" "}
+          <time dateTime={checked.date} className="text-foreground">
+            {checked.text}
+          </time>
+          , in each one’s own code and pages. Out of date?{" "}
+          <OutsideLink href={`https://github.com/${repo}/issues/new/choose`}>
+            Say so on GitHub
+          </OutsideLink>
+          .
+        </p>
+      </WideSection>
+    </WidePage>
   );
 }

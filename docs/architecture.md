@@ -23,17 +23,21 @@ Tonette is a site and an npm package. The sounds are edited and played in the br
 
 ## Routes
 
-| Route          | What it does                                                             |
-| -------------- | ------------------------------------------------------------------------ |
-| `/`            | The sounds, the panel and how to install it                              |
-| `/docs`        | What most people need to use the package, with links to these guides     |
-| `/playground`  | Ten things to play with, each with its own sounds and a panel for them   |
-| `/compare`     | Other ways to give an app its sounds, and when to pick one of those      |
-| `/faq`         | Short answers to what people ask                                         |
-| `/changelog`   | What's new in each version, from `CHANGELOG.md`                          |
-| `/colophon`    | Who and what made it                                                     |
-| `/design?url=` | Returns a page's corners, timing, easing, spacing and lightness, as JSON |
-| `/llms.txt`    | What this is, in plain text for language models                          |
+| Route              | What it does                                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| `/`                | The sounds, the panel and how to install it                                              |
+| `/docs`            | What most people need to use the package, with links to these guides                     |
+| `/library`         | The library's sets and the panel's presets as files, to hear and download                |
+| `/library/upright` | A page for each preset, and for each kind of sound, like `/library/notification-sounds`  |
+| `/library/hear`    | A few presets side by side, for someone whose agent suggested them                       |
+| `/mcp`             | The same library for agents, over MCP: suggests presets, and has all it takes to add one |
+| `/playground`      | Ten things to play with, each with its own sounds and a panel for them                   |
+| `/compare`         | Other ways to give an app its sounds, and when to pick one of those                      |
+| `/faq`             | Short answers to what people ask                                                         |
+| `/changelog`       | What's new in each version, from `CHANGELOG.md`                                          |
+| `/colophon`        | Who and what made it                                                                     |
+| `/design?url=`     | Returns a page's corners, timing, easing, spacing and lightness, as JSON                 |
+| `/llms.txt`        | What this is, in plain text for language models                                          |
 
 ## The engine
 
@@ -91,13 +95,17 @@ To add one:
 
 ## What's saved
 
-`toolbar/newest.ts` asks npm for the newest version, for the panel's notice. It's the only request the package makes to anywhere but the app's own server, and `index.js` must never have it.
+`toolbar/newest.ts` asks npm for the newest version, for the panel's notice. Only one other thing asks anyone but the app's own server: the list of presets, for the sounds of one that's pointed at or chosen. `index.js` must never have either.
 
 `helper/` is what the app's dev server runs, for **Update**. `next.ts` and `vite.ts` put it there, `answer.ts` decides who may ask for what, and `install.ts` runs the package manager. `toolbar/helper.ts` is the panel's side: it finds the helper by a value both of them fill in, waits for the server to start again, and loads the page. An app that updates still runs the old helper until then, so what the two say to each other has to stay the same.
 
 Only the app's own page may ask for something. `key.ts` makes a key for each project, kept in `node_modules/.cache/tonette`, and the address the page is given has it. Asking which version it is works without, as a page from before an update has an old address.
 
 The same helper does **Save**. `toolbar/save.ts` works out what `changes` have to be and which elements need a `data-sound`, with the file and line of each. `save.ts` finds where the sounds start, checks that the code has what the page plays, and puts in only what differs, with `code.ts` to read and edit and `find.ts` to follow imports. The panel then takes that as the code's own (`savedAs` and `adopt` in `src/lib/store.ts`), so undo still goes back through a save. If a file can't be read, `why` is `"broken"` with its name, and `wrote` says whether anything was written at all, so the panel never says Saved when nothing was. Its parser is Babel's, in a file of its own that's only loaded for the first save.
+
+The panel's list of presets is `src/components/preset-row.tsx`, on the site and in the toolbar. Of those in the library it only has the names (`library-list.json`), and `src/lib/panel-presets.ts` makes one into sounds that play from the library's address. It's told apart from an app's own preset by that address. On Save, `helper/bring.ts` puts the files and the lines for them in the app first, all of it or nothing, with what `helper/add.ts` does for the command. Then `arrived` in `toolbar/changes.ts` has the panel, and its undo, go by the app's own files.
+
+`helper/cli.ts` is `npx tonette add`, which puts [a preset from the library](using-the-sounds.md#a-preset-from-the-library) in an app. [Development](development.md#the-command) has more about it. What plays its files, `src/lib/file-sound.ts` and what goes with it, is only loaded in an app that has a preset.
 
 `package/settings.ts` is the switch and the volume slider that apps can show the people who use them. `<SoundSettings />` and `soundSettings` are both made from it.
 
@@ -124,6 +132,8 @@ The first two keys use the name the project had at first, so what people saved t
 docs/                        these guides, and their pictures in images/
 package/                     what's published on npm: its entries, README and build
 toolbar/                     what listens to an app, and the panel in it
+library/                     what makes the sounds to download, a file per set
+public/library/              those sounds, as MP3
 src/
   app/
     page.tsx                 the site
@@ -131,6 +141,8 @@ src/
     opengraph-image.png      the picture when someone shares a link to any page
     robots.ts, sitemap.ts    what search engines may read, and where it is
     playground/              the playground
+    library/                 the sounds to download
+    mcp/route.ts             the same for coding agents
     docs/, faq/, compare/    the pages for people who use the package, or might
     changelog/, colophon/    what's new, and who made it
     not-found.tsx            the 404 page
@@ -139,6 +151,7 @@ src/
   components/                the panel, the sliders and the page's sections
     examples/                the live examples, a file per group
     playground/              the playground: its scenes, panel and 3D
+    library/                 the library: its search, cards, what they show and the address for agents
     not-found/               the 404 page's blocks, and how they fall
     christmas/               the lights and the snow on the home page, in season
     previews/                the colophon's pictures of sites, and how they sway
@@ -149,6 +162,15 @@ src/
     sounds.ts                the drafts, the original sounds and the presets
     examples.ts              the examples' titles and words
     playground.ts            the playground's examples, their sounds and changes
+    library.ts               the library's sets and moments, from library.json
+    panel-presets.ts         the library's presets in the panel, from library-list.json
+    library-player.ts        plays its files
+    library-mcp.ts           what an agent can ask it, and the answers
+    library-search.ts        finds a sound by what someone says, with library-words.ts
+    library-suggest.ts       which presets suit an app, by library-ideas.ts
+    library-view.ts          the player that a chat with an agent shows
+    library-code.ts          the player that comes with the files
+    origin.ts                the address someone asked at, for the links in an answer
     christmas.ts             when it's Christmas, and what the lights and the snow play
     store.ts                 the sounds being edited, and their history
     saved.ts                 what the browser keeps, and older versions of it

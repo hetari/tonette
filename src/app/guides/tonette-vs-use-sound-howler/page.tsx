@@ -30,7 +30,7 @@ const names = [
 /** What each one has, in the order of the names. */
 const rows: [what: string, values: string[]][] = [
   ["Sounds included", ["44", "Yours", "Yours", "72", "700+"]],
-  ["Size, zipped", ["11 KB", "11 KB", "~7 KB", "14 KB", "Varies"]],
+  ["Size, zipped", ["12 KB", "11 KB", "10 KB", "14 KB", "Varies"]],
   ["Plays by itself", ["Yes", "No", "No", "No", "No"]],
   ["Tuning panel", ["Yes", "No", "No", "No", "No"]],
   ["Made by code", ["Yes", "No", "No", "No", "No"]],
@@ -40,7 +40,7 @@ const rows: [what: string, values: string[]][] = [
   ["Licence", ["MIT", "MIT", "MIT", "MIT", "Varies"]],
 ];
 
-const DEPENDS = ["Yours", "Varies", "~7 KB"];
+const DEPENDS = ["Yours", "Varies"];
 
 function SideBySide() {
   return (
@@ -108,9 +108,10 @@ export default function TonetteVsUseSoundHowler() {
         </p>
         <SideBySide />
         <p className="text-body text-pretty">
-          {site.name} is 17 KB if you change the whole set. Howler.js is about 7
-          KB for its core build. soundcn’s size and licence depend on the sounds
-          you add. Sizes are zipped, without React or audio files.
+          {site.name} is 17 KB if you change the whole set. Howler.js has a
+          smaller core build, without 3D sound. soundcn’s size and licence
+          depend on the sounds you add. Sizes are zipped, without React or audio
+          files.
         </p>
       </TextSection>
 
@@ -154,7 +155,7 @@ export default function TonetteVsUseSoundHowler() {
 
       <TextSection id="size" title="Bundle size">
         <p className="text-body text-pretty">
-          {site.name} is 11 KB zipped without React, or 17 KB if you change the
+          {site.name} is 12 KB zipped without React, or 17 KB if you change the
           whole set. Every sound is synthesized in the browser with the Web
           Audio API as it plays, so there are no network requests for MP3 or WAV
           files, nothing to host in <Code>public</Code>, and no audio assets to

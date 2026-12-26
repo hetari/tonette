@@ -1,0 +1,31 @@
+export type SoundName =
+NAMES;
+
+export interface SoundOptions {
+  /** Plain links sound like buttons. Off unless asked for. */
+  links?: boolean;
+  /** Typing in a field sounds. Off unless asked for. */
+  typing?: boolean;
+  /** Pointing at a button or a link sounds, very quietly. Off unless asked for. */
+  hover?: boolean;
+}
+
+/**
+ * Has buttons, switches, checkboxes, tabs, menus, dialogs and sliders sound by
+ * themselves, and gives a function that stops it. Call it once, in the browser.
+ * An element with `data-sound="copy"` plays that one, and with "none" nothing.
+ */
+export declare function startSounds(options?: SoundOptions): () => void;
+/**
+ * Plays a sound, for what only your code knows, like a save that worked. Gives
+ * a function that stops it.
+ */
+export declare function playSound(name: SoundName): () => void;
+/** Loads sounds before they're needed. `startSounds` does the usual ones. */
+export declare function prepareSounds(names?: SoundName[]): void;
+/** Mutes the app in this browser until it's turned back on. */
+export declare function setMuted(muted: boolean): void;
+export declare function isMuted(): boolean;
+/** From 0, silent, to 1, as loud as they were made. The browser keeps it. */
+export declare function setVolume(volume: number): void;
+export declare function getVolume(): number;

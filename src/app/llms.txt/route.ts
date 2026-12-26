@@ -1,11 +1,42 @@
 import { latest } from "@/lib/changelog";
+import {
+  checked,
+  type Comparison,
+  packages,
+  sites,
+  versus,
+} from "@/lib/compare";
+import {
+  byKind,
+  moments,
+  sets,
+  soundCount,
+  things,
+  THINGS,
+} from "@/lib/library";
 import { links, packageName, site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
+import { soundKinds } from "@/lib/sound-kinds";
 
 export const dynamic = "force-static";
 
 const page = (path: string) => new URL(path, siteUrl).href;
 const npm = `https://www.npmjs.com/package/${packageName}`;
+
+/** A comparison as a table in Markdown. */
+const table = ({ kind, columns, rows }: Comparison) =>
+  [
+    [kind, ...columns],
+    [kind, ...columns].map(() => "---"),
+    ...rows.map(({ name, values }) => [
+      name,
+      ...values.map((value) =>
+        typeof value === "string" ? value : value ? "Yes" : "No",
+      ),
+    ]),
+  ]
+    .map((cells) => `| ${cells.join(" | ")} |`)
+    .join("\n");
 
 // What this is, for a language model that has only this to go by. See
 // llmstxt.org for the shape. It says what the published package does, so
@@ -68,6 +99,33 @@ Nothing plays on hover. \`<Sounds hover />\` turns on one very quiet sound for i
 - Waiting: progress, complete, count, alarm, refresh, record, stop
 - People: notify, send, receive, ring, answer, hangup, connect, disconnect
 
+## The sound library
+
+[The library](${page("/library")}) has ${soundCount.toLocaleString("en")} free UI sound effects as MP3 files, for any website, app, game or video. There are ${sets.length} presets, each with the same ${moments.length} sounds in one style and under the same names, so a whole app matches and another preset changes its style. ${things.length} more are of real things, such as drawers and light switches, and go with any preset.
+
+- Agents: the MCP server at ${page("/mcp")} suggests presets from a description of an app, with a link to hear them, and gives everything to add the one that's picked. It uses HTTP and needs no key or account, and has no limits. In Claude Code: \`claude mcp add --transport http --scope user tonette ${page("/mcp")}\`
+- One command puts a preset in a web app with a package.json, and turns the sounds on: npx tonette@latest add {preset}. For Next.js, React, Vue and anything else that Vite builds. The side panel comes along on localhost.
+- Downloads, with the MP3 files, the code that plays them and a guide for agents, SKILL.md: ${page("/library/tonette-")}{preset}.zip, or tonette-all.zip for every preset. One sound is at ${page("/library/")}{preset}/{sound}.mp3
+${byKind.map(({ name, sets }) => `- ${name}: ${sets.map(({ id, suits }) => `${id} (for ${suits})`).join("; ")}`).join("\n")}
+- Each preset has a page, at ${page("/library/")}{preset}, with what you hear in it and all of its sounds
+- One kind of sound from every preset, with answers about when to use it: ${soundKinds.map(({ slug, label }) => `[${label}](${page(`/library/${slug}`)})`).join(", ")}
+- Sounds in every preset: ${moments.map(({ id }) => id).join(", ")}
+- Real things, under the preset name \`${THINGS}\`: ${things.map(({ id }) => id).join(", ")}
+
+## How it compares
+
+Checked on ${checked.text}, in each one's own code and pages. "Plays from" is what makes a sound play: one line for the whole app, attributes on elements, a hook, or a call in your code. Sounds are counted in one preset. Sizes are zipped, without React or audio files.
+
+${table(packages)}
+
+Sites to download UI sounds from:
+
+${table(sites)}
+
+When to pick another one:
+
+${versus.map(({ name, pick }) => `- ${name}: ${pick}`).join("\n")}
+
 ## Documentation
 
 - [The package's guide](https://unpkg.com/${packageName}/README.md): everything the package does, in Markdown
@@ -77,8 +135,9 @@ Nothing plays on hover. \`<Sounds hover />\` turns on one very quiet sound for i
 
 - [${site.name}](${page("/")}): hear every sound, change it, match the set to a website from its link, and check it for sounds that are too loud, too long or too alike
 - [Docs](${page("/docs")}): how to install it, what plays by itself, and how to play, change and mute the sounds from code
+- [Library](${page("/library")}): free UI sound effects to hear in real controls, and to add with one command or an agent, or download as MP3
 - [Playground](${page("/playground")}): CDs, bricks, a safe and more, each with sounds of its own to change
-- [Compare](${page("/compare")}): ${site.name} beside use-sound, Howler.js, react-sounds, soundcn and Cuelume, when to pick one of those, and what ${site.name} can't do
+- [Compare](${page("/compare")}): ${site.name} beside ${packages.rows.length - 1} other packages and ${sites.rows.length - 1} sites with UI sounds, how it differs from each, and what it can't do
 - [FAQ](${page("/faq")}): short answers on price, size, frameworks, silence, muting and privacy
 - [Click sounds on React buttons](${page("/guides/react-button-click-sound")}): with an audio file, with Web Audio, or with a library
 - [UI sounds in Next.js](${page("/guides/nextjs-ui-sounds")}): where they go in the App Router and the Pages Router

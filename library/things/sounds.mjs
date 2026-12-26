@@ -1,0 +1,913 @@
+// The sounds of real things: what you'd find on a desk, in a hall or in a
+// kitchen, for the controls that do the same. Each is made of recordings of
+// the thing itself, so none of them follows a preset, and each has a few
+// takes, as a real thing never sounds the same twice.
+//
+// A recipe is what bank/desk.mjs plays: layers of `[piece, at, level, more]`.
+// It's written once for all takes, and gets which one it is, from 0.
+
+/** A little off each time: slower, as it is, and a little faster. */
+const near = (i, by = 0.035) => 1 + by * [0, -1, 1, -1.6, 1.7, 0.6][i % 6];
+const one = (list, i) => list[i % list.length];
+
+/** What's pressed is heard at once; what moves may take a moment to get there. */
+const PRESS = { pre: 10, before: 14 };
+const MOVE = { before: 150 };
+
+// As loud as the rest of the library, by how often it's heard.
+const TICK = -29;
+const SMALL = -26;
+const PLAIN = -21;
+const LARGE = -17;
+
+export const sounds = [
+  // Paper and pencil
+  {
+    id: "page-turn",
+    name: "Turn",
+    use: "The next page",
+    words: "page turn next paper book notebook flip swipe",
+    level: PLAIN,
+    ...MOVE,
+    recipe: (i) => [
+      [
+        one(["page-3", "page-2", "page-1"], i),
+        0,
+        0,
+        { rate: one([1.12, 1.2, 1.15], i), pre: 140, long: 640, end: 260 },
+      ],
+      ["paper-2", 90, -14, { rate: 1.3, long: 260, end: 180 }],
+    ],
+  },
+  {
+    id: "page-back",
+    name: "Turn back",
+    use: "The page before",
+    words: "page back previous paper book notebook flip swipe",
+    level: PLAIN,
+    ...MOVE,
+    recipe: (i) => [
+      [
+        one(["page-6", "page-3", "page-2"], i),
+        0,
+        0,
+        {
+          rate: one([1.35, 1.3, 1.38], i),
+          pre: 130,
+          long: 560,
+          end: 240,
+          pan: -0.2,
+        },
+      ],
+    ],
+  },
+  {
+    id: "page-tear",
+    name: "Tear off",
+    use: "A page is thrown away",
+    words: "tear rip paper delete remove throw away",
+    level: PLAIN,
+    ...MOVE,
+    recipe: (i) => [
+      [
+        "tear-1",
+        0,
+        0,
+        { rate: 1.12 * near(i, 0.05), pre: 130, long: 620, end: 160 },
+      ],
+      [one(["page-3", "page-2", "page-6"], i), 260, -9, { rate: 1.4 }],
+    ],
+  },
+  {
+    id: "pencil-tick",
+    name: "Tick",
+    use: "It’s done, by hand",
+    words: "pencil tick check done write mark todo task paper",
+    level: SMALL,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        "pencil-3",
+        0,
+        -3,
+        { from: 40, to: 170, rate: 1.1 * near(i), end: 50, hit: 0.1 },
+      ],
+      [
+        "pencil-2",
+        125,
+        0,
+        { from: 110, to: 380, rate: 1.05 * near(i + 1), end: 120, hit: 0.1 },
+      ],
+    ],
+  },
+  {
+    id: "pencil-line",
+    name: "Cross out",
+    use: "Something is crossed out",
+    words: "pencil strike through cross out line remove done paper",
+    level: SMALL,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        "pencil-1",
+        0,
+        0,
+        { from: 40, to: 560, rate: 1.15 * near(i, 0.05), soft: 20, end: 90 },
+      ],
+    ],
+  },
+
+  // Switches, drawers and locks
+  {
+    id: "light-on",
+    name: "On",
+    use: "The light goes on",
+    words: "light switch on toggle dark mode theme lamp",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      ["switch-10", 0, 0, { rate: near(i, 0.025), long: 300, end: 160 }],
+      ["box-1", 0, -13, { rate: 0.95, dark: 4, long: 140, end: 110 }],
+    ],
+  },
+  {
+    id: "light-off",
+    name: "Off",
+    use: "The light goes off",
+    words: "light switch off toggle dark mode theme lamp",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      ["switch-11", 0, 0, { rate: 0.94 * near(i, 0.025), long: 300, end: 160 }],
+      ["box-1", 0, -11, { rate: 0.8, dark: 5, long: 160, end: 120 }],
+    ],
+  },
+  {
+    id: "drawer-open",
+    name: "Open",
+    use: "A panel slides out",
+    words: "drawer panel sidebar sheet open slide out wood",
+    level: PLAIN,
+    before: 60,
+    recipe: (i) => [
+      [
+        "drawer-4",
+        0,
+        0,
+        { from: 560, to: 1330, rate: 1.12 * near(i), hit: 0.06, end: 150 },
+      ],
+      ["lid-1", 10, -13, { rate: 0.9, long: 160, end: 120 }],
+    ],
+  },
+  {
+    id: "drawer-close",
+    name: "Close",
+    use: "The panel is pushed back in",
+    words: "drawer panel sidebar sheet close push shut wood",
+    level: PLAIN,
+    before: 280,
+    recipe: (i) => [
+      ["drawer-5", 0, 0, { rate: 1.12 * near(i), long: 700, end: 260 }],
+      ["knock-1", 0, -9, { rate: 0.7, dark: 4 }],
+    ],
+  },
+  {
+    id: "safe-tick",
+    name: "Dial",
+    use: "Every number the dial goes by",
+    words: "safe dial tick number turn combination code",
+    level: TICK,
+    takes: 6,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        `timer-tick-${i + 1}`,
+        0,
+        0,
+        { rate: 0.86 * near(i, 0.03), dark: 3, long: 90, end: 60 },
+      ],
+    ],
+  },
+  {
+    id: "safe-open",
+    name: "Bolts back",
+    use: "The right combination",
+    words: "safe open unlock bolt correct success verified heavy",
+    level: LARGE,
+    before: 90,
+    recipe: (i) => [
+      ["lock-1", 0, 0, { rate: 0.82 * near(i), long: 900, end: 400 }],
+      ["clunk-1", 120, -3, { rate: 0.8, pre: 20 }],
+      ["door-close-1", 125, -9, { rate: 0.65, dark: 5 }],
+    ],
+  },
+  {
+    id: "safe-stuck",
+    name: "Stuck",
+    use: "The wrong combination",
+    words: "safe wrong locked error refuse rattle stuck handle",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      ["lock-2", 0, 0, { rate: 0.9 * near(i), long: 150, end: 80 }],
+      ["lock-2", 130, -1, { rate: 0.84 * near(i + 1), long: 190, end: 130 }],
+      ["box-2", 130, -10, { rate: 0.7, dark: 5 }],
+    ],
+  },
+  {
+    id: "door-knock",
+    name: "Knock",
+    use: "Someone wants to come in",
+    words: "door knock join request ask waiting visitor attention",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      ["knock-1", 0, 0, { rate: near(i) }],
+      ["knock-2", one([190, 175, 205], i), -1.5, { rate: 1.02 * near(i + 1) }],
+      ...(i === 2 ? [] : [["knock-1", 385, 0.5, { rate: 0.98 * near(i + 2) }]]),
+    ],
+  },
+  {
+    id: "door-open",
+    name: "Let in",
+    use: "The door opens for them",
+    words: "door open admit let in join welcome enter handle",
+    level: PLAIN,
+    before: 90,
+    recipe: (i) => [
+      [
+        "door-open-2",
+        0,
+        0,
+        { rate: 1.08 * near(i), pre: 80, long: 760, end: 320 },
+      ],
+    ],
+  },
+  {
+    id: "door-close",
+    name: "Close",
+    use: "It’s closed again",
+    words: "door close shut leave end log out decline",
+    level: PLAIN,
+    before: 60,
+    recipe: (i) => [
+      ["door-close-1", 0, 0, { rate: 0.98 * near(i), long: 560, end: 300 }],
+      ["clasp-2", 25, -12, { rate: 0.9 }],
+    ],
+  },
+  {
+    id: "zip-up",
+    name: "Zip",
+    use: "Files are packed into one",
+    words: "zip compress archive pack close bag bundle",
+    level: PLAIN,
+    before: 220,
+    recipe: (i) => [
+      [
+        one(["zip-1", "zip-2", "zip-1"], i),
+        0,
+        0,
+        { bend: [0.85, 1.25], rate: near(i, 0.05), end: 60 },
+      ],
+      ["clasp-3", 240, -13, { rate: 1.3 }],
+    ],
+  },
+  {
+    id: "zip-down",
+    name: "Unzip",
+    use: "Files are unpacked",
+    words: "zip unzip extract unpack open bag",
+    level: PLAIN,
+    before: 220,
+    recipe: (i) => [
+      [
+        one(["zip-4", "zip-3", "zip-4"], i),
+        0,
+        0,
+        { bend: [1.15, 0.85], rate: 0.95 * near(i, 0.05), end: 90 },
+      ],
+    ],
+  },
+
+  // Machines
+  {
+    id: "type-key",
+    name: "Key",
+    use: "Every letter",
+    words: "typewriter key letter type write text input",
+    level: SMALL,
+    takes: 6,
+    ...PRESS,
+    recipe: (i) => [
+      [`type-${[1, 3, 4, 5, 6, 8][i]}`, 0, 0, { long: 210, end: 130, pre: 14 }],
+    ],
+  },
+  {
+    id: "type-space",
+    name: "Space",
+    use: "The space bar",
+    words: "typewriter space bar type write",
+    level: TICK,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        one(["tab-3", "tab-4", "tab-3"], i),
+        0,
+        0,
+        { rate: 0.9 * near(i), long: 170, end: 110, dark: 2 },
+      ],
+    ],
+  },
+  {
+    id: "type-bell",
+    name: "Bell",
+    use: "The line is nearly full",
+    words: "typewriter bell limit characters left margin end",
+    level: SMALL,
+    ...PRESS,
+    recipe: (i) => [
+      ["type-bell-1", 0, 0, { rate: near(i, 0.004), long: 900, end: 700 }],
+    ],
+  },
+  {
+    id: "type-return",
+    name: "Return",
+    use: "A new line",
+    words: "typewriter return enter carriage new line send submit",
+    level: PLAIN,
+    before: 330,
+    recipe: (i) => [
+      [
+        "carriage-1",
+        -20,
+        -3,
+        { from: 3050, to: 3440, rate: 1.05 * near(i), hit: 1, end: 30 },
+      ],
+      ["carriage-stop-1", 0, 0, { rate: near(i), pre: 20 }],
+    ],
+  },
+  {
+    id: "stamp-ink",
+    name: "Ink",
+    use: "The stamp is picked up",
+    words: "stamp ink pad pick up hold press",
+    level: SMALL,
+    ...PRESS,
+    recipe: (i) => [
+      ["box-2", 0, 0, { rate: 0.95 * near(i), dark: 6, long: 160, end: 120 }],
+      ["velvet-1", 40, -9, { rate: 1.6, long: 200, end: 140, pre: 60 }],
+    ],
+  },
+  {
+    id: "stamp",
+    name: "Stamp",
+    use: "It comes down on the paper",
+    words: "stamp approve approved seal sign confirm official",
+    level: LARGE,
+    ...PRESS,
+    recipe: (i) => [
+      ["clunk-1", 0, 0, { rate: 0.84 * near(i), pre: 10 }],
+      ["box-3", 0, -2, { rate: 0.72 * near(i) }],
+      [one(["page-3", "page-2", "page-3"], i), 50, -14, { rate: 1.2 }],
+    ],
+  },
+  {
+    id: "knob-tick",
+    name: "Tick",
+    use: "Every step it’s turned",
+    words: "knob rotary dial step tick turn volume gain level",
+    level: TICK,
+    takes: 6,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        `crown-${(i % 4) + 1}`,
+        0,
+        0,
+        { rate: 1.1 * near(i, 0.02), long: 70, end: 45 },
+      ],
+      [
+        `timer-tick-${i + 1}`,
+        0,
+        -5,
+        { rate: 1.25 * near(i, 0.03), long: 60, end: 40 },
+      ],
+    ],
+  },
+  {
+    id: "knob-end",
+    name: "End",
+    use: "It won’t go any further",
+    words: "knob end stop limit maximum minimum",
+    level: SMALL,
+    ...PRESS,
+    recipe: (i) => [
+      ["rotary-1", 0, 0, { rate: 0.85 * near(i), long: 240, end: 160 }],
+      ["box-1", 0, -8, { rate: 0.75, dark: 5, long: 140, end: 110 }],
+    ],
+  },
+  {
+    id: "timer-wind",
+    name: "Wind",
+    use: "Every minute it’s wound up",
+    words: "timer wind set minutes kitchen pomodoro focus",
+    level: SMALL,
+    takes: 4,
+    before: 60,
+    recipe: (i) => [
+      [
+        `ratchet-${[2, 3, 2, 3][i]}`,
+        0,
+        0,
+        { rate: 1.15 * near(i, 0.05), long: 230, end: 120, pre: 40 },
+      ],
+    ],
+  },
+  {
+    id: "timer-tick",
+    name: "Tick",
+    use: "Every second",
+    words: "timer tick second countdown clock kitchen",
+    level: TICK,
+    takes: 6,
+    ...PRESS,
+    recipe: (i) => [[`timer-tick-${i + 1}`, 0, 0, { long: 130, end: 90 }]],
+  },
+  {
+    id: "timer-ring",
+    name: "Ring",
+    use: "Time is up",
+    words: "timer ring bell time up alarm done finished kitchen",
+    level: PLAIN,
+    before: 100,
+    recipe: (i) => [
+      [
+        "timer-1",
+        0,
+        0,
+        { rate: near(i, 0.006), long: one([1500, 1350, 1650], i), end: 420 },
+      ],
+    ],
+  },
+  {
+    id: "film-shutter",
+    name: "Shutter",
+    use: "A picture is taken",
+    words: "camera shutter photo picture film capture screenshot",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      [`shutter-${[1, 5, 4][i]}`, 0, 0, { rate: near(i, 0.02), long: 420 }],
+    ],
+  },
+  {
+    id: "film-wind",
+    name: "Wind on",
+    use: "The film goes on to the next",
+    words: "camera film wind advance next photo roll",
+    level: SMALL,
+    before: 200,
+    recipe: (i) => [
+      [
+        one(["advance-3", "advance-5", "advance-3"], i),
+        0,
+        0,
+        { rate: 1.1 * near(i, 0.04), pre: 170, long: 640, end: 240 },
+      ],
+    ],
+  },
+  {
+    id: "radio-on",
+    name: "On",
+    use: "It’s switched on",
+    words: "radio on power start play music tune",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      ["radio-1", 0, 0, { rate: near(i, 0.03), long: 420, end: 220 }],
+    ],
+  },
+  {
+    id: "radio-tune",
+    name: "Tune",
+    use: "Between two stations",
+    words: "radio tune static noise search station change channel",
+    level: TICK,
+    before: 30,
+    recipe: (i) => [
+      [
+        "tuning-1",
+        0,
+        0,
+        {
+          from: [120, 520, 860][i],
+          to: [440, 840, 1190][i],
+          hit: 0.08,
+          soft: 14,
+          end: 110,
+          high: 6500,
+        },
+      ],
+      ["rotary-1", 0, -9, { long: 90, end: 60, rate: 1.2 }],
+    ],
+  },
+  {
+    id: "radio-off",
+    name: "Off",
+    use: "It’s switched off",
+    words: "radio off power stop music silence",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      ["radio-2", 0, 0, { rate: 0.96 * near(i, 0.03), long: 360, end: 220 }],
+    ],
+  },
+  {
+    id: "flap-run",
+    name: "Flaps",
+    use: "The board turns to something new",
+    words: "split flap board departures update refresh change live airport",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => (c) => [
+      ...c.run(
+        ["tab-3", "tab-4"],
+        c.faster(0, 760 + 40 * i, 17 + i, 0.92),
+        (k, n) => -1 - (6 * k) / n,
+        {
+          each: (k) => ({
+            long: 100,
+            end: 70,
+            rate: 1.08 + 0.035 * ((k * 3 + i) % 5),
+            pan: -0.35 + 0.17 * ((k * 2 + i) % 5),
+          }),
+        },
+      ),
+      ["tab-1", 850 + 40 * i, 0, { long: 240, end: 170, rate: near(i) }],
+    ],
+  },
+  {
+    id: "phone-dial",
+    name: "Dial",
+    use: "The dial turns back",
+    words: "phone rotary dial number digit call old",
+    level: SMALL,
+    ...PRESS,
+    recipe: (i) => (c) => [
+      ["rotary-1", 0, -2, { long: 130, end: 80 }],
+      ...c.run(
+        c.some("dial", 1, 5),
+        Array.from({ length: 6 + i }, (_, k) => 90 + k * 62),
+        (k) => -2 - 0.3 * k,
+        { long: 100, end: 60 },
+      ),
+      ["clasp-3", 110 + (6 + i) * 62, -3, { rate: 0.95, long: 160, end: 100 }],
+    ],
+  },
+  {
+    id: "phone-lift",
+    name: "Pick up",
+    use: "The call is answered",
+    words: "phone pick up answer call receiver lift",
+    level: PLAIN,
+    before: 60,
+    recipe: (i) => [
+      [
+        "receiver-1",
+        0,
+        0,
+        { rate: 1.06 * near(i), pre: 50, long: 420, end: 220 },
+      ],
+    ],
+  },
+  {
+    id: "phone-down",
+    name: "Hang up",
+    use: "The phone is put down",
+    words: "phone hang up end call receiver down",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      ["receiver-3", 0, 0, { rate: 0.94 * near(i), long: 360, end: 200 }],
+      ["box-2", 0, -9, { rate: 0.8, dark: 5 }],
+    ],
+  },
+  {
+    id: "till-key",
+    name: "Key",
+    use: "Every digit of the amount",
+    words: "till cash register key digit amount number price",
+    level: SMALL,
+    takes: 4,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        `type-${[7, 9, 2, 8][i]}`,
+        0,
+        0,
+        { rate: 0.72 * near(i, 0.03), dark: 3, long: 220, end: 140, pre: 12 },
+      ],
+    ],
+  },
+  {
+    id: "till-open",
+    name: "Paid",
+    use: "The drawer springs open",
+    words: "till cash register paid sale payment success money bell checkout",
+    level: LARGE,
+    ...PRESS,
+    recipe: (i) => [
+      ["adder-1", 0, -3, { rate: near(i), long: 340, end: 160, pre: 20 }],
+      [
+        "counter-bell-1",
+        110,
+        -2,
+        { rate: near(i, 0.004), long: 1100, end: 850 },
+      ],
+      ["cabinet-3", 330, -5, { rate: 1.3 * near(i), long: 420, end: 200 }],
+      [one(["coins-1", "coins-2", "coins-1"], i), 470, -10, { rate: 0.95 }],
+    ],
+  },
+
+  // On the table
+  {
+    id: "coin-toss",
+    name: "Toss",
+    use: "A coin goes up",
+    words: "coin toss flip random heads tails chance",
+    level: SMALL,
+    ...PRESS,
+    recipe: (i) => [
+      ["coin-flip-1", 0, 0, { rate: near(i, 0.02), long: 640, end: 420 }],
+    ],
+  },
+  {
+    id: "coin-land",
+    name: "Land",
+    use: "It comes down on the table",
+    words: "coin land drop result settle money earn reward",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      [one(["coin-2", "coin-3", "coin-1"], i), 0, 0, { long: 420, end: 260 }],
+      ["box-1", 0, -9, { rate: 1.1, dark: 4, long: 120, end: 90 }],
+      ["coin-4", 165, -7, { rate: near(i), long: 260, end: 180 }],
+      ["coin-5", 265, -11, { rate: near(i + 1), long: 200, end: 140 }],
+    ],
+  },
+  {
+    id: "card-deal",
+    name: "Deal",
+    use: "A card is dealt",
+    words: "card deal draw next swipe deck game stack",
+    level: SMALL,
+    takes: 5,
+    before: 110,
+    recipe: (i) => [
+      [
+        `flick-${[1, 3, 5, 8, 10][i]}`,
+        0,
+        0,
+        { rate: 1.25 * near(i), long: 260, end: 130, pre: 100 },
+      ],
+      ["box-2", 90, -12, { rate: 1.4, dark: 5, long: 90, end: 70 }],
+    ],
+  },
+  {
+    id: "card-flip",
+    name: "Turn over",
+    use: "It’s turned over",
+    words: "card flip turn over reveal show deck game",
+    level: SMALL,
+    ...PRESS,
+    recipe: (i) => [
+      ["tab-4", 0, -2, { rate: 1.35 * near(i), long: 90, end: 60 }],
+      [`flick-${[2, 4, 7][i]}`, 60, 0, { rate: 1.5, long: 200, end: 120 }],
+    ],
+  },
+  {
+    id: "card-shuffle",
+    name: "Shuffle",
+    use: "The cards are mixed again",
+    words: "card shuffle mix random order deck game again",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => (c) => [
+      ...c.run(
+        c.some("flick", 1, 10),
+        c.faster(0, 520, 22, 0.85),
+        (k, n) => -7 + 5 * Math.sin((k / n) * Math.PI),
+        {
+          each: (k) => ({
+            long: 70,
+            end: 50,
+            pre: 12,
+            rate: 1.5 + 0.02 * k + 0.05 * i,
+            pan: k % 2 ? 0.25 : -0.25,
+          }),
+        },
+      ),
+      ["page-3", 560, -5, { rate: 1.5 * near(i), long: 300, end: 150 }],
+      ["box-2", 700, -7, { rate: 1.1, dark: 4, long: 120, end: 90 }],
+    ],
+  },
+  {
+    id: "block-lift",
+    name: "Lift",
+    use: "A block is picked up",
+    words: "block wood lift pick up drag start grab",
+    level: TICK,
+    ...PRESS,
+    recipe: (i) => [
+      [`sticks-${i + 1}`, 0, 0, { rate: 0.85, long: 90, end: 65, dark: 3 }],
+    ],
+  },
+  {
+    id: "block-place",
+    name: "Place",
+    use: "One is put on another",
+    words: "block wood place drop stack put down snap",
+    level: PLAIN,
+    takes: 5,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        `log-${[1, 2, 4, 5, 6][i]}`,
+        0,
+        0,
+        { rate: 1.35 * near(i, 0.03), long: 230, end: 170 },
+      ],
+      [`sticks-${(i % 3) + 1}`, 0, -7, { rate: 0.7, long: 110, end: 80 }],
+    ],
+  },
+  {
+    id: "block-fall",
+    name: "Fall",
+    use: "The tower comes down",
+    words: "block wood fall tumble collapse fail over reset clear",
+    level: LARGE,
+    ...PRESS,
+    recipe: (i) => (c) => [
+      ...c.run(
+        ["log-1", "log-4", "log-2", "log-6", "log-5"],
+        [0, 85, 150, 250, 310, 425, 520, 660].map((at) => at * near(i, 0.06)),
+        (k) => -k * 1.1,
+        {
+          each: (k) => ({
+            rate: [1.1, 1.4, 1.25, 1.55, 1.3, 1.6, 1.45, 1.7][k] * near(i),
+            long: 260,
+            end: 190,
+            pan: [-0.1, 0.3, -0.35, 0.2, -0.2, 0.4, -0.4, 0.1][k],
+          }),
+        },
+      ),
+    ],
+  },
+  {
+    id: "desk-bell",
+    name: "Ring",
+    use: "Someone is needed",
+    words: "bell desk service call help support notify attention reception",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        "counter-bell-2",
+        0,
+        0,
+        {
+          rate: near(i, 0.003),
+          long: one([1500, 1250, 1700], i),
+          end: 1100,
+          dark: 4,
+        },
+      ],
+      ["switch-1", 0, -13, { rate: 0.8, long: 90, end: 60 }],
+    ],
+  },
+  {
+    id: "cork-twist",
+    name: "Twist",
+    use: "The cork gives a little",
+    words: "cork bottle twist squeak hold launch ready",
+    level: SMALL,
+    before: 60,
+    recipe: (i) => [
+      [
+        "pull-1",
+        0,
+        0,
+        {
+          from: [500, 760, 980][i],
+          to: [900, 1130, 1330][i],
+          rate: near(i, 0.04),
+          hit: 0.1,
+          soft: 30,
+          end: 120,
+        },
+      ],
+    ],
+  },
+  {
+    id: "cork-pop",
+    name: "Pop",
+    use: "The cork is out",
+    words: "cork pop bottle champagne celebrate launch release publish ship",
+    level: LARGE,
+    ...PRESS,
+    recipe: (i) => [
+      [`cork-${[1, 3, 5][i]}`, 0, 0, { long: 420, end: 260 }],
+      ["box-3", 0, -8, { rate: 1.1, long: 160, end: 120 }],
+    ],
+  },
+
+  // Water and wood
+  {
+    id: "water-drop",
+    name: "Drop",
+    use: "One more glass",
+    words: "water drop drink log add count health habit",
+    level: SMALL,
+    takes: 6,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        "drop-4",
+        0,
+        0,
+        // The fuller the glass, the higher it sounds.
+        { rate: 0.8 * 2 ** (i / 9), long: 300, end: 200 },
+      ],
+      [`drop-${[1, 5, 6, 7, 8, 1][i]}`, 70, -9, { long: 220, end: 160 }],
+    ],
+  },
+  {
+    id: "water-full",
+    name: "Full",
+    use: "That’s all for today",
+    words: "water full goal complete splash done health habit",
+    level: PLAIN,
+    ...PRESS,
+    recipe: (i) => [
+      [`plop-${[1, 2, 6][i]}`, 0, 0, { rate: near(i), long: 500, end: 280 }],
+      ["splash-4", 30, -8, { rate: 1.15, long: 460, end: 280 }],
+      ["drop-4", 330, -7, { rate: 1.35 }],
+      ["drop-5", 450, -10, { rate: 1.5 }],
+    ],
+  },
+  {
+    id: "bubble-pop",
+    name: "Pop",
+    use: "A bubble is gone",
+    words: "bubble pop dismiss clear close remove notification",
+    level: SMALL,
+    takes: 6,
+    ...PRESS,
+    recipe: (i) => [
+      [
+        one(["bubble-4", "bubble-5", "bubble-1"], i),
+        0,
+        0,
+        { rate: 1.1 + 0.09 * ((i * 2) % 6), long: 200, end: 130 },
+      ],
+    ],
+  },
+  {
+    id: "bubble-more",
+    name: "More",
+    use: "New ones come up",
+    words: "bubble rise appear load more refresh new",
+    level: SMALL,
+    before: 80,
+    recipe: (i) => (c) =>
+      c.run(
+        ["bubble-5", "bubble-4", "bubble-6", "bubble-1"],
+        c.faster(0, 420, 7, 0.9),
+        (k) => -5 + k * 0.5,
+        {
+          each: (k) => ({
+            rate: 1 + 0.09 * k + 0.04 * i,
+            long: 190,
+            end: 130,
+            pan: -0.3 + k * 0.1,
+          }),
+        },
+      ),
+  },
+  {
+    id: "star",
+    name: "Star",
+    use: "A note higher for each",
+    words: "star rate rating review score feedback kalimba note",
+    level: PLAIN,
+    takes: 5,
+    ...PRESS,
+    recipe: (i) => (c) => [
+      c.note("kalimba", ["B3", "C#4", "D#4", "F#4", "B4"][i], 0, 0, {
+        long: 800,
+        end: 600,
+      }),
+      ["sticks-1", 0, -18, { rate: 0.8, long: 60, end: 45 }],
+    ],
+  },
+];

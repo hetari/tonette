@@ -742,7 +742,17 @@ test("only takes names, numbers and plain words", () => {
   };
   const good = { given: {}, next: { tap: { from: "copy" } }, marks: [mark] };
   assert.ok(asked(good));
+  assert.equal(asked({ ...good, preset: "music-box" }).preset, "music-box");
+  for (const real of ["/sounds/a/b-c", "http://localhost:3000/library/a/b"])
+    assert.ok(asked({ ...good, next: { tap: { real } } }), real);
   for (const bad of [
+    { ...good, preset: "../halo" },
+    { ...good, preset: 1 },
+    { ...good, preset: "" },
+    { ...good, next: { tap: { real: "/a/../b" } } },
+    { ...good, next: { tap: { real: `/a"};evil();//` } } },
+    { ...good, next: { tap: { real: "javascript:alert(1)" } } },
+    { ...good, next: { tap: { wave: "/a/b" } } },
     null,
     1,
     {},

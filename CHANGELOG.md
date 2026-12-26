@@ -4,6 +4,16 @@ What's new in the `tonette` package on npm. Before 1.0, a new middle number can 
 
 <!-- The site's changelog page is made from this. A version is `## 1.2.3 - 2026-12-31`, with a line about it if it's a big one, then lists under Added, Improved, Fixed and Removed, in that order. Without a date it isn't out yet, and the site leaves it out. -->
 
+## 0.1.6 - 2026-12-26
+
+One command puts any preset of the library in your app: 42 of them, from felt piano to typewriter, with a sound for 90 moments. None of it changes the sounds you have.
+
+### Added
+
+- `npx tonette@latest add upright` installs the package if you don't have it, saves the preset's sounds in your app, and turns them on. It knows Next.js, React Router and Vite, with React, Vue or Svelte. Where it can't be certain, it changes nothing and says which lines to add. `npx tonette@latest list` has all the presets, `--only click,success` takes only some of the sounds, and `--things drawer-open` adds real things. Another preset takes the place of the one you have.
+- The same 42 presets are in the panel, in one list instead of a row of buttons. Point at one to hear it, choose it to hear it all over your app, and press **Save** to have its files put in your app, with no command. It takes the helper from 0.1.4. Without it, **Copy prompt** has the command.
+- `<Sounds preset={preset} />`, and `start({ preset })` without React, play those files. The panel works with them like with any other sound: pitch, length, brightness, room and the rest, for all of them or a single one. The names that only the library has, like `paid` or `page-turn`, work in `play` and `data-sound`. `Original`, in the panel or as `changes={{ all: { preset: "Original" } }}`, goes back to what the package comes with.
+
 ## 0.1.5 - 2026-12-25
 
 What you change in the panel is in your code with one press, and the panel is no longer only for React. None of it changes the sounds you have.

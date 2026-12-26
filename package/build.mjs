@@ -30,7 +30,7 @@ const { Scanner } = await import(tailwind.resolve("@tailwindcss/oxide"));
 
 const postcss = tailwind("postcss");
 
-const { packageName, packageVersion } = await (async () => {
+const { packageName, packageVersion, homeUrl } = await (async () => {
   const js = ts.transpileModule(read("src/lib/site.ts"), {
     compilerOptions: { module: ts.ModuleKind.ESNext },
   }).outputText;
@@ -222,6 +222,8 @@ export declare function setSounds(sounds?: SoundSet): void;
  */
 export declare function listen(options?: Options): () => void;
 export interface StartOptions extends Options {
+  /** The files that \`tonette add\` put in your app, in place of its sounds. */
+  preset?: FilePreset;
   /** The sounds that differ, and any under a name of your own. */
   sounds?: SoundSet;
   /**
@@ -271,6 +273,7 @@ ${changeTypes.trim()}
 const types = `import type { ReactNode } from "react";
 import type {
   Changes,
+  FilePreset,
   Options,
   SettingsLabels,
   SoundSet,
@@ -289,6 +292,7 @@ export {
 } from "./vanilla.js";
 export type {
   Changes,
+  FilePreset,
   Motion,
   PlayOptions,
   PresetName,
@@ -301,6 +305,8 @@ export type {
 } from "./vanilla.js";
 
 export interface SoundsProps extends Options {
+  /** The files that \`tonette add\` put in your app, in place of its sounds. */
+  preset?: FilePreset;
   /**
    * The sounds that differ, and any under a name of your own. An element with
    * data-sound="name" plays that one instead of its usual sound, and with
@@ -366,7 +372,7 @@ const [helper, saver] = await Promise.all(
       vite: "helper/vite.ts",
       helper: "helper/answer.ts",
     },
-    { save: "helper/save.ts" },
+    { save: "helper/bring.ts", cli: "helper/cli.ts" },
   ].map((entryPoints) =>
     build({
       absWorkingDir: root,
@@ -375,8 +381,10 @@ const [helper, saver] = await Promise.all(
       bundle: true,
       write: false,
       metafile: true,
-      // It has all of a parser in it.
+      // They have all of a parser in them, which is there once.
       minify: "save" in entryPoints,
+      splitting: "save" in entryPoints,
+      chunkNames: "parser-[hash]",
       format: "esm",
       platform: "node",
       target: "node20",
@@ -457,10 +465,11 @@ writeFileSync(
       ],
       license: "MIT",
       author: "Pratik (https://github.com/maybepratikk)",
-      homepage: "https://tonette.maybepratik.com",
+      homepage: homeUrl,
       repository: { type: "git", url: `git+${github}.git` },
       bugs: `${github}/issues`,
       type: "module",
+      bin: { tonette: "cli.js" },
       sideEffects: false,
       main: "./index.js",
       types: "./index.d.ts",

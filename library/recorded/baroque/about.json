@@ -1,0 +1,258 @@
+{
+ "quill-1": {
+  "hit": 0,
+  "loud": -8.8,
+  "hz": 130.81
+ },
+ "quill-2": {
+  "hit": 20,
+  "loud": -7.1,
+  "hz": 146.83
+ },
+ "quill-3": {
+  "hit": 26,
+  "loud": -7.9,
+  "hz": 164.81
+ },
+ "quill-4": {
+  "hit": 6,
+  "loud": -8,
+  "hz": 207.65
+ },
+ "quill-5": {
+  "hit": 4,
+  "loud": -7.9,
+  "hz": 261.63
+ },
+ "quill-6": {
+  "hit": 0,
+  "loud": -10.2,
+  "hz": 329.63
+ },
+ "quill-7": {
+  "hit": 2,
+  "loud": -7.3,
+  "hz": 415.3
+ },
+ "quill-8": {
+  "hit": 0,
+  "loud": -9.8,
+  "hz": 523.25
+ },
+ "quill-9": {
+  "hit": 2,
+  "loud": -9,
+  "hz": 659.26
+ },
+ "quill-10": {
+  "hit": 2,
+  "loud": -8.5,
+  "hz": 739.99
+ },
+ "quill-11": {
+  "hit": 2,
+  "loud": -8,
+  "hz": 828.69
+ },
+ "quill-12": {
+  "hit": 0,
+  "loud": -8.3,
+  "hz": 932.33
+ },
+ "quill-13": {
+  "hit": 0,
+  "loud": -6.9,
+  "hz": 1044.09
+ },
+ "quill-14": {
+  "hit": 0,
+  "loud": -8,
+  "hz": 1171.95
+ },
+ "quill-15": {
+  "hit": 0,
+  "loud": -8.9,
+  "hz": 1469.75
+ },
+ "quill-16": {
+  "hit": 0,
+  "loud": -8.6,
+  "hz": 1657.38
+ },
+ "clasp-1": {
+  "hit": 34,
+  "loud": -17.3
+ },
+ "clasp-2": {
+  "hit": 38,
+  "loud": -14.2
+ },
+ "clasp-3": {
+  "hit": 32,
+  "loud": -12.8
+ },
+ "clasp-4": {
+  "hit": 176,
+  "loud": -11.8
+ },
+ "clasp-5": {
+  "hit": 232,
+  "loud": -6.9
+ },
+ "clasp-6": {
+  "hit": 150,
+  "loud": -10.5
+ },
+ "clasp-7": {
+  "hit": 94,
+  "loud": -9.3
+ },
+ "clasp-8": {
+  "hit": 46,
+  "loud": -11.4
+ },
+ "clasp-9": {
+  "hit": 160,
+  "loud": -10.5
+ },
+ "lock-1": {
+  "hit": 104,
+  "loud": -9.9
+ },
+ "lock-2": {
+  "hit": 50,
+  "loud": -14.5
+ },
+ "lock-3": {
+  "hit": 98,
+  "loud": -15.2
+ },
+ "lock-4": {
+  "hit": 98,
+  "loud": -11.9
+ },
+ "turn-1": {
+  "hit": 518,
+  "loud": -8.5
+ },
+ "turn-2": {
+  "hit": 208,
+  "loud": -8.4
+ },
+ "velvet-1": {
+  "hit": 5,
+  "loud": -15.5
+ },
+ "velvet-2": {
+  "hit": 5,
+  "loud": -9.7
+ },
+ "velvet-3": {
+  "hit": 5,
+  "loud": -11.4
+ },
+ "velvet-4": {
+  "hit": 5,
+  "loud": -10.4
+ },
+ "silk-1": {
+  "hit": 5,
+  "loud": -7.7
+ },
+ "silk-2": {
+  "hit": 5,
+  "loud": -11.5
+ },
+ "write-1": {
+  "hit": 5,
+  "loud": -9.4
+ },
+ "write-2": {
+  "hit": 5,
+  "loud": -10.5
+ },
+ "write-3": {
+  "hit": 5,
+  "loud": -10
+ },
+ "write-4": {
+  "hit": 5,
+  "loud": -10.5
+ },
+ "write-5": {
+  "hit": 5,
+  "loud": -9.1
+ },
+ "dot-1": {
+  "hit": 8,
+  "loud": -20
+ },
+ "dot-2": {
+  "hit": 12,
+  "loud": -19.5
+ },
+ "dot-3": {
+  "hit": 16,
+  "loud": -21.3
+ },
+ "sheet-1": {
+  "hit": 5,
+  "loud": -14
+ },
+ "sheet-2": {
+  "hit": 5,
+  "loud": -13.7
+ },
+ "sheet-3": {
+  "hit": 5,
+  "loud": -16.4
+ },
+ "coin-1": {
+  "hit": 6,
+  "loud": -17.4
+ },
+ "coin-2": {
+  "hit": 20,
+  "loud": -20.4
+ },
+ "coin-3": {
+  "hit": 24,
+  "loud": -18
+ },
+ "coins-1": {
+  "hit": 142,
+  "loud": -6.9
+ },
+ "coins-2": {
+  "hit": 26,
+  "loud": -18.7
+ },
+ "seal-1": {
+  "hit": 8,
+  "loud": -21.5
+ },
+ "seal-2": {
+  "hit": 18,
+  "loud": -21
+ },
+ "seal-3": {
+  "hit": 4,
+  "loud": -19.3
+ },
+ "chest-1": {
+  "hit": 156,
+  "loud": -11.7
+ },
+ "chest-2": {
+  "hit": 32,
+  "loud": -11.3
+ },
+ "door-1": {
+  "hit": 78,
+  "loud": -13.1
+ },
+ "match-1": {
+  "hit": 12,
+  "loud": -17
+ }
+}

@@ -17,12 +17,7 @@ import { AllSounds, Group, Setting } from "@/components/panel-settings";
 import { SwitchTrack } from "@/components/switch";
 import shellStyles from "@/components/panel.module.css";
 import { controls, groups, type Control } from "@/lib/controls";
-import {
-  hoverFrom,
-  type Changes,
-  type Given,
-  type Hover as Hovering,
-} from "@/lib/changes";
+import { hoverFrom, type Given, type Hover as Hovering } from "@/lib/changes";
 import { isReal, type Sound } from "@/lib/engine";
 import {
   changedOnly,
@@ -31,9 +26,10 @@ import {
   plain,
   type Part,
 } from "@/lib/parts";
+import { withPreset } from "@/lib/files";
 import { same } from "@/lib/saved";
-import { packageName } from "@/lib/site";
-import type { SoundId } from "@/lib/sounds";
+import { packageName, homeUrl } from "@/lib/site";
+import { originals, type SoundId } from "@/lib/sounds";
 import {
   adopt,
   current,
@@ -41,6 +37,7 @@ import {
   hear,
   pick,
   learn,
+  reword,
   savedAs,
   select,
   startFrom,
@@ -51,8 +48,14 @@ import {
 } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { useDrag } from "./drag";
-import { canSave, justSaved, justUpdated, savingNow } from "./helper";
-import { inPanel } from "./changes";
+import {
+  justSaved,
+  justUpdated,
+  savingNow,
+  whatItCan,
+  type Can,
+} from "./helper";
+import { arrived, inPanel, ownOf, withPicked } from "./changes";
 import { callOf, partOf } from "./find";
 import { expect, heardFrom, lastHeard, leadsTo, wasNew, watch } from "./heard";
 import { IconChevronDownMedium, IconVolumeFull, IconVolumeOff } from "./icons";
@@ -64,7 +67,7 @@ import { Outlines } from "./outlines";
 import { hovers } from "./pointing";
 import { allFound } from "./place";
 import { inCode, isDone, promptFor, toMark } from "./prompt";
-import { saveAll } from "./save";
+import { saveAll, type Saved } from "./save";
 import { setPanelHover, type Options } from "./listen";
 import { ROW, usePlaying, useSelection } from "./selection";
 import styles from "./panel.module.css";
@@ -234,6 +237,12 @@ function Toolbar({ given, options }: { given: Given; options: Options }) {
   const { shell, name, lead, moving, move } = useMorph();
   const { dragging, placed, onPointerDown, onClickCapture, onDoubleClick } =
     useDrag(shell, open);
+  const own = useMemo(() => {
+    const base = ownOf(given);
+    return same(base, originals)
+      ? undefined
+      : { name: given.name ?? "Your own", base };
+  }, [given]);
   const newest = useNewest(open);
   // How many sounds the app has played, for checking it from outside.
   const [played, setPlayed] = useState(0);
@@ -349,22 +358,33 @@ function Toolbar({ given, options }: { given: Given; options: Options }) {
     return () => clearTimeout(soon);
   }, [check, open, given]);
 
-  const [saves, setSaves] = useState(false);
+  const [can, setCan] = useState<Can>({ saves: false });
   useEffect(() => {
     let gone = false;
-    void canSave().then((can) => !gone && setSaves(can));
+    void whatItCan().then((can) => !gone && setCan(can));
     return () => {
       gone = true;
     };
     // It can have started again since.
   }, [open]);
+  // One from before this can't put a preset in, but an agent can.
+  const saves = useMemo(
+    () =>
+      can.saves &&
+      (!!can.library ||
+        !withPicked({ given, was: starting(), now: studio }).preset),
+    [can, given, studio],
+  );
   const [settling, setSettling] = useState(0);
   const save = async () => {
     await allFound();
     const now = read();
     savingNow(true);
+    // The files of a preset can take a while.
+    const still = setInterval(() => savingNow(true), 2000);
     const saved = await saveAll({ given, was: starting(), now });
-    if (saved.changes) saveIn(saved.changes, hoverFrom(now));
+    clearInterval(still);
+    saveIn(saved, hoverFrom(saved.changes ? now : starting()));
     // It's certain that these are there, wherever they are on the page by now.
     for (const key of saved.marked) {
       const part = now.parts?.[key];
@@ -514,7 +534,12 @@ function Toolbar({ given, options }: { given: Given; options: Options }) {
                   <div className="flex flex-col gap-5 p-3">
                     {all ? (
                       <>
-                        <AllSounds settled={open} />
+                        <AllSounds
+                          settled={open}
+                          own={own}
+                          library={can.library ?? homeUrl}
+                          sounds={(given.app ?? given).sounds}
+                        />
                         <div className="-mt-3.5 flex flex-col gap-1.5">
                           <Hover on={!!studio.hover} />
                           <MissingSounds
@@ -611,12 +636,20 @@ function remember({ sounds = {}, changes, hover }: Given) {
   }
 }
 
+/** Has a preset that was picked here be the app's own, if it has it by now. */
+const settle = (given: Given) => reword(arrived(given));
+
 /** Goes on from what's in the code now, with nothing in the panel changed. */
-function saveIn(changes: Changes, hover: Hovering) {
-  const given = { ...shown!.given, changes, hover };
+function saveIn({ came, changes = came?.changes }: Saved, hover: Hovering) {
+  if (!changes) return;
+  const { given: before, options } = shown!;
+  const { app = before } = before;
+  const preset = came?.preset ?? app.preset;
+  const given = withPreset({ ...app, preset, changes, hover });
+  settle(given);
   remember(given);
   savedAs(inPanel(given));
-  show(given, shown!.options);
+  show(given, options);
 }
 
 // Presses in the panel are none of the app's business: they'd close its
@@ -638,8 +671,10 @@ function show(given: Given, options: Options) {
 const BACK = 200;
 
 /** Shows the panel over the app. Gives a function that takes it away. */
-export function mount(given: Given, options: Options = {}) {
+export function mount(app: Given, options: Options = {}) {
   clearTimeout(leaving);
+  const given = withPreset(app);
+  settle(given);
   startFrom(inPanel(given), remember(given));
   if (!root) {
     host = document.createElement(`${packageName}-panel`);

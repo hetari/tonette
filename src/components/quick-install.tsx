@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { buttonClass } from "@/components/button";
-import { CopyButton, useCopy } from "@/components/copy-button";
+import { CopyButton } from "@/components/copy-button";
 import {
   IconCheckmark2Medium,
   IconSquareBehindSquare1,
@@ -12,6 +12,7 @@ import { textLinkClass } from "@/components/outside-link";
 import { command, prompt } from "@/components/setup-files";
 import { Swap } from "@/components/swap";
 import { track } from "@/lib/track";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 
 const SIZE = "h-10 text-sm";

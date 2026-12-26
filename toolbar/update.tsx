@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { buttonClass } from "@/components/button";
 import { Collapse } from "@/components/collapse";
-import { packageName, packageVersion } from "@/lib/site";
+import { packageName, packageVersion, homeUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { copy } from "./copy";
 import { hasHelper, update } from "./helper";
@@ -9,8 +9,7 @@ import { hasHelper, update } from "./helper";
 /** With its number, as pnpm leaves out a version that's less than a day old. */
 const commandFor = (version: string) => `npm install ${packageName}@${version}`;
 
-const changelog = (version: string) =>
-  `https://tonette.maybepratik.com/changelog#v${version}`;
+const changelog = (version: string) => `${homeUrl}/changelog#v${version}`;
 
 const quiet =
   "rounded-full text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground";

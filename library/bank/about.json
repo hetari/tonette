@@ -1,0 +1,595 @@
+{
+ "velvet-1": {
+  "hit": 300,
+  "loud": -15.4,
+  "flow": true
+ },
+ "flick-1": {
+  "hit": 220,
+  "loud": -11,
+  "flow": true
+ },
+ "flick-2": {
+  "hit": 140,
+  "loud": -12.8,
+  "flow": true
+ },
+ "flick-3": {
+  "hit": 220,
+  "loud": -13,
+  "flow": true
+ },
+ "flick-4": {
+  "hit": 140,
+  "loud": -14.3,
+  "flow": true
+ },
+ "flick-5": {
+  "hit": 140,
+  "loud": -13.2,
+  "flow": true
+ },
+ "flick-6": {
+  "hit": 220,
+  "loud": -12.1,
+  "flow": true
+ },
+ "flick-7": {
+  "hit": 220,
+  "loud": -10.8,
+  "flow": true
+ },
+ "flick-8": {
+  "hit": 180,
+  "loud": -12.7,
+  "flow": true
+ },
+ "flick-9": {
+  "hit": 260,
+  "loud": -13.1,
+  "flow": true
+ },
+ "flick-10": {
+  "hit": 220,
+  "loud": -12.7,
+  "flow": true
+ },
+ "cork-1": {
+  "hit": 110,
+  "loud": -8.4
+ },
+ "cork-3": {
+  "hit": 36,
+  "loud": -8.4
+ },
+ "cork-5": {
+  "hit": 64,
+  "loud": -7.8
+ },
+ "pull-1": {
+  "hit": 1420,
+  "loud": -12.6,
+  "flow": true
+ },
+ "door-open-2": {
+  "hit": 166,
+  "loud": -11.2
+ },
+ "door-close-1": {
+  "hit": 78,
+  "loud": -13.1
+ },
+ "knock-1": {
+  "hit": 72,
+  "loud": -6.9
+ },
+ "knock-2": {
+  "hit": 22,
+  "loud": -7.5
+ },
+ "lid-1": {
+  "hit": 48,
+  "loud": -7.8
+ },
+ "drawer-4": {
+  "hit": 1072,
+  "loud": -7.7
+ },
+ "drawer-5": {
+  "hit": 390,
+  "loud": -10.1
+ },
+ "coin-1": {
+  "hit": 6,
+  "loud": -16.8
+ },
+ "coin-2": {
+  "hit": 20,
+  "loud": -19.9
+ },
+ "coin-3": {
+  "hit": 24,
+  "loud": -18.2
+ },
+ "coin-4": {
+  "hit": 12,
+  "loud": -18.5
+ },
+ "coin-5": {
+  "hit": 4,
+  "loud": -18.8
+ },
+ "coins-1": {
+  "hit": 142,
+  "loud": -6.8
+ },
+ "coins-2": {
+  "hit": 26,
+  "loud": -18.4
+ },
+ "coin-flip-1": {
+  "hit": 60,
+  "loud": -6.6
+ },
+ "crown-1": {
+  "hit": 78,
+  "loud": -13.2
+ },
+ "crown-2": {
+  "hit": 40,
+  "loud": -12.7
+ },
+ "crown-3": {
+  "hit": 38,
+  "loud": -13.1
+ },
+ "crown-4": {
+  "hit": 34,
+  "loud": -14.1
+ },
+ "lock-1": {
+  "hit": 104,
+  "loud": -9.8
+ },
+ "lock-2": {
+  "hit": 50,
+  "loud": -15
+ },
+ "clasp-2": {
+  "hit": 38,
+  "loud": -13.4
+ },
+ "clasp-3": {
+  "hit": 32,
+  "loud": -12.4
+ },
+ "paper-2": {
+  "hit": 580,
+  "loud": -10.2,
+  "flow": true
+ },
+ "page-1": {
+  "hit": 300,
+  "loud": -11.5,
+  "flow": true
+ },
+ "page-2": {
+  "hit": 420,
+  "loud": -11.8,
+  "flow": true
+ },
+ "page-3": {
+  "hit": 340,
+  "loud": -11.5,
+  "flow": true
+ },
+ "page-6": {
+  "hit": 700,
+  "loud": -10.1,
+  "flow": true
+ },
+ "tear-1": {
+  "hit": 180,
+  "loud": -9.3,
+  "flow": true
+ },
+ "pencil-1": {
+  "hit": 58,
+  "loud": -6.4
+ },
+ "pencil-2": {
+  "hit": 138,
+  "loud": -8.2
+ },
+ "pencil-3": {
+  "hit": 58,
+  "loud": -8
+ },
+ "zip-1": {
+  "hit": 300,
+  "loud": -8.5,
+  "flow": true
+ },
+ "zip-2": {
+  "hit": 220,
+  "loud": -7.6,
+  "flow": true
+ },
+ "zip-3": {
+  "hit": 300,
+  "loud": -10.3,
+  "flow": true
+ },
+ "zip-4": {
+  "hit": 300,
+  "loud": -11.9,
+  "flow": true
+ },
+ "type-1": {
+  "hit": 36,
+  "loud": -18.6
+ },
+ "type-2": {
+  "hit": 34,
+  "loud": -16.4
+ },
+ "type-3": {
+  "hit": 40,
+  "loud": -17
+ },
+ "type-4": {
+  "hit": 46,
+  "loud": -17.6
+ },
+ "type-5": {
+  "hit": 34,
+  "loud": -18.7
+ },
+ "type-6": {
+  "hit": 38,
+  "loud": -16.5
+ },
+ "type-7": {
+  "hit": 40,
+  "loud": -14
+ },
+ "type-8": {
+  "hit": 38,
+  "loud": -15.9
+ },
+ "type-9": {
+  "hit": 36,
+  "loud": -16.4
+ },
+ "type-bell-1": {
+  "hit": 30,
+  "loud": -10.4,
+  "hz": 1029.68
+ },
+ "type-bell-2": {
+  "hit": 24,
+  "loud": -8.7,
+  "hz": 746.84
+ },
+ "type-bell-3": {
+  "hit": 242,
+  "loud": -14.1,
+  "hz": 577.22
+ },
+ "carriage-1": {
+  "hit": 3420,
+  "loud": -13.3,
+  "flow": true
+ },
+ "carriage-stop-1": {
+  "hit": 116,
+  "loud": -15.4
+ },
+ "tab-1": {
+  "hit": 12,
+  "loud": -13.8
+ },
+ "tab-3": {
+  "hit": 108,
+  "loud": -13.9
+ },
+ "tab-4": {
+  "hit": 88,
+  "loud": -13.7
+ },
+ "shutter-1": {
+  "hit": 58,
+  "loud": -10.1
+ },
+ "shutter-4": {
+  "hit": 56,
+  "loud": -14.8
+ },
+ "shutter-5": {
+  "hit": 98,
+  "loud": -17.4
+ },
+ "advance-3": {
+  "hit": 208,
+  "loud": -9.8
+ },
+ "advance-5": {
+  "hit": 312,
+  "loud": -18.8
+ },
+ "dial-1": {
+  "hit": 36,
+  "loud": -17.6
+ },
+ "dial-2": {
+  "hit": 48,
+  "loud": -20.4
+ },
+ "dial-3": {
+  "hit": 30,
+  "loud": -19.1
+ },
+ "dial-4": {
+  "hit": 56,
+  "loud": -20
+ },
+ "dial-5": {
+  "hit": 42,
+  "loud": -18.5
+ },
+ "adder-1": {
+  "hit": 182,
+  "loud": -13.7
+ },
+ "receiver-1": {
+  "hit": 398,
+  "loud": -14.7
+ },
+ "receiver-3": {
+  "hit": 20,
+  "loud": -16
+ },
+ "timer-1": {
+  "hit": 100,
+  "loud": -8.1
+ },
+ "timer-tick-1": {
+  "hit": 24,
+  "loud": -18.2
+ },
+ "timer-tick-2": {
+  "hit": 24,
+  "loud": -17
+ },
+ "timer-tick-3": {
+  "hit": 22,
+  "loud": -17.4
+ },
+ "timer-tick-4": {
+  "hit": 24,
+  "loud": -17.2
+ },
+ "timer-tick-5": {
+  "hit": 24,
+  "loud": -18.1
+ },
+ "timer-tick-6": {
+  "hit": 24,
+  "loud": -18
+ },
+ "ratchet-2": {
+  "hit": 70,
+  "loud": -19.2
+ },
+ "ratchet-3": {
+  "hit": 74,
+  "loud": -21.8
+ },
+ "cabinet-3": {
+  "hit": 432,
+  "loud": -11.4
+ },
+ "switch-1": {
+  "hit": 32,
+  "loud": -18.3
+ },
+ "switch-10": {
+  "hit": 50,
+  "loud": -8.9
+ },
+ "switch-11": {
+  "hit": 142,
+  "loud": -9.3
+ },
+ "rotary-1": {
+  "hit": 62,
+  "loud": -11.5
+ },
+ "radio-1": {
+  "hit": 36,
+  "loud": -16.9
+ },
+ "radio-2": {
+  "hit": 26,
+  "loud": -12.6
+ },
+ "tuning-1": {
+  "hit": 1260,
+  "loud": -13.9,
+  "flow": true
+ },
+ "clunk-1": {
+  "hit": 168,
+  "loud": -11.7
+ },
+ "counter-bell-1": {
+  "hit": 40,
+  "loud": -4.6,
+  "hz": 1309.37
+ },
+ "counter-bell-2": {
+  "hit": 40,
+  "loud": -9.8,
+  "hz": 2311.56
+ },
+ "counter-bell-3": {
+  "hit": 110,
+  "loud": -8.7,
+  "hz": 2261.38
+ },
+ "log-1": {
+  "hit": 18,
+  "loud": -18.5
+ },
+ "log-2": {
+  "hit": 22,
+  "loud": -17
+ },
+ "log-4": {
+  "hit": 28,
+  "loud": -15.8
+ },
+ "log-5": {
+  "hit": 22,
+  "loud": -14.8
+ },
+ "log-6": {
+  "hit": 2,
+  "loud": -13.4
+ },
+ "drop-1": {
+  "hit": 14,
+  "loud": -15.1
+ },
+ "drop-4": {
+  "hit": 24,
+  "loud": -15
+ },
+ "drop-5": {
+  "hit": 14,
+  "loud": -16.5
+ },
+ "drop-6": {
+  "hit": 26,
+  "loud": -9
+ },
+ "drop-7": {
+  "hit": 26,
+  "loud": -14.3
+ },
+ "drop-8": {
+  "hit": 22,
+  "loud": -18.5
+ },
+ "plop-1": {
+  "hit": 24,
+  "loud": -16.4
+ },
+ "plop-2": {
+  "hit": 20,
+  "loud": -25.1
+ },
+ "plop-6": {
+  "hit": 24,
+  "loud": -18.9
+ },
+ "splash-4": {
+  "hit": 48,
+  "loud": -16.4
+ },
+ "bubble-1": {
+  "hit": 2,
+  "loud": -6.5
+ },
+ "bubble-4": {
+  "hit": 56,
+  "loud": -6.4
+ },
+ "bubble-5": {
+  "hit": 16,
+  "loud": -9.5
+ },
+ "bubble-6": {
+  "hit": 24,
+  "loud": -22.1
+ },
+ "kalimba-1": {
+  "hit": 2,
+  "loud": -14.3,
+  "hz": 245.8
+ },
+ "kalimba-2": {
+  "hit": 2,
+  "loud": -10.7,
+  "hz": 280.4
+ },
+ "kalimba-3": {
+  "hit": 0,
+  "loud": -10.6,
+  "hz": 309.69
+ },
+ "kalimba-4": {
+  "hit": 4,
+  "loud": -9.4,
+  "hz": 369.99
+ },
+ "kalimba-5": {
+  "hit": 2,
+  "loud": -12.5,
+  "hz": 421.1
+ },
+ "kalimba-6": {
+  "hit": 2,
+  "loud": -10.2,
+  "hz": 499.62
+ },
+ "kalimba-7": {
+  "hit": 2,
+  "loud": -8.4,
+  "hz": 560.81
+ },
+ "kalimba-8": {
+  "hit": 4,
+  "loud": -11.7,
+  "hz": 632.4
+ },
+ "kalimba-9": {
+  "hit": 2,
+  "loud": -9,
+  "hz": 755.54
+ },
+ "kalimba-10": {
+  "hit": 2,
+  "loud": -13,
+  "hz": 861.89
+ },
+ "kalimba-11": {
+  "hit": 2,
+  "loud": -14.8,
+  "hz": 1017.89
+ },
+ "box-1": {
+  "hit": 2,
+  "loud": -14.2
+ },
+ "box-2": {
+  "hit": 2,
+  "loud": -13.4
+ },
+ "box-3": {
+  "hit": 8,
+  "loud": -11.8
+ },
+ "sticks-1": {
+  "hit": 8,
+  "loud": -12.9
+ },
+ "sticks-2": {
+  "hit": 8,
+  "loud": -12
+ },
+ "sticks-3": {
+  "hit": 8,
+  "loud": -16.8
+ }
+}

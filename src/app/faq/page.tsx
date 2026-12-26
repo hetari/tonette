@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FaqData, type Question } from "@/components/faq-data";
 import { OutsideLink, textLinkClass } from "@/components/outside-link";
 import { Code, New, TextSection } from "@/components/text";
 import { TextPage } from "@/components/text-page";
@@ -13,17 +14,6 @@ export const metadata = pageMetadata({
   path: "/faq",
 });
 
-/** The words of an answer, for the FAQ structured data. */
-function plain(node: ReactNode): string {
-  if (node == null || typeof node === "boolean") return "";
-  if (typeof node === "string" || typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(plain).join("");
-  if (typeof node === "object" && "props" in node) {
-    return plain((node as { props: { children?: ReactNode } }).props.children);
-  }
-  return "";
-}
-
 /** A link to another page of this site. */
 function To({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -36,7 +26,7 @@ function To({ href, children }: { href: string; children: ReactNode }) {
 const topics: {
   id: string;
   title: string;
-  questions: { ask: string; answer: ReactNode }[];
+  questions: Question[];
 }[] = [
   {
     id: "before-you-install",
@@ -65,12 +55,12 @@ const topics: {
       {
         ask: "How much does it add?",
         answer:
-          "About 11 KB zipped, or 17 if you change the whole set. It has no dependencies and no audio files, and your production build leaves the panel out.",
+          "About 12 KB zipped, or 17 if you change the whole set. It has no dependencies and no audio files, and your production build leaves the panel out.",
       },
       {
         ask: "Do I need to know about sound?",
         answer:
-          "No. Pick one of the nine presets, and stop there if you like it. All 44 share one scale and one beat, so they already go together.",
+          "No. Pick a preset by ear, and stop there if you like it. All 44 share one scale and one beat, so they already go together.",
       },
       {
         ask: "How is it different from other sound libraries?",
@@ -221,20 +211,6 @@ const topics: {
 ];
 
 export default function Faq() {
-  const faq = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: topics.flatMap(({ questions }) =>
-      questions.map(({ ask, answer }) => ({
-        "@type": "Question",
-        name: ask,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: plain(answer).replace(/\s+/g, " ").trim(),
-        },
-      })),
-    ),
-  };
   return (
     <TextPage
       path="/faq"
@@ -247,12 +223,7 @@ export default function Faq() {
       }
       sections={topics.map(({ id, title }) => ({ id, title }))}
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faq).replace(/</g, "\\u003c"),
-        }}
-      />
+      <FaqData questions={topics.flatMap(({ questions }) => questions)} />
       {topics.map(({ id, title, questions }) => (
         <TextSection key={id} id={id} title={title}>
           <div className="flex flex-col gap-6">

@@ -1,16 +1,4 @@
-import {
-  accessSync,
-  chmodSync,
-  constants,
-  existsSync,
-  readFileSync,
-  realpathSync,
-  renameSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
-import { randomUUID } from "node:crypto";
+import { existsSync, realpathSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import type * as Tree from "@babel/types";
 import type { Hover } from "@/lib/changes";
@@ -21,7 +9,7 @@ import {
   type SaveAnswer,
   type SaveRequest,
 } from "@/lib/saving";
-import { packageName, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import {
   Broken,
   print,
@@ -46,123 +34,21 @@ import {
   type File,
   type Start,
 } from "./find";
-import { codeFrom, remember } from "./written";
+import {
+  add,
+  besideFile,
+  bringIn,
+  Different,
+  Locked,
+  nameFor,
+  Plan,
+  type Added,
+} from "./plan";
+import { isName as isPreset } from "./library";
+import { codeFrom } from "./written";
 
 // Puts what someone changed in the panel in their app's code. Whatever it
 // isn't certain about it leaves alone, and says so.
-
-class Different extends Error {}
-class Locked extends Error {}
-
-/** What to do to the project's files, before any of it is done. */
-class Plan {
-  private edits = new Map<File, Edit[]>();
-  private made = new Map<string, string>();
-
-  edit(file: File, edits: Edit[]) {
-    if (edits.length)
-      this.edits.set(file, [...(this.edits.get(file) ?? []), ...edits]);
-  }
-  make(path: string, text: string) {
-    this.made.set(path, text);
-  }
-
-  /** The files as they'd be, all of which have to still make sense. */
-  private results() {
-    return [...this.edits].map(([file, edits]) => {
-      const text = withEdits(file.text, edits);
-      read(file.path, text);
-      return { path: realpathSync(file.path), was: file.text, text, edits };
-    });
-  }
-
-  /** All of it or nothing. */
-  carryOut() {
-    const files = this.results();
-    for (const { path } of files)
-      try {
-        accessSync(path, constants.W_OK);
-      } catch {
-        throw new Locked(path);
-      }
-    // Beside the file first, so that a full disk can't leave half of one.
-    const ready: { path: string; from: string; was?: string }[] = [];
-    const done: typeof ready = [];
-    try {
-      const add = (path: string, text: string, was?: string) => {
-        const from = join(dirname(path), `.${packageName}-${randomUUID()}`);
-        ready.push({ path, from, was });
-        writeFileSync(from, text, { flag: "wx" });
-        if (was !== undefined) chmodSync(from, statSync(path).mode);
-      };
-      for (const [path, text] of this.made) add(path, text);
-      for (const { path, text, was } of files) add(path, text, was);
-      for (const { path, was } of files)
-        if (readFileSync(path, "utf8") !== was) throw new Different(path);
-      const since = files.map(({ path }) => statSync(path).mtimeMs);
-      for (const each of ready) {
-        if (each.was === undefined && existsSync(each.path))
-          throw new Different(each.path);
-        renameSync(each.from, each.path);
-        done.push(each);
-      }
-      for (const [i, { path, ...file }] of files.entries())
-        remember(path, {
-          ...file,
-          since: since[i],
-          at: statSync(path).mtimeMs,
-        });
-    } catch (error) {
-      for (const { path, was } of done)
-        if (was === undefined) rmSync(path, { force: true });
-        else writeFileSync(path, was);
-      if (error instanceof Different) throw error;
-      throw new Locked(String(error));
-    } finally {
-      for (const { from } of ready) rmSync(from, { force: true });
-    }
-    return [...this.made.keys(), ...files.map(({ path }) => path)];
-  }
-}
-
-// ---- The changes ----
-
-/** Something to give it: a name alone where that's enough, or with a value. */
-type Added = [name: string, value: string];
-
-/** What's between two things in a tag or an object: a line of its own, or not. */
-function gapIn({ text }: File, start: number, next: Tree.Node | undefined) {
-  const gap = next ? text.slice(start, next.start!) : "";
-  return /^\s*\n\s*$/.test(gap) ? gap : " ";
-}
-
-/** Puts these in the tag, or in the options of `start()`. */
-function add({ file, node }: Start, added: Added[], plan: Plan) {
-  if (!added.length) return;
-  if (node.type === "JSXOpeningElement") {
-    const at = node.typeParameters?.end ?? node.name.end!;
-    const gap = gapIn(file, at, node.attributes[0]);
-    const text = added
-      .map(([name, value]) => (value === "true" ? name : `${name}={${value}}`))
-      .map((each) => gap + each)
-      .join("");
-    return plan.edit(file, [{ start: at, end: at, text }]);
-  }
-  const said = added.map(([name, value]) =>
-    name === value ? name : `${name}: ${value}`,
-  );
-  const options = node.arguments[0] as Tree.ObjectExpression | undefined;
-  const last = options?.properties.at(-1);
-  if (options && last) {
-    const gap = gapIn(file, options.start! + 1, options.properties[0]);
-    const text = said.map((each) => `,${gap}${each}`).join("");
-    return plan.edit(file, [{ start: last.end!, end: last.end!, text }]);
-  }
-  const [start, end] = options
-    ? [options.start!, options.end!]
-    : [node.end - 1, node.end - 1];
-  plan.edit(file, [{ start, end, text: `{ ${said.join(", ")} }` }]);
-}
 
 /** Whether pointing at something sounds, and where that's written. */
 function hoverIn({ node }: Start): { now: Hover; at?: Node; value?: Node } {
@@ -257,32 +143,8 @@ function begin(
       : `${about}/** @type {import(${quote}${from}${quote}).Changes} */\nexport const changes = ${values}${semi}\n`,
   );
 
-  // As the file has its other imports, with or without the ending.
-  const imports = file.tree.body.filter(
-    (each) => each.type === "ImportDeclaration",
-  ) as (Tree.ImportDeclaration & Node)[];
-  const ending = imports
-    .map(({ source }) => source.value.match(/^[.@~$].*\.([cm]?[jt]sx?)$/)?.[1])
-    .find(Boolean);
-  const isTaken = [...within(file.tree as unknown as Node)].some(
-    ({ node }) =>
-      (node.type === "Identifier" || node.type === "JSXIdentifier") &&
-      node.name === "changes",
-  );
-  const name = isTaken ? "soundChanges" : "changes";
-  const what = isTaken ? "changes as soundChanges" : "changes";
-  const file_ = `./sound-changes${ending ? `.${typed && ending.includes("t") ? "ts" : "js"}` : ""}`;
-  const last = imports.at(-1)!;
-  const before = file.text
-    .slice(file.text.lastIndexOf("\n", last.start) + 1)
-    .match(/^[ \t]*/)![0];
-  plan.edit(file, [
-    {
-      start: last.end,
-      end: last.end,
-      text: `\n${before}import { ${what} } from ${quote}${file_}${quote}${semi}`,
-    },
-  ]);
+  const name = nameFor(file, "changes", "soundChanges");
+  bringIn(file, "changes", name, besideFile(file, "sound-changes"), plan);
   return ["changes", name];
 }
 
@@ -598,34 +460,39 @@ function putMark(project: Project, mark: Mark, plan: Plan) {
 
 // ---- All of it ----
 
+/** Why something wasn't written, or the error itself if it's another one. */
+export function reasonFor(error: unknown, root: string) {
+  const why: Reason | undefined =
+    error instanceof Broken
+      ? "broken"
+      : error instanceof Unclear
+        ? "unclear"
+        : error instanceof Different
+          ? "different"
+          : error instanceof Locked
+            ? "locked"
+            : undefined;
+  if (!why) throw error;
+  return {
+    why,
+    ...(error instanceof Broken && { file: relative(root, error.file) }),
+  };
+}
+
+/** An answer, with the files that are different for it. */
+export type Answer = SaveAnswer & { files: string[] };
+
 /** Saves what it can, and says what's left. */
-export function save(
-  root: string,
-  request: SaveRequest,
-): SaveAnswer & {
-  files: string[];
-} {
+export function save(root: string, request: SaveRequest): Answer {
   const project = new Project(realpathSync(root));
   const plan = new Plan();
-  const answer: SaveAnswer & { files: string[] } = {
+  const answer: Answer = {
     changes: false,
     wrote: false,
     marks: [],
     files: [],
   };
-  const reasonFor = (error: unknown): Reason => {
-    if (error instanceof Broken) return "broken";
-    if (error instanceof Unclear) return "unclear";
-    if (error instanceof Different) return "different";
-    if (error instanceof Locked) return "locked";
-    throw error;
-  };
-  const whyOf = (error: unknown) => ({
-    why: reasonFor(error),
-    ...(error instanceof Broken && {
-      file: relative(project.root, error.file),
-    }),
-  });
+  const whyOf = (error: unknown) => reasonFor(error, project.root);
   const left: string[] = [];
   for (const mark of request.marks)
     try {
@@ -658,6 +525,12 @@ export function save(
 const isName = (name: unknown): name is string =>
   typeof name === "string" && /^[\w$-]{1,60}$/.test(name);
 
+/** Where a file is, as an app or the library has it. */
+const isFile = (path: unknown) =>
+  typeof path === "string" &&
+  path.length < 200 &&
+  /^(https?:\/\/[\w.:[\]-]+)?(\/[\w-][\w.-]*)+$/.test(path);
+
 /** Only names, numbers, plain words and yes or no, a few levels deep. */
 function areValues(value: unknown, depth = 0): boolean {
   if (typeof value === "number") return Number.isFinite(value);
@@ -668,7 +541,10 @@ function areValues(value: unknown, depth = 0): boolean {
     depth < 4 &&
     Object.entries(value).every(
       ([key, value]) =>
-        isName(key) && key !== "__proto__" && areValues(value, depth + 1),
+        isName(key) &&
+        key !== "__proto__" &&
+        // Which file a sound is, where no other sound has it.
+        ((key === "real" && isFile(value)) || areValues(value, depth + 1)),
     )
   );
 }
@@ -685,7 +561,8 @@ const isMade = ({ made, code }: { made?: unknown; code?: unknown }) =>
 
 /** The request, if that's all it is. */
 export function asked(from: unknown): SaveRequest | undefined {
-  const { given, next, marks, hover } = (from ?? {}) as Partial<SaveRequest>;
+  const { given, next, marks, hover, preset } = (from ??
+    {}) as Partial<SaveRequest>;
   const isObject = (value: unknown) => typeof value === "object" && !!value;
   if (
     !isObject(given) ||
@@ -694,6 +571,7 @@ export function asked(from: unknown): SaveRequest | undefined {
     !areValues(next) ||
     !Array.isArray(marks) ||
     marks.length > 200 ||
+    (preset !== undefined && !isPreset(preset)) ||
     (hover !== undefined && (!isHover(hover?.given) || !isHover(hover.next)))
   )
     return undefined;
@@ -722,6 +600,7 @@ export function asked(from: unknown): SaveRequest | undefined {
         next: next!,
         marks,
         ...(hover && { hover: { given: hover.given, next: hover.next } }),
+        ...(preset && { preset }),
       }
     : undefined;
 }

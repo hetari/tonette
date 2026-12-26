@@ -2,8 +2,9 @@ import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { packageName } from "@/lib/site";
 import { after, isVersion } from "@/lib/version";
-import type * as Save from "./save";
+import type * as Save from "./bring";
 import { commandFor, install, installed } from "./install";
+import { HOME } from "./library";
 
 const isLocal = (address: string | undefined) => {
   try {
@@ -39,7 +40,8 @@ async function body(request: IncomingMessage) {
  * Answers the panel, on this computer only. A page anywhere else can't ask for
  * anything, and one without the key only which version this is. Only this app's
  * page is given the key. All it can ask for is a newer version of this package,
- * and to have the sounds in the app's code changed.
+ * and to have the sounds in the app's code changed, with a preset of the library
+ * if one was picked.
  */
 export function answering(root: string, key: string, restart: () => void) {
   // Another one says that the server has started again.
@@ -69,7 +71,12 @@ export function answering(root: string, key: string, restart: () => void) {
     if (method === "OPTIONS") return reply(204);
     // Without the key, as the page that's just been updated has an old address.
     if (method === "GET")
-      return reply(200, { id, version: installed(root), saves: true });
+      return reply(200, {
+        id,
+        version: installed(root),
+        saves: true,
+        library: HOME,
+      });
     // A form on a page can send text, but not this.
     if (
       method !== "POST" ||
@@ -89,7 +96,7 @@ export function answering(root: string, key: string, restart: () => void) {
         const { asked, save } = await saver();
         const wanted = asked(saving);
         if (!wanted) return reply(400);
-        const { files, ...answer } = save(root, wanted);
+        const { files, ...answer } = await save(root, wanted);
         if (files.length) say(`saved in ${files.join(", ")}`);
         return reply(200, answer);
       } catch (error) {
