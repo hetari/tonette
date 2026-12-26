@@ -42,7 +42,7 @@
   --primary: var(--color-neutral-50);
   --primary-hover: var(--color-neutral-200);
   --primary-foreground: var(--color-neutral-900);
-  /* The pen that underlines Install in the contents. The only accent. */
+  /* The pen that marks Install and what's new in the menu. The only accent. */
   --doodle: var(--color-amber-400);
   /* The ring just inside a control's edge. */
   --ring: rgb(255 255 255 / 0.05);

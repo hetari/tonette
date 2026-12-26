@@ -11,7 +11,7 @@ import { SoundPills } from "@/components/library/sound-pills";
 import { Wave } from "@/components/library/wave";
 import { textLinkClass } from "@/components/outside-link";
 import { Swap } from "@/components/swap";
-import { h2Class } from "@/components/wide-page";
+import { h2Class, topBarClass } from "@/components/wide-page";
 import { choosePreset, useChosenPreset } from "@/lib/chosen-preset";
 import {
   fileOf,
@@ -30,6 +30,7 @@ import { track } from "@/lib/track";
 import { useInTurn } from "@/lib/use-in-turn";
 import { useTakes } from "@/lib/use-takes";
 import { useWake } from "@/lib/use-wake";
+import { cn } from "@/lib/utils";
 import { whenNear } from "@/lib/when-near";
 
 const isReal = (sound: string) => things.some(({ id }) => id === sound);
@@ -132,17 +133,20 @@ export function Across({
     <>
       <div data-sound="none">
         {/* In view all the way down, to hear another sound from them all. */}
-        <div className="sticky top-0 z-20 mt-10 grid items-center gap-x-6 bg-background py-3 lg:grid-cols-[1fr_auto_1fr]">
+        <div className={cn(topBarClass, "mt-10")}>
           <div className="max-lg:hidden">{about}</div>
-          <div className="mx-auto flex max-w-full flex-wrap justify-center">
-            <SoundPills
-              sounds={sounds}
-              heard={sound}
-              onPlay={(next) => {
-                setSound(next);
-                hear(set, next);
-              }}
-            />
+          {/* One row, which slides where there's no room for all of it. */}
+          <div className="-my-1 [scrollbar-width:none] overflow-x-auto overscroll-x-contain py-1 max-lg:-mx-4 max-lg:px-4">
+            <div className="mx-auto w-max">
+              <SoundPills
+                sounds={sounds}
+                heard={sound}
+                onPlay={(next) => {
+                  setSound(next);
+                  hear(set, next);
+                }}
+              />
+            </div>
           </div>
           <div className="flex justify-end max-lg:hidden">{get}</div>
         </div>

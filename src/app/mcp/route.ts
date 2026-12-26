@@ -37,7 +37,21 @@ const about = (origin: string) => ({
   version: "1.0.0",
   description: "Free UI sound effects for websites and apps",
   websiteUrl: `${origin}/library`,
-  icons: [{ src: `${origin}/icon.svg`, mimeType: "image/svg+xml" }],
+  // On white: apps show it on their own background, light or dark. Claude
+  // doesn't read these. It shows the icon of the whole domain, or the one that's
+  // uploaded with a listing in its directory.
+  icons: [
+    {
+      src: `${origin}/logo-on-white.png`,
+      mimeType: "image/png",
+      sizes: ["512x512"],
+    },
+    {
+      src: `${origin}/logo-on-white.svg`,
+      mimeType: "image/svg+xml",
+      sizes: ["any"],
+    },
+  ],
 });
 const capabilities = {
   tools: {},

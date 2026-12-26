@@ -21,7 +21,7 @@ import { thingCards } from "@/components/library/thing-cards";
 import { MuteButton } from "@/components/mute-button";
 import { textLinkClass } from "@/components/outside-link";
 import { SoundMenu } from "@/components/sound-menu";
-import { h2Class } from "@/components/wide-page";
+import { h2Class, topBarClass } from "@/components/wide-page";
 import { choosePreset, useChosenPreset } from "@/lib/chosen-preset";
 import {
   byKind,
@@ -265,10 +265,7 @@ export function Library({
       </div>
 
       {/* It stays in view, to hear the same thing from another preset. */}
-      <div
-        data-sound="none"
-        className="sticky top-0 z-20 mt-6 grid items-center gap-x-6 bg-background py-3 lg:grid-cols-[1fr_auto_1fr]"
-      >
+      <div data-sound="none" className={cn(topBarClass, "mt-6")}>
         <div className="max-lg:hidden">{about}</div>
         <div
           onPointerEnter={prepareChoosing}

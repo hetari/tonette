@@ -12,6 +12,14 @@ export const h2Class = `text-[clamp(30px,4.5vw,42px)]/[1.1] ${bigClass}`;
 export const h3Class = "px-4 text-title";
 
 /**
+ * What stays at the top of a wide page. On small screens it's as wide as the
+ * screen, or Safari on iPhone shows the page above it, behind the clock. In an
+ * app's own browser the clock can be over the page itself.
+ */
+export const topBarClass =
+  "sticky top-0 z-20 grid items-center gap-x-6 bg-background pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 max-lg:-mr-[max(1rem,env(safe-area-inset-right))] max-lg:-ml-[max(1rem,env(safe-area-inset-left))] max-lg:pr-[max(1rem,env(safe-area-inset-right))] max-lg:pl-[max(1rem,env(safe-area-inset-left))] lg:grid-cols-[1fr_auto_1fr]";
+
+/**
  * A page to look through, not one to read: 1120px wide, with a big centred
  * title, and a head of its own where the others have a contents menu.
  */

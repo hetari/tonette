@@ -250,6 +250,10 @@ export function LinkPreviews({
         className={cn(
           "pointer-events-none fixed top-0 left-0 z-30",
           shown?.below ? "origin-top" : "origin-bottom",
+          // Seen through is not enough: Safari on iPhone looks for a bar at the
+          // top of the screen, to paint what's above it. It would find this.
+          !isOpen && "invisible transition-[visibility] duration-120",
+          shown?.instant && "transition-none",
         )}
       >
         <div

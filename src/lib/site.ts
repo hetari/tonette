@@ -27,6 +27,12 @@ export const pages = [
   { label: "FAQ", href: "/faq" },
 ];
 
+/**
+ * The one that's new, which the menu beside the contents circles and tags. When
+ * it no longer is, make it `undefined`.
+ */
+export const newPage: string | undefined = "/library";
+
 /** The others, which are only at the end of a page. */
 export const morePages = [
   { label: "Guides", href: "/guides" },
