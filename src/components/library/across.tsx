@@ -172,7 +172,10 @@ export function Across({
               type="button"
               data-in-turn
               onClick={() => {
-                if (!turn.now) return turn.play(sets.map(({ id }) => id));
+                if (!turn.now) {
+                  track("library_play_all", { sound });
+                  return turn.play(sets.map(({ id }) => id));
+                }
                 // Whoever stops it has heard one they like.
                 choosePreset(turn.now);
                 turn.stop();

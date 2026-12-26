@@ -49,7 +49,7 @@ export function SoundCard({
   /** How often each was played, as the next take of it is played next. */
   const times = useRef<Record<string, number>>({});
   const play = useCallback(
-    (sound: string, wanted?: number) => {
+    (sound: string, wanted?: number, way: "demo" | "pill" = "demo") => {
       const { takes = 1 } = made[sound];
       const time = times.current[sound] ?? 0;
       times.current[sound] = time + 1;
@@ -57,6 +57,7 @@ export function SoundCard({
       // A demo can play one that belongs to another card, like a plain click.
       if (sounds.includes(sound))
         setHeard(({ plays }) => ({ sound, take, plays: plays + 1 }));
+      track("library_play", { set: from, sound, way });
       return playFile(from, sound, take);
     },
     [from, made, sounds],
@@ -110,10 +111,7 @@ export function SoundCard({
         <SoundPills
           sounds={sounds}
           heard={heard.sound}
-          onPlay={(sound) => {
-            play(sound);
-            track("library_play", { set: from, sound });
-          }}
+          onPlay={(sound) => play(sound, undefined, "pill")}
         />
         <a
           href={file}

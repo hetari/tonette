@@ -164,6 +164,8 @@ export function Library({
     // Nearly always there, and then it's still the press that plays it.
     const { understand } = engine ?? (await loadEngine());
     const { first, sounds, fits } = understand(words);
+    // The words stay in the browser: only how it was asked, and what it found.
+    track("library_search", { way, result: first });
     if (first === "sound") {
       playFile(sounds[0].id in thingSounds ? THINGS : chosen, sounds[0].id);
       setCue((cue) => cue + 1);

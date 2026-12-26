@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { buttonClass } from "@/components/button";
+import { track } from "@/lib/track";
 
 /** A grid of cards, with the first few in view and a button for the rest. */
 export function Shelf<T>({
@@ -47,6 +48,7 @@ export function Shelf<T>({
             type="button"
             aria-expanded={isAll}
             onClick={() => {
+              if (!isAll) track("library_show_all", { what });
               setAll(!isAll);
               // Or the page would end somewhere far below it.
               if (isAll) top.current!.scrollIntoView();
