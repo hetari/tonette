@@ -195,14 +195,14 @@ export function startsIn(project: Project): Start[] {
   return found;
 }
 
-/** What it's given as `changes`, or nothing if that isn't there. */
-export function givenTo({ node }: Start): Node | undefined {
+/** What it's given as `changes`, or by another name, if that's there. */
+export function givenTo({ node }: Start, name = "changes"): Node | undefined {
   if (node.type === "JSXOpeningElement") {
     let found: Node | undefined;
     for (const attribute of node.attributes) {
       if (attribute.type !== "JSXAttribute")
         throw new Unclear("Its props come from somewhere else.");
-      if (attribute.name.name !== "changes") continue;
+      if (attribute.name.name !== name) continue;
       const { value } = attribute;
       if (value?.type !== "JSXExpressionContainer")
         throw new Unclear("Not an expression.");
@@ -218,7 +218,7 @@ export function givenTo({ node }: Start): Node | undefined {
     if (property.type !== "ObjectProperty" || property.computed)
       throw new Unclear("Its options come from somewhere else.");
     const { key } = property;
-    if (key.type === "Identifier" && key.name === "changes")
+    if (key.type === "Identifier" && key.name === name)
       return plain(property.value);
   }
 }

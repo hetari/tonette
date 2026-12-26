@@ -1,7 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { play as playSound, type PlayOptions, type Sound } from "./engine";
+import {
+  isFile,
+  play as playSound,
+  type PlayOptions,
+  type Sound,
+} from "./engine";
 import { prepare } from "./struck/real";
 import type { Sounds } from "./match";
 import { controls } from "./controls";
@@ -22,6 +27,7 @@ import {
 import { hoverFrom } from "./changes";
 import {
   hasOwn,
+  difference,
   howItDiffers,
   isChanged,
   isUnsaid,
@@ -673,13 +679,72 @@ export function keepUp(key: string, like: Part) {
   });
 }
 
-/** Starts the set again from a preset. How single sounds differ stays. */
-export function applyPreset(base: Sounds, name: string) {
+/**
+ * How single sounds differ, for another preset. One that plays another's file
+ * plays that one's in the new preset, as the files of this one have no place
+ * there. So does one that plays another just as it is, once there are files.
+ */
+function ownIn(base: Sounds): Pick<State, "edits" | "detached"> {
+  const { set, sounds, edits, detached } = get();
+  const own = { edits: { ...edits }, detached: { ...detached } };
+  for (const id of soundIds) {
+    const sound = sounds[id];
+    if (!edits[id] && !detached[id]) continue;
+    const like = isFile(sound)
+      ? sound.real !== set[id].real &&
+        soundIds.find((other) => set[other].real === sound.real)
+      : isFile(base[id]) &&
+        soundIds.find((other) => other !== id && same(sounds[other], sound));
+    // A file of someone's own stays.
+    if (!like) continue;
+    const more = difference(isFile(sound) ? set[like] : sounds[like], sound);
+    delete more.real;
+    const kept = isFile(base[like])
+      ? more
+      : "volume" in more && { volume: more.volume };
+    const next = howItDiffers(base[id], { ...base[like], ...kept });
+    own.edits[id] = next.edits;
+    own.detached[id] = next.detached;
+  }
+  return own;
+}
+
+/**
+ * Starts the set again from a preset. How single sounds differ stays. `parts`
+ * are the ones an app has, when some play a file of that preset.
+ */
+export function applyPreset(base: Sounds, name: string, parts = get().parts) {
   change(
-    { base, mix: flat, links: asItCame, match: undefined },
+    {
+      base,
+      mix: flat,
+      links: asItCame,
+      match: undefined,
+      parts,
+      ...ownIn(base),
+    },
     { label: `${name} preset`, about: "all" },
   );
   previewSoon();
+}
+
+/** The parts with the files they have in the code, whatever was picked since. */
+export function ownFiles() {
+  const { parts } = get();
+  return (
+    parts &&
+    Object.fromEntries(
+      Object.entries(parts).map(([name, part]) => {
+        const { real } = initial.parts?.[name]?.detached ?? {};
+        return [
+          name,
+          isFile({ real }) && isFile(part.detached ?? {})
+            ? { ...part, detached: { ...part.detached, real } }
+            : part,
+        ];
+      }),
+    )
+  );
 }
 
 /**
@@ -688,12 +753,14 @@ export function applyPreset(base: Sounds, name: string) {
  */
 export function applyMatch(match: Match) {
   const design = { ...startingDesign, ...match.found };
+  const base = setFrom(designSound(design));
   change(
     {
-      base: setFrom(designSound(design)),
+      base,
       mix: flat,
       links: asItCame,
       match,
+      ...ownIn(base),
     },
     { label: match.site ? `${match.site} match` : "match" },
   );
@@ -864,11 +931,12 @@ export function playInstead(from: SoundId | null) {
 }
 
 /** Plays one while it's only pointed at. Null stops it. */
-export function hearFirst(id: SoundId | null) {
+export function hearFirst(what: SoundId | Sound | null) {
   player.claim();
   stopTogether();
   stopPreview();
-  if (id) stopPreview = play(get().sounds[id]);
+  if (what)
+    stopPreview = play(typeof what === "string" ? get().sounds[what] : what);
 }
 
 /**
@@ -896,6 +964,22 @@ export function startFrom(work: Work, changed: boolean) {
 /** Takes this as what the code has. What's in the panel stays as it is. */
 export function savedAs(work: Work) {
   initial = { ...initial, ...workOf(work), ...derive(work) };
+}
+
+/**
+ * Has all of it said in other words, also what undo and redo go back to. Not a
+ * change, as it's the same to anyone who hears it.
+ */
+export function reword(say: <T extends Work>(work: T) => T) {
+  const now = get();
+  const work = say(workOf(now));
+  const past = now.past.map(say);
+  const future = now.future.map(say);
+  const isSame =
+    past.every((step, i) => step === now.past[i]) &&
+    future.every((step, i) => step === now.future[i]) &&
+    same(work, workOf(now));
+  if (!isSame) set({ ...work, ...derive(work), past, future });
 }
 
 /** What the app's code has, and what "Reset" goes back to. */
@@ -938,6 +1022,8 @@ export function resetSet() {
       mix: initial.mix,
       links: initial.links,
       match: undefined,
+      parts: ownFiles(),
+      ...ownIn(initial.base),
     },
     { label: "reset of all sounds", about: "all" },
   );

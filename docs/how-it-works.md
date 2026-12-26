@@ -86,7 +86,7 @@ In code it's the same few words, in `changes`. The package works the 44 sounds o
 ## On localhost and live
 
 <p align="center">
-  <img src="images/development-production.svg" alt="While you build, on localhost, your app has the sounds, about 11 KB zipped, and the panel. Live, in your production build, it has the sounds and no panel." width="960">
+  <img src="images/development-production.svg" alt="While you build, on localhost, your app has the sounds, about 12 KB zipped, and the panel. Live, in your production build, it has the sounds and no panel." width="960">
 </p>
 
 The panel loads behind a check that Next.js, Vite and other bundlers fill in when they build for production. The check is then never true, so they leave the panel out. You don't have to remove anything before you ship.

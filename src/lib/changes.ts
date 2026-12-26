@@ -1,4 +1,4 @@
-import { defaults, unnamed, type Sound } from "./engine";
+import { defaults, isFile, unnamed, type Sound } from "./engine";
 import type { SoundId } from "./sounds";
 
 // What an app's code says about its sounds, as short as the change was: "Glass,
@@ -15,7 +15,9 @@ export type PresetName =
   | "Arcade"
   | "Switch"
   | "Air"
-  | "Keys";
+  | "Keys"
+  /** The package's own sounds, for an app that has a preset of the library. */
+  | "Original";
 
 /** What's changed about all the sounds together. */
 export interface WholeChange {
@@ -42,9 +44,29 @@ export type Changes = { all?: WholeChange } & {
   [K in SoundId]?: SoundChange;
 } & { [name: string]: SoundChange | WholeChange | undefined };
 
+/**
+ * A preset of the library, as `tonette add` puts it in an app: files, and how
+ * many takes there are of each.
+ */
+export interface FilePreset {
+  name: string;
+  /** Where the app serves them, like "/sounds/upright". */
+  folder: string;
+  /** By the name of the sound: `click` is click.mp3, click-2.mp3, click-3.mp3. */
+  takes: { [name: string]: number };
+}
+
 /** What an app gives `<Sounds />`. */
 export interface Given {
+  /** Files in place of the package's own sounds. */
+  preset?: FilePreset;
   sounds?: Record<string, Partial<Sound> | undefined>;
+  /** The preset's name, once its files are in `sounds`. */
+  name?: string;
+  /** What the preset has besides those, before the app's changes. */
+  under?: Changes;
+  /** The same as the app gave it, once there's a preset in it. */
+  app?: Given;
   changes?: Changes;
   /** Whether pointing at a button or a link sounds. */
   hover?: Hover;
@@ -66,6 +88,19 @@ export const hoverFrom = ({
 }): Hover =>
   !!hover && (pointing && Object.keys(pointing).length ? pointing : true);
 
+/**
+ * A sound made from another. One that's a file is only that while the other is
+ * one too, so that an app that goes from files to Glass is Glass all over.
+ */
+export function madeFrom(start: Sound, values: Partial<Sound>): Sound {
+  const sound = { ...start, ...values };
+  if (isFile(values) && !isFile(start)) {
+    if (start.real) sound.real = start.real;
+    else delete sound.real;
+  }
+  return unnamed(sound);
+}
+
 /** Makes no sound at all. */
 export const silence: Sound = { ...defaults, volume: 0 };
 
@@ -85,7 +120,7 @@ export function withChanges(
         : from && !asked.includes(from)
           ? make(from, [...asked, name])
           : (own ?? set.tap);
-    return unnamed({ ...start, ...values });
+    return madeFrom(start, values);
   };
   const names = Object.keys({ ...set, ...changes });
   return Object.fromEntries(

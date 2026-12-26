@@ -1,3 +1,4 @@
+import { sets } from "@/lib/library";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -30,7 +31,7 @@ const data = {
       codeRepository: "https://github.com/maybepratikk/tonette",
       featureList: [
         "44 UI sound effects for buttons, switches, typing, menus, alerts and more",
-        "Nine presets, and sliders for pitch, length, loudness, brightness and room",
+        `${sets.length} presets, and sliders for pitch, length, loudness, brightness and room`,
         "Sounds matched to a website from its link",
         "A checker for sounds that are too loud, too long or too alike",
         "An npm package for React apps, with a toolbar on localhost to tune the sounds there",

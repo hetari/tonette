@@ -1,4 +1,4 @@
-import { length, schedule, type Sound } from "./engine";
+import { length, schedule, whenReady, type Sound } from "./engine";
 
 const RATE = 44100;
 
@@ -16,7 +16,8 @@ function repeatably(action: () => void) {
 }
 
 /** Renders a sound to samples with the same engine that plays it live. */
-export function render(sound: Sound) {
+export async function render(sound: Sound) {
+  await whenReady(sound);
   const frames = Math.ceil((length(sound) + 0.02) * RATE);
   const ctx = new OfflineAudioContext(2, frames, RATE);
   // Vary is for live playing: a drawing or a file should come out the same, and

@@ -1,4 +1,4 @@
-import type { Changes, Hover } from "./changes";
+import type { Changes, FilePreset, Hover, SoundChange } from "./changes";
 
 // What the panel and the helper in the app's dev server say to each other when
 // someone presses Save.
@@ -69,7 +69,33 @@ export interface SaveRequest {
   marks: Mark[];
   /** Whether pointing at something sounds, once that's to change. */
   hover?: { given: Hover; next: Hover };
+  /**
+   * A preset of the library that the app has to have first, by its name there.
+   * What's in `next` goes on top of that.
+   */
+  preset?: string;
 }
+
+/** The app's `changes` without a preset of the panel's, as another one comes. */
+export function withoutPreset({ all, ...rest }: Changes): Changes {
+  const its = { ...all };
+  delete its.preset;
+  return Object.keys(its).length ? { all: its, ...rest } : rest;
+}
+
+/** The same with files that are somewhere else by now. */
+export const movedTo = <T extends object>(all: T, from: string, to: string) =>
+  Object.fromEntries(
+    Object.entries(all).map(([name, change]) => {
+      const { real } = (change ?? {}) as SoundChange;
+      return [
+        name,
+        real?.startsWith(`${from}/`)
+          ? { ...change, real: `${to}${real.slice(from.length)}` }
+          : change,
+      ];
+    }),
+  ) as T;
 
 /**
  * What `changes` have to be when some elements are left as they are. What's said
@@ -93,7 +119,9 @@ export type Reason =
   /** It can't be written to. */
   | "locked"
   /** A file of it can't be read, as there's an error in it. */
-  | "broken";
+  | "broken"
+  /** The library can't be reached, and that's where a preset comes from. */
+  | "away";
 
 export interface SaveAnswer {
   /** Whether `changes` are as asked. */
@@ -105,4 +133,6 @@ export interface SaveAnswer {
   why?: Reason;
   /** The one that's broken, from the project's folder. */
   file?: string;
+  /** The preset of the library that the app has now, if it was asked for. */
+  preset?: FilePreset;
 }

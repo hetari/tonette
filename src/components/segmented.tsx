@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /** One choice from a few, side by side. The highlight slides between them. */
@@ -15,7 +15,7 @@ export function Segmented<T extends string>({
   className,
 }: {
   label: string;
-  options: readonly { value: T; label: string }[];
+  options: readonly { value: T; label: string; icon?: ReactNode }[];
   value: T;
   onChange: (value: T) => void;
   /** Every press, including on the one already chosen. */
@@ -51,7 +51,7 @@ export function Segmented<T extends string>({
           <label
             key={option.value}
             className={cn(
-              "relative flex h-7 flex-1 basis-0 items-center justify-center rounded-full transition-[color,scale] duration-150 ease-out active:scale-[0.97] has-focus-visible:halo pointer-coarse:h-9",
+              "relative flex h-7 flex-1 basis-0 items-center justify-center gap-1.5 rounded-full transition-[color,scale] duration-150 ease-out active:scale-[0.97] has-focus-visible:halo pointer-coarse:h-9",
               option.value === value
                 ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -67,6 +67,7 @@ export function Segmented<T extends string>({
               onClick={onPress}
               className="sr-only"
             />
+            {option.icon}
             {option.label}
           </label>
         ))}

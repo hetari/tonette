@@ -11,6 +11,8 @@ import { Press } from "./update";
 const SAVED = 2000;
 /** The most an app takes to have what was saved. */
 const LOADED = 6000;
+/** Longer than this, and it says that it's at it. */
+const LONG = 400;
 
 /** What there is to say after a save, if it isn't all in the code. */
 function about({
@@ -30,6 +32,11 @@ function about({
     return [
       `${left} left for your agent`,
       `${wrote ? "Saved the rest. " : ""}It isn’t certain where this goes in your code, so nothing was changed there`,
+    ];
+  if (why === "away")
+    return [
+      "Can’t reach the library",
+      "The preset’s files come from there. Nothing was saved",
     ];
   if (why === "different")
     return ["Your code has changed", "It isn’t what this page started with"];
@@ -72,6 +79,7 @@ export function Keep({
     justSaved ? "saved" : undefined,
   );
   const [busy, setBusy] = useState(false);
+  const [isLong, setLong] = useState(false);
   const [answer, setAnswer] = useState<{ saved: Saved; at: string }>();
   const [blocked, setBlocked] = useState<string | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
@@ -115,7 +123,10 @@ export function Keep({
     if (empty || busy) return;
     setBusy(true);
     setAnswer(undefined);
+    const long = setTimeout(() => setLong(true), LONG);
     const saved = await save!();
+    clearTimeout(long);
+    setLong(false);
     setBusy(false);
     setAnswer({ saved, at });
     if (saved.changes && (saved.wrote || !saved.left)) setDid("saved");
@@ -183,7 +194,7 @@ export function Keep({
                 </span>
               }
             >
-              Save
+              {isLong ? "Saving…" : "Save"}
             </Swap>
           ) : (
             <Swap
@@ -200,7 +211,13 @@ export function Keep({
             </Swap>
           )}
           <span aria-live="polite" className="sr-only">
-            {did === "saved" ? "Saved" : did === "copied" ? "Copied" : ""}
+            {isLong
+              ? "Saving"
+              : did === "saved"
+                ? "Saved"
+                : did === "copied"
+                  ? "Copied"
+                  : ""}
           </span>
         </button>
         {save && (

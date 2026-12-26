@@ -203,19 +203,29 @@ export function print(
   return tall(value, style, before);
 }
 
+/** What to write behind a line, by its key. */
+export type Notes = Record<string, string>;
+const noteFor = (key: string, notes: Notes) =>
+  Object.hasOwn(notes, key) ? ` // ${notes[key]}` : "";
+
 /** The same with a line for each. */
-export function tall(value: Values, style: Style, before = "") {
+export function tall(
+  value: Values,
+  style: Style,
+  before = "",
+  notes: Notes = {},
+) {
   const inner = before + style.indent;
   const lines = Object.entries(value).map(([key, value]) => {
     const name = `${keyText(key, style)}: `;
-    return `${inner}${name}${print(value, style, inner, name.length + 1)},\n`;
+    return `${inner}${name}${print(value, style, inner, name.length + 1)},${noteFor(key, notes)}\n`;
   });
   return `{\n${lines.join("")}${before}}`;
 }
 
-const lineStart = (text: string, at: number) =>
+export const lineStart = (text: string, at: number) =>
   text.lastIndexOf("\n", at - 1) + 1;
-const indentAt = (text: string, at: number) =>
+export const indentAt = (text: string, at: number) =>
   text.slice(lineStart(text, at)).match(/^[ \t]*/)?.[0] ?? "";
 
 /** What to change in an object for it to come to these values. */
@@ -224,6 +234,7 @@ export function toBecome(
   object: Node,
   next: Values,
   style: Style,
+  notes: Notes = {},
 ): Edit[] {
   const node = plain(object) as Tree.ObjectExpression & Node;
   if (node.type !== "ObjectExpression") return unclear("Not an object.");
@@ -262,7 +273,7 @@ export function toBecome(
       const to = next[key];
       if (same(now[key], to)) return;
       if (isValues(now[key]) && isValues(to))
-        return edits.push(...toBecome(text, value, to, style));
+        return edits.push(...toBecome(text, value, to, style, notes));
       return edits.push({
         start: value.start,
         end: value.end,
@@ -273,6 +284,9 @@ export function toBecome(
     const [comma] = text.slice(property.end).match(/^\s*,/) ?? [""];
     let end = property.end + comma.length;
     let start = property.start;
+    // What was written behind it here goes with it, and nobody's own words.
+    const note = noteFor(key, notes);
+    if (note && text.startsWith(note, end)) end += note.length;
     const isAlone = !text.slice(lineStart(text, start), start).trim();
     const [rest] = text.slice(end).match(/^[ \t]*(\n|$)/) ?? [];
     if (isAlone && rest !== undefined) {
@@ -306,7 +320,9 @@ export function toBecome(
       edits.push({
         start: line,
         end: line,
-        text: added.map((key) => `${inner}${said(key, inner)},\n`).join(""),
+        text: added
+          .map((key) => `${inner}${said(key, inner)},${noteFor(key, notes)}\n`)
+          .join(""),
       });
     } else if (/\/[/*]/.test(whole)) {
       return unclear("A comment inside one line.");

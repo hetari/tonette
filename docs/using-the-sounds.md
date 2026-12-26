@@ -98,6 +98,38 @@ Anything you leave out uses its default. [Designing a sound](designing-a-sound.m
 
 `<Sounds />` plays the package's own, and a later version with a new middle number may improve those. What you [saved from the toolbar](toolbar.md#keep-your-changes) keeps its values. To keep a sound exactly as it is, put all of its settings in `sounds`.
 
+## A preset from the library
+
+The [library](https://tonette.maybepratik.com/library) has 42 presets, recorded or made by code, with the same 90 sounds in each. Listen there, or in [the panel's list](toolbar.md#presets), where **Save** does all of this for you. Or run the command of the one you like in your project:
+
+```bash
+npx tonette@latest add upright
+```
+
+It installs the package if it isn't there, saves the sounds as MP3s where your app keeps its static files, and writes `sound-preset.ts`, which says what each is for. Then it has your app play them:
+
+```tsx
+import { preset } from "./sound-preset";
+
+<Sounds preset={preset} />;
+```
+
+It knows Next.js, React Router and Vite, and says which files it changed. It puts [the helper](toolbar.md#update-it) in your config too, for **Save** and **Update** in the panel. Where it can't be certain, it leaves your code alone and says which lines to add. Without React, that's `start({ preset })`.
+
+| To                                  | Add this                              |
+| ----------------------------------- | ------------------------------------- |
+| Have only some of the sounds        | `--only click,success`                |
+| Have real things too, like a drawer | `--things drawer-open`                |
+| Change to another preset            | Nothing: run it with the other's name |
+| See all of them                     | `npx tonette@latest list`             |
+
+- **The 44 names still work.** `play("tap")` plays the preset's `click`. The preset has more, such as `paid`, `mention` and `zoom-in`, for `play` and `data-sound`.
+- **The panel works as before.** Pitch, length, brightness, room and the rest change a file as they change any other sound, and **Save** puts that in your code.
+- **The files are yours.** They're fetched once, by the command or by **Save**. After that your app plays its own copies. They're free for any project.
+- **It loads as it's needed.** What plays the files is only in an app that has a preset, and each sound is a file of a few kilobytes.
+
+This needs version 0.1.6 or later.
+
 ## Without React
 
 `tonette/vanilla` needs no React. In a Vue or Svelte app, or any other that Vite builds, add this to the file that starts it, like `src/main.ts`:
@@ -114,7 +146,7 @@ A page that nothing builds can take it from a CDN:
 
 ```html
 <script type="module">
-  import { start } from "https://unpkg.com/tonette@0.1.5/plain.js";
+  import { start } from "https://unpkg.com/tonette@0.1.6/plain.js";
 
   start();
 </script>
@@ -136,7 +168,7 @@ For video, prototypes and native apps, open a sound in the panel on the site and
 
 - **The first sound needs an action.** Browsers block audio until someone clicks, taps or presses a key. Until then, `play` does nothing.
 - **It runs in the browser.** Importing the package on a server is fine, but call `play` and `animate` from events or effects.
-- **It's small.** The sounds and what plays them add about 11 KB zipped to your app, and the package has no dependencies.
+- **It's small.** The sounds and what plays them add about 12 KB zipped to your app, and the package has no dependencies.
 
 ---
 

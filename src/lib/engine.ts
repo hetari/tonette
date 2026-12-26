@@ -73,8 +73,9 @@ export interface Sound {
   /** Random change in pitch on every play, in cents. */
   vary: number;
   /**
-   * What's really struck, like "key tap", as the set Keys has it. The
-   * other settings then change that from how it comes.
+   * What's really struck, like "key tap", as the set Keys has it, or where
+   * its file is, like "/sounds/upright/click". The other settings then change
+   * that from how it comes.
    */
   real?: string;
 }
@@ -254,8 +255,43 @@ export const learn = (how: Real) => {
   real = how;
 };
 
+/** A file, how fast to play it, and how loud beside its volume setting. */
+export interface Clip {
+  buffer: AudioBuffer;
+  speed: number;
+  loud: number;
+}
+
+/** Plays sounds that are files. */
+export interface Files {
+  /** How long it lasts, in seconds, or the longest it could while it loads. */
+  lasts: (sound: Sound) => number;
+  /** Gives nothing if there's no such file, or if it came too late. */
+  play: (
+    ctx: BaseAudioContext,
+    sound: Sound,
+    transpose: number,
+  ) => Clip | undefined | Promise<Clip | undefined>;
+  /** Until it can play at once. */
+  ready: (sound: Partial<Sound>) => Promise<unknown>;
+}
+
+let files: Files | undefined;
+/** Until it's here, those are silent: their settings aren't what they are. */
+export const learnFiles = (how: Files) => {
+  files = how;
+};
+
 /** Whether a sound is named after something real. */
 export const isReal = ({ real }: Partial<Sound>) => !!real && real !== "none";
+
+/** Whether it's a file, which is named after where it is. */
+export const isFile = ({ real }: Partial<Sound>) => !!real?.includes("/");
+
+/** Until a sound can play at once, which only a file has to wait for. */
+export const whenReady = async (sound: Partial<Sound>) => {
+  if (isFile(sound)) await files?.ready(sound);
+};
 
 /** The same without saying that it isn't real, which goes without saying. */
 export function unnamed(sound: Sound): Sound {
@@ -272,7 +308,7 @@ export function length(settings: Partial<Sound>): number {
   const click =
     s.click > 0 ? s.clickLength + contacts(s.clicks)[s.clicks - 1] * 1000 : 0;
   const body =
-    (isReal(s) && real?.lasts(s)) ||
+    (isFile(s) ? files?.lasts(s) : isReal(s) && real?.lasts(s)) ||
     ((s.notes - 1) * s.gap + Math.max(voice, click, 1)) / 1000;
   // An echo is done once it has fallen to a thousandth.
   const echoes =
@@ -413,13 +449,25 @@ export function schedule(
     return mix;
   };
 
+  const put = ({ buffer, speed, loud }: Clip, at: number) => {
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.playbackRate.value = speed * semitones(drift);
+    const into = through(at, at + buffer.duration / speed);
+    into.gain.value = loud;
+    source.connect(into);
+    source.start(at);
+  };
+  if (isFile(s)) {
+    const clip = files?.play(ctx, s, transpose);
+    if (clip instanceof Promise)
+      void clip.then((clip) => clip && put(clip, ctx.currentTime));
+    else if (clip) put(clip, at);
+    return out;
+  }
   const struck = isReal(s) ? real?.play(ctx, s, transpose) : undefined;
   if (struck) {
-    const source = ctx.createBufferSource();
-    source.buffer = struck;
-    source.playbackRate.value = semitones(drift);
-    source.connect(through(at, at + struck.duration));
-    source.start(at);
+    put({ buffer: struck, speed: 1, loud: 1 }, at);
     return out;
   }
 
@@ -575,6 +623,13 @@ export function wake() {
   if (navigator.userActivation?.isActive === false) return;
   const ctx = contextNow();
   if (ctx.state !== "running") start(ctx);
+}
+
+/** What plays, started if it wasn't yet, for sounds that are files. */
+export function audio(): AudioContext {
+  const ctx = contextNow();
+  if (ctx.state !== "running") start(ctx).catch(() => {});
+  return ctx;
 }
 
 /** Until it plays, when that has been asked for. */

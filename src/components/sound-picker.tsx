@@ -29,7 +29,12 @@ export function SoundPicker({
   /** The parts to pick from as well, by name, and what they're called. */
   parts?: Record<string, string>;
   /** The sounds an app uses, and how many of each are on the page. */
-  used?: { ids: SoundId[]; counts: Partial<Record<SoundId, number>> };
+  used?: {
+    ids: string[];
+    counts: Partial<Record<string, number>>;
+    /** What it has besides ours, from a preset of the library. */
+    more: string[];
+  };
   /** For all but the name, which stays when the panel closes. */
   fadeClass: string;
   inert: boolean;
@@ -48,6 +53,12 @@ export function SoundPicker({
     const part = made?.[choice.slice(5)];
     return !!used && !!part && !part.where;
   };
+  // Those of a preset are only worth a line once the app uses them.
+  const isMore = (choice: Choice) => !!used?.more.includes(choice.slice(5));
+  const isListed = (choice: Choice) =>
+    !isMore(choice) ||
+    choice === value ||
+    !!used?.ids.includes(choice.slice(5));
   const some = {
     title: "In your app",
     items: [
@@ -55,9 +66,10 @@ export function SoundPicker({
       ...(whole ? [] : soundGroups.flatMap(({ sounds }) => sounds)).filter(
         (id) => used?.ids.includes(id) || id === value,
       ),
-      ...picked.filter(isNamed),
+      ...picked.filter((choice) => isNamed(choice) && isListed(choice)),
     ],
   };
+  const others = picked.filter((choice) => isMore(choice) && !isListed(choice));
   const selected = {
     title: "Selected",
     items: picked.filter((choice) => !isNamed(choice)),
@@ -74,6 +86,9 @@ export function SoundPicker({
         ...(used && !whole
           ? [{ items: ["more"] as const, quiet: true }]
           : soundGroups.map(({ title, sounds }) => ({ title, items: sounds }))),
+        ...(whole && others.length
+          ? [{ title: "More from the library", items: others }]
+          : []),
       ]}
       nameOf={(choice) =>
         choice === "all"
@@ -83,7 +98,7 @@ export function SoundPicker({
             : (own.get(choice) ?? soundNames[choice as SoundId])
       }
       afterName={(choice) => {
-        const count = used?.counts[choice as SoundId];
+        const count = used?.counts[choice.replace(/^part:/, "")];
         return (
           <>
             {!!count && !whole && (

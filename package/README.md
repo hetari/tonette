@@ -5,14 +5,14 @@ Interface sounds for the web, made by code. Add one line and your React app has 
 [Hear all 44 sounds](https://tonette.maybepratik.com) · [Interactive Playground](https://tonette.maybepratik.com/playground)
 
 [![Version on npm](https://img.shields.io/npm/v/tonette?label=npm&color=3D6BFF&labelColor=171717)](https://www.npmjs.com/package/tonette)
-[![About 11 KB zipped](https://img.shields.io/badge/zipped-11_KB-22C873?labelColor=171717)](https://github.com/maybepratikk/tonette#good-to-know-before-you-install)
+[![About 12 KB zipped](https://img.shields.io/badge/zipped-12_KB-22C873?labelColor=171717)](https://github.com/maybepratikk/tonette#good-to-know-before-you-install)
 [![No dependencies](https://img.shields.io/badge/dependencies-0-FF8A1E?labelColor=171717)](https://github.com/maybepratikk/tonette#good-to-know-before-you-install)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-B79BFF?labelColor=171717)](https://github.com/maybepratikk/tonette/blob/main/LICENSE)
 
 - **44 sounds, no audio files.** Every one is made with the Web Audio API as it plays.
 - **They play by themselves.** Buttons, switches, tabs, menus, dialogs and sliders need no handlers.
 - **Tune them in your own app.** A panel on localhost changes them as you listen. Production builds leave it out.
-- **No dependencies.** The sounds and what plays them add about 11 KB zipped to your app.
+- **No dependencies.** The sounds and what plays them add about 12 KB zipped to your app.
 
 ![A settings page with three switches. The Tonette panel floats at the bottom right, showing the Toggle sound that was just played.](https://raw.githubusercontent.com/maybepratikk/tonette/main/docs/images/toolbar.png)
 
@@ -86,7 +86,7 @@ Now press something. That's half of it: every button has the same tap, as nothin
 
 ## Where each sound goes
 
-This is for whoever sets it up. Go through the whole app, not just the layout, and give each of these moments that it has the sound made for it:
+This is for whoever sets it up. Go through the whole app, not just the layout, and give each of these moments that it has the sound made for it. With [a preset from the library](#a-preset-from-the-library), go by the names in its file instead. It has more of them, like `paid`.
 
 | What happens                                                 | Sound                                                                  |
 | ------------------------------------------------------------ | ---------------------------------------------------------------------- |
@@ -183,7 +183,7 @@ An element can have another sound, or none:
 
 ## Change the sounds
 
-In development there's a small button at the bottom right of your app. It opens a panel with presets, a few sliders for the whole set, and every setting of each sound.
+In development there's a small button at the bottom right of your app. It opens a panel with presets, a few sliders for the whole set, and every setting of each sound. The presets are one list: the package's own first, then the 33 others of the [library](https://tonette.maybepratik.com/library). Point at one to hear it, and choose it to hear it all over your app.
 
 To change the sound of one thing, press **Select**, click it in your app and choose. It's for all of its kind, or just the one you clicked.
 
@@ -202,13 +202,40 @@ const changes: Changes = {
 <Sounds changes={changes} />;
 ```
 
-The presets are Wood, Glass, Bubble, Soft, Bell, Arcade, Switch and Air, and Keys, which sounds like a real keyboard.
+The presets here are Wood, Glass, Bubble, Soft, Bell, Arcade, Switch and Air, and Keys, which sounds like a real keyboard. `Original` is what the package comes with, for an app that has [a preset from the library](#a-preset-from-the-library).
 
 What you leave out stays as it is. Keep the object outside your component, so it isn't a new one on every render.
 
+## A preset from the library
+
+The [library](https://tonette.maybepratik.com/library) has 42 presets, recorded or made by code, with the same 90 sounds in each. One command puts one in your app:
+
+```bash
+npx tonette@latest add upright
+```
+
+It installs the package if it isn't there, saves the sounds as MP3s where your app keeps static files, and has the app play them:
+
+```tsx
+import { preset } from "./sound-preset";
+
+<Sounds preset={preset} />;
+```
+
+Without React that's `start({ preset })`. It says which files it changed. In Next.js, and in React and Vue apps with Vite, it does all of it. Elsewhere, or where it can't be sure, it says which lines to add.
+
+- **The names** are in `sound-preset.ts`, with what each is for. They go in `data-sound`, `data-plays` and `play()`. The names on this page work too: `tap` plays the preset's `click`.
+- **Only some of them** is `--only click,success`. Run it again with others to have those as well.
+- **Real things**, like a drawer or a light switch, are `--things drawer-open`.
+- **Another preset** is the same command with its name. It takes the place of the first, and keeps what you changed.
+- **All of them** are in `npx tonette@latest list`.
+- **By ear** is easier in the panel: choose one there, hear it in your app, and press **Save**. With the [helper](#use-it) that does what the command does.
+
+The panel works as it does without one. The files are fetched once, by that command or by **Save**, and then they're yours: your app plays its own copies and asks nobody. What the package needs to play them only loads in an app with a preset.
+
 ## Save changes from the panel
 
-With the [helper](#use-it) in your config, press **Save** and it's done. It writes `changes`, `hover`, and `data-sound` and `data-hover-sound` on the elements you picked, and touches nothing else. What it can't be certain about, like one item of a list or sounds that your code works out, it leaves as it is and says so. **Copy prompt** then has just that.
+With the [helper](#use-it) in your config, press **Save** and it's done. It writes `changes`, `hover`, and `data-sound` and `data-hover-sound` on the elements you picked, and touches nothing else. If you chose a preset from the library, it puts its files in your app first, as [the command](#a-preset-from-the-library) does. What it can't be certain about, like one item of a list or sounds that your code works out, it leaves as it is and says so. **Copy prompt** then has just that.
 
 The rest of this is for whoever puts a copied list in the code. A line about sounds is an entry in `changes`, and a line about something on the page is a `data-sound` on it:
 
@@ -248,6 +275,7 @@ const changes: Changes = {
 <button data-sound="delete" onClick={remove} />;
 ```
 
+- **Preset: Halo**, with a command, is [a preset from the library](#a-preset-from-the-library). Run that command in the app's folder before anything else: it saves the files and turns them on, and the other lines are about its sounds. **All sounds: Original** is `all: { preset: "Original" }`.
 - A line has everything about its sound, so it replaces the entry that's there. Entries without a line stay. **Back to normal** removes the entry.
 - If the app has no `changes` yet, make them in a file called `sound-changes` beside the one with `<Sounds />` and pass them in: `<Sounds changes={changes} />`, or `start({ changes })` [without React](#without-react). Keep its other props, also `sounds`: `changes` go on top.
 - **Move with Tap to** goes in `with`: Tap gets that setting, and all the others move as far.
@@ -372,7 +400,7 @@ On a page that nothing builds, take it from `tonette/plain`, or straight from a 
 
 ```html
 <script type="module">
-  import { start } from "https://unpkg.com/tonette@0.1.5/plain.js";
+  import { start } from "https://unpkg.com/tonette@0.1.6/plain.js";
 
   start();
 </script>

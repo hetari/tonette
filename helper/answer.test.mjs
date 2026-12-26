@@ -95,6 +95,7 @@ test("says that it's there without the key, for a page from before", async () =>
   assert.equal(answer.status, 200);
   const said = await answer.text();
   assert.equal(JSON.parse(said).saves, true);
+  assert.match(JSON.parse(said).library, /^https?:/);
   assert.equal(said.includes(key), false);
   const away = await ask("/", { headers: { origin: "https://a.com" } });
   assert.equal(away.status, 403);

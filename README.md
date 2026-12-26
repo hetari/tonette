@@ -11,12 +11,13 @@
 
 <p align="center">
   <a href="https://tonette.maybepratik.com"><b>Hear all 44 sounds</b></a> ·
-  <a href="https://tonette.maybepratik.com/playground"><b>Interactive Playground</b></a>
+  <a href="https://tonette.maybepratik.com/playground"><b>Interactive Playground</b></a> ·
+  <a href="https://tonette.maybepratik.com/library"><b>42 presets to choose from</b></a>
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/tonette"><img alt="Version on npm" src="https://img.shields.io/npm/v/tonette?label=npm&color=3D6BFF&labelColor=171717"></a>
-  <a href="#good-to-know-before-you-install"><img alt="About 11 KB zipped" src="https://img.shields.io/badge/zipped-11_KB-22C873?labelColor=171717"></a>
+  <a href="#good-to-know-before-you-install"><img alt="About 12 KB zipped" src="https://img.shields.io/badge/zipped-12_KB-22C873?labelColor=171717"></a>
   <a href="#good-to-know-before-you-install"><img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-FF8A1E?labelColor=171717"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-B79BFF?labelColor=171717"></a>
 </p>
@@ -83,16 +84,41 @@ On localhost, open the button at the bottom right to change a sound: pick a pres
 
 [Getting started](docs/getting-started.md) has the exact file for Next.js and Vite, and each step in more detail.
 
+## Or start with a preset
+
+The [library](https://tonette.maybepratik.com/library) has 42 presets: a felt piano, a typewriter, water, a watchmaker's bench. Each has the same 90 sounds, and one command puts one in your app:
+
+```bash
+npx tonette@latest add upright
+```
+
+It installs the package if you don't have it, saves the sounds in your app, and turns them on. The panel tunes them like any other. [More about presets](docs/using-the-sounds.md#a-preset-from-the-library)
+
+Or have your coding agent pick with you. Connect it once, and tell it about your app. It suggests a few presets with a link to hear them, and adds the one you choose:
+
+```bash
+claude mcp add --transport http --scope user tonette https://tonette.maybepratik.com/mcp
+```
+
+That's for Claude Code. [Claude, Cursor, VS Code, Codex and others](https://tonette.maybepratik.com/library#connect) connect with a press or a line too. It's free, with no key and no account.
+
+Not a web app? Every preset is also a folder of MP3s to download, free for any project.
+
 ## Good to know before you install
 
 - **The first sound needs a press.** Browsers keep a page silent until someone clicks, taps or presses a key.
 - **An iPhone on silent has no sounds.** That goes for all web pages, though their videos still play.
 - **It works best with real controls.** Tonette goes by what an element is, like a `button` or `role="switch"`. A `div` with only a click handler is silent until you [give it a sound](docs/toolbar.md#give-an-element-its-sound-in-code).
-- **The panel is only there while you build.** Your production build leaves it out, and about 11 KB zipped remains.
+- **The panel is only there while you build.** Your production build leaves it out, and about 12 KB zipped remains.
 - **Not everyone wants sound.** Give people [a way to turn it off](docs/toolbar.md#let-people-mute-it). `<SoundSettings />` is ready for your settings page.
 - **It's early.** See [what has been tested](#project-status).
 
 ## What's new
+
+**0.1.6 · 26 December 2026**
+
+- **42 presets, one command each.** `npx tonette@latest add upright` puts a preset of the [library](https://tonette.maybepratik.com/library) in your app and turns it on. It knows Next.js, React Router and Vite, and [says which lines to add](docs/using-the-sounds.md#a-preset-from-the-library) where it can't be certain.
+- **Names for more moments.** With a preset there are 90, such as `paid`, `mention` and `zoom-in`, and 55 real things, like a drawer or a page that turns.
 
 **0.1.5 · 25 December 2026**
 
@@ -170,9 +196,9 @@ On localhost, open the button at the bottom right to change a sound: pick a pres
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="docs/images/features/one-move.svg" alt="Eight of the nine presets, Wood, Glass, Bubble, Soft, Bell, Arcade, Switch and Air, with Glass chosen">
+<img src="docs/images/features/one-move.svg" alt="A drop-down list of presets, Wood, Glass and Bubble, with Glass chosen">
 <h3>One move changes them all</h3>
-<p>Nine presets give the whole set a character, and five sliders move it together. Each sound moves from where it is, so Success still rises and Failure still falls.</p>
+<p>One list has 42 presets, from glass to felt piano, and each gives the whole set its character. Five sliders move it together. Each sound moves from where it is, so Success still rises and Failure still falls.</p>
 </td>
 <td width="50%" valign="top">
 <img src="docs/images/features/into-your-code.svg" alt="A short list of changes, All sounds Glass pitch plus 2, Tap decay 90, Every Tile play Select, with a button that says Copy prompt">
@@ -228,6 +254,7 @@ Also in there: [movement that goes with each sound](docs/using-the-sounds.md#mov
 | Change the whole set                 | `<Sounds changes={{ all: { preset: "Glass" } }} />` |
 | Sound for links, typing or hover too | `<Sounds links typing hover />`                     |
 | Let people turn it off or down       | `<SoundSettings />`                                 |
+| Play a preset from the library       | `<Sounds preset={preset} />`                        |
 
 On localhost, the panel changes the sounds while you listen. **Save** puts what you changed in your code, and **Copy prompt** lists it for a coding agent. On the [website](https://tonette.maybepratik.com), **WAV** saves a sound as a file, with what you changed there.
 
@@ -245,7 +272,7 @@ On localhost, the panel changes the sounds while you listen. **Save** puts what 
 
 ## Privacy
 
-A live app sends nothing anywhere. On localhost, the panel asks npm whether there's a newer version, and that's all. The website counts visits and what's pressed with Google Analytics, and never sends what you type or paste. [Privacy](docs/privacy.md) lists what's stored, where, and how to clear it.
+A live app sends nothing anywhere. On localhost, the panel asks npm whether there's a newer version, and that's all. A preset's files are fetched once, when you run the command. The website counts visits and what's pressed with Google Analytics, and never sends what you type or paste. [Privacy](docs/privacy.md) lists what's stored, where, and how to clear it.
 
 ## Get help
 
@@ -278,6 +305,8 @@ Most problems are one of these:
 | [Designing a sound](docs/designing-a-sound.md) | How a sound is built, all 35 settings, presets and undo  |
 | [Matching a site](docs/matching-a-site.md)     | What Tonette reads from a page, and how it becomes sound |
 | [The sound checker](docs/sound-checker.md)     | What it listens for, its limits, and how it fixes things |
+| [The library's sounds](docs/library-sounds.md) | How the presets made by code are made, with the research |
+| [The recordings](docs/recordings.md)           | What the recorded presets are made from, and by whom     |
 
 **Look inside**
 

@@ -26,6 +26,10 @@ export function installed(root: string): string | undefined {
   }
 }
 
+/** Yarn can keep what it installs in its own files, where nobody else looks. */
+const isZipped = (root: string) =>
+  [...above(root)].some((folder) => existsSync(join(folder, ".pnp.cjs")));
+
 const LOCKS = {
   "pnpm-lock.yaml": "pnpm",
   "bun.lock": "bun",
@@ -91,7 +95,7 @@ export function install(root: string, version: string) {
     run.stderr.on("data", hear);
     run.on("error", (error) => resolve(error.message));
     run.on("close", (code) => {
-      const isIn = installed(root) === version;
+      const isIn = installed(root) === version || (!code && isZipped(root));
       if (code === 0 && isIn) return resolve(undefined);
       const why = said.trim() || `${name} stopped without saying why.`;
       if (!isIn || !why.includes(LEFT_OUT)) return resolve(why);

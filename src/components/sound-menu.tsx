@@ -20,6 +20,8 @@ const ABOVE = 36;
 const BELOW = 4;
 // How far the list stays from the panel's edges.
 const EDGE = 8;
+// With this much room it can stay under its button. That's seven of them.
+const ROOM = 240;
 
 export interface MenuGroup<T extends string> {
   title?: string;
@@ -43,8 +45,11 @@ export function SoundMenu<T extends string>({
   onClose,
   inert = false,
   over = false,
+  below = false,
   className,
   buttonClassName,
+  menuClassName,
+  listLabel = "Sounds",
   children,
 }: {
   /** What it picks, for screen readers. */
@@ -64,8 +69,13 @@ export function SoundMenu<T extends string>({
    * scrolls, so it can't be inside with the button. Otherwise it's below.
    */
   over?: boolean;
+  /** Over the panel, but only from its button down, if there's any room. */
+  below?: boolean;
   className?: string;
   buttonClassName?: string;
+  menuClassName?: string;
+  /** What's in the list, for screen readers. */
+  listLabel?: string;
   children: (state: { open: boolean; instant: boolean }) => ReactNode;
 }) {
   const order = groups.flatMap(({ items }) => items);
@@ -129,9 +139,10 @@ export function SoundMenu<T extends string>({
       const all = room.getBoundingClientRect();
       const own = root.current!.getBoundingClientRect();
       // Also as it's cut off, which is less than the room it has.
+      const under = all.bottom - own.bottom - 6 - EDGE;
       const height = Math.min(
         list.current!.scrollHeight,
-        all.height - EDGE * 2,
+        below && under >= ROOM ? under : all.height - EDGE * 2,
       );
       const lowest = all.height - EDGE - height;
       const top = Math.max(Math.min(own.bottom - all.top + 6, lowest), EDGE);
@@ -225,7 +236,7 @@ export function SoundMenu<T extends string>({
       }}
       onClick={() => choose(choice, false)}
       className={cn(
-        "flex h-8 cursor-pointer items-center gap-2 rounded-full pr-2 pl-3 text-[13px] text-foreground select-none pointer-coarse:h-10",
+        "flex h-8 cursor-pointer items-center gap-2 rounded-2xl pr-1 pl-2.5 text-[13px] text-foreground select-none pointer-coarse:h-10",
         quiet && "text-muted-foreground",
         choice === at && "bg-fill",
       )}
@@ -255,13 +266,14 @@ export function SoundMenu<T extends string>({
         open
           ? "duration-180 starting:scale-95 starting:opacity-0"
           : "hidden scale-95 opacity-0 duration-120",
+        menuClassName,
       )}
     >
       <div
         ref={list}
         id={`${id}-list`}
         role="listbox"
-        aria-label="Sounds"
+        aria-label={listLabel}
         className={cn(
           "relative quiet-scrollbar overflow-y-auto overscroll-contain p-1",
           !over && "max-h-[min(22rem,calc(100cqh-4.5rem))]",
@@ -272,7 +284,7 @@ export function SoundMenu<T extends string>({
             <div key={title} role="group" aria-label={title} className="mt-2">
               <div
                 aria-hidden
-                className="flex h-7 items-center px-3 text-xs text-muted-foreground"
+                className="flex h-7 items-center px-2.5 text-xs text-muted-foreground"
               >
                 {title}
               </div>

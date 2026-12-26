@@ -13,7 +13,12 @@ export function PageData({
 }: {
   /** From the page under the home page down to this one. */
   trail: { title: string; path: string }[];
-  article?: { description: string; updated: string };
+  article?: {
+    /** If it isn't what the trail calls the page. */
+    title?: string;
+    description: string;
+    updated: string;
+  };
 }) {
   const { title, path } = trail.at(-1)!;
   const data = {
@@ -34,7 +39,7 @@ export function PageData({
         ? [
             {
               "@type": "TechArticle",
-              headline: title,
+              headline: article.title ?? title,
               description: article.description,
               url: at(path),
               image: at("/opengraph-image.png"),

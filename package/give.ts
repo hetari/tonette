@@ -1,10 +1,26 @@
 import { complete, withChanges, type Given } from "@/lib/changes";
 import type { Sounds as Set } from "@/lib/match";
 import { originals } from "@/lib/sounds";
-import { setSounds, type SoundSet } from "../toolbar/sounds";
+import { setSounds, waitFor, type SoundSet } from "../toolbar/sounds";
 
 /** Plays the app's sounds. Gives a function for when they're others. */
-export function give({ sounds, changes }: Given) {
+export function give(given: Given): (() => void) | undefined {
+  if (!given.preset) return giveNow(given);
+  let gone = false;
+  let stop: (() => void) | undefined;
+  // Only an app that has files needs what plays them.
+  waitFor(
+    import("@/lib/files").then(({ playable }) => {
+      if (!gone) stop = giveNow(playable(given));
+    }),
+  );
+  return () => {
+    gone = true;
+    stop?.();
+  };
+}
+
+function giveNow({ sounds, changes }: Given) {
   if (!changes) {
     setSounds(sounds as SoundSet);
     return;

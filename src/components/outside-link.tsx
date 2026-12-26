@@ -6,6 +6,10 @@ import { cn } from "@/lib/utils";
 export const textLinkClass =
   "text-foreground underline decoration-muted-foreground underline-offset-3 transition-colors duration-150 ease-out hover:decoration-foreground";
 
+/** A name that goes to its page, and only looks like a link when pointed at. */
+export const nameLinkClass =
+  "underline decoration-transparent underline-offset-3 transition-colors duration-150 ease-out hover:decoration-muted-foreground";
+
 /** A link inside text, to somewhere else. */
 export function OutsideLink({
   href,

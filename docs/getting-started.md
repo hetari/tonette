@@ -44,7 +44,7 @@ yarn add tonette
 bun add tonette
 ```
 
-pnpm waits a day before it takes a new version. To have the newest one sooner, name it: `pnpm add tonette@0.1.5`.
+pnpm waits a day before it takes a new version. To have the newest one sooner, name it: `pnpm add tonette@0.1.6`.
 
 Then add `<Sounds />` once, in the file that wraps every page:
 
@@ -111,9 +111,11 @@ There's a small button at the bottom right of your app now, only on localhost. I
 
 A good order:
 
-1. **Pick a preset** that suits your app, like Glass or Soft. It changes all 44 sounds at once.
+1. **Pick a preset** that suits your app, like Glass or Soft, or a piano, a typewriter or water. The list plays each one as you point at it, and choosing one changes all 44 sounds at once.
 2. **Move the five sliders** if the set is nearly right: pitch, length, loudness, brightness and room.
 3. **Press Select** and click anything that should sound different, or that should be silent.
+
+The list has everything in the [library](https://tonette.maybepratik.com/library). **Save** puts the one you chose in your code, and [one command](using-the-sounds.md#a-preset-from-the-library) does so without the panel.
 
 Everything can be undone, so try things. [The toolbar](toolbar.md) has all of it.
 
@@ -164,7 +166,7 @@ Some people don't want sounds. Put `<SoundSettings />` in your app's settings: a
 There's nothing to switch off. Your production build keeps the sounds and leaves the panel out.
 
 <p align="center">
-  <img src="images/development-production.svg" alt="While you build, on localhost, your app has the sounds, about 11 KB zipped, and the panel. Live, in your production build, it has the sounds and no panel." width="960">
+  <img src="images/development-production.svg" alt="While you build, on localhost, your app has the sounds, about 12 KB zipped, and the panel. Live, in your production build, it has the sounds and no panel." width="960">
 </p>
 
 Before you ship:

@@ -25,11 +25,16 @@ interface Seen {
   day: string;
   days: number;
   /** On which of them each sound was last seen. */
-  on: Partial<Record<SoundId, number>>;
+  on: Partial<Record<string, number>>;
 }
 
 const isSound = (name: string | null | undefined): name is SoundId =>
   soundIds.includes(name as SoundId);
+
+/** The names a preset has besides those. */
+let more: string[] = [];
+const isNamed = (name: string | null | undefined): name is string =>
+  isSound(name) || more.includes(name!);
 
 let seen: Seen | undefined;
 /** What was seen before, by the days someone worked here, so a break is none. */
@@ -46,7 +51,7 @@ function memory() {
 }
 
 /** Gives true when one of them is new. */
-function remember(ids: Iterable<SoundId>) {
+function remember(ids: Iterable<string>) {
   const now = memory();
   const fresh = [...ids].filter((id) => now.on[id] !== now.days);
   if (!fresh.length) return false;
@@ -59,12 +64,14 @@ function remember(ids: Iterable<SoundId>) {
 
 const remembered = () => {
   const { days, on } = memory();
-  return soundIds.filter((id) => days - (on[id] ?? -Infinity) < KEEP);
+  return [...soundIds, ...more].filter(
+    (id) => days - (on[id] ?? -Infinity) < KEEP,
+  );
 };
 
 /** What the page has, and how many of each can be seen. */
 function onPage(options: Options, parts: Parts, counting: boolean) {
-  const counts = new Map<SoundId, number>();
+  const counts = new Map<string, number>();
   // What was picked and changed plays something else by now.
   const own = new Map(
     Object.values(changedOnly(parts)).flatMap(({ where, from }) =>
@@ -86,7 +93,7 @@ function onPage(options: Options, parts: Parts, counting: boolean) {
       usual,
       ...(own.get(element) ?? []),
       ...(declared(element) ?? []),
-    ].filter(isSound);
+    ].filter(isNamed);
     const one = counting && names.length && shown([element]).length;
     for (const id of new Set(names))
       counts.set(id, (counts.get(id) ?? 0) + (one || 0));
@@ -98,16 +105,23 @@ function onPage(options: Options, parts: Parts, counting: boolean) {
 }
 
 export interface InUse {
-  ids: SoundId[];
+  /** By name, with those that a preset of the library has besides ours. */
+  ids: string[];
   /** How many there are on this page. */
-  counts: Partial<Record<SoundId, number>>;
+  counts: Partial<Record<string, number>>;
+  /** Everything the preset has besides ours. */
+  more: string[];
 }
 
 export function useInUse(given: Given, options: Options, open: boolean): InUse {
   const { edits, detached, parts = NO_PARTS } = useStudio();
-  const [found, setFound] = useState<InUse>({ ids: [], counts: {} });
+  const [found, setFound] = useState<Omit<InUse, "more">>({
+    ids: [],
+    counts: {},
+  });
 
   useEffect(() => {
+    more = Object.keys(given.under ?? {});
     const look = () => {
       if (document.hidden) return;
       const here = onPage(options, parts, open);
@@ -119,7 +133,7 @@ export function useInUse(given: Given, options: Options, open: boolean): InUse {
     const soon = setTimeout(look, open ? 0 : 300);
     const timer = setInterval(look, open ? LOOK : SELDOM);
     const off = onPlay((name) => {
-      if (isSound(name) && remember([name]))
+      if (isNamed(name) && remember([name]))
         setFound((now) => ({ ...now, ids: remembered() }));
     });
     return () => {
@@ -127,24 +141,34 @@ export function useInUse(given: Given, options: Options, open: boolean): InUse {
       clearInterval(timer);
       off();
     };
-  }, [options, parts, open]);
+  }, [options, parts, open, given.under]);
 
   return useMemo(() => {
     const start = starting();
     // One with every sound in it says nothing about which are used.
-    const { sounds = {} } = given;
+    const { sounds = {}, under = {}, changes = {} } = given;
+    const extra = Object.keys(under);
     const ofApp = soundIds.every((id) => id in sounds) ? {} : sounds;
     const isEdited = (id: SoundId) =>
       !same([edits[id], detached[id]], [start.edits[id], start.detached[id]]);
     return {
+      more: extra,
       counts: found.counts,
-      ids: soundIds.filter(
-        (id) =>
-          found.ids.includes(id) ||
-          Object.hasOwn(given.changes ?? {}, id) ||
-          Object.hasOwn(ofApp, id) ||
-          isEdited(id),
-      ),
+      ids: [
+        ...soundIds.filter(
+          (id) =>
+            found.ids.includes(id) ||
+            Object.hasOwn(changes, id) ||
+            Object.hasOwn(ofApp, id) ||
+            isEdited(id),
+        ),
+        ...extra.filter(
+          (name) =>
+            found.ids.includes(name) ||
+            Object.hasOwn(changes, name) ||
+            !same(parts[name], start.parts?.[name]),
+        ),
+      ],
     };
-  }, [found, given, edits, detached]);
+  }, [found, given, edits, detached, parts]);
 }

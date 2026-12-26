@@ -57,6 +57,14 @@ Press something in your app and the panel shows the sound it made, ready to chan
 
 The list at the top of the panel has the sounds your app uses, with how many things on the page have each. It fills up as you visit other pages, and remembers them. **More sounds** has all 44.
 
+## Presets
+
+**Presets** is one list with everything in it: the nine that come with the package, under Basics, and the 33 others of the [library](https://tonette.maybepratik.com/library), by what they're made of. Point at one and it plays the sound you're on. Choose it, and your whole app has it, before anything is in your code.
+
+**Save** puts it there. For one of the library's, that's what [the command](using-the-sounds.md#a-preset-from-the-library) does: its MP3s go where your app keeps its static files, with the lines that play them, and then what you changed about it. **Copy prompt** has the command for your agent, if you don't have [the helper](#update-it).
+
+Once your app has a preset from the library, that's the first in the list, and the list of sounds has what's in it. **Original** goes back to what the package comes with. A preset's sounds come from this site until they're in your app, so without a connection you can only choose the nine. The others need version 0.1.6 or later.
+
 ## Move it
 
 It starts at the bottom right. Drag the closed button anywhere, or the open panel by its header. It stays where you leave it, also after a reload, and opens towards the middle of the window. If the window gets smaller, it moves over to stay on screen.
@@ -317,7 +325,7 @@ It asks npm when you open your app, come back to it or open the panel, on localh
 
 ## In production
 
-The sounds stay, and the panel goes. It's loaded behind a check of `process.env.NODE_ENV`, so your app's own build leaves it out. What remains adds about 11 KB zipped.
+The sounds stay, and the panel goes. It's loaded behind a check of `process.env.NODE_ENV`, so your app's own build leaves it out. What remains adds about 12 KB zipped.
 
 ## Known limits
 

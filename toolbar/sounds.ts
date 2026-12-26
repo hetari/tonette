@@ -1,5 +1,6 @@
 import {
   isAwake,
+  isFile,
   isReal,
   play as playSound,
   rouse,
@@ -25,9 +26,15 @@ export interface PlayOptions extends EngineOptions {
 
 /** Loads what plays real things, which only an app that has some needs. */
 function getReal(some: (Partial<Sound> | undefined)[]) {
+  if (typeof window === "undefined") return;
   const real = some.filter((sound) => sound && isReal(sound));
-  if (real.length && typeof window !== "undefined")
-    void import("@/lib/struck/real").then(({ prepare }) => prepare(real));
+  const files = real.filter((sound) => isFile(sound!));
+  if (files.length)
+    void import("@/lib/files").then(({ prepare }) => prepare(files));
+  if (real.length > files.length)
+    void import("@/lib/struck/real").then(({ prepare }) =>
+      prepare(real.filter((sound) => !isFile(sound!))),
+    );
 }
 
 let sounds: SoundSet = originals;
@@ -53,6 +60,18 @@ export function setSounds(set?: SoundSet) {
 export function setPanelSounds(set?: SoundSet) {
   panels = set;
   setSounds(apps);
+}
+
+let coming: Promise<unknown> | undefined;
+
+/** Has what plays before the app's sounds are here wait for them. */
+export function waitFor(them: Promise<unknown>) {
+  const now = them
+    .catch(() => {})
+    .then(() => {
+      if (coming === now) coming = undefined;
+    });
+  coming = now;
 }
 
 const MUTED = "tonette-muted";
@@ -177,18 +196,51 @@ export function setInstead(tell: typeof instead = (name) => name) {
   instead = tell;
 }
 
+const told = new Set<string>();
+/** Says once that a name has no sound, as silence could be anything. */
+function unknown(name: string) {
+  if (!told.has(name))
+    console.warn(`Tonette: there’s no sound called “${name}”.`);
+  told.add(name);
+}
+
 /** Plays a sound by name, or one made from settings. */
 export function play(
   sound: string | Partial<Sound>,
   { on, ...options }: PlayOptions = {},
   by?: Element | null,
 ) {
+  if (coming) {
+    // In the press itself, or a phone won't start.
+    getReadyNow();
+    const asked = performance.now();
+    let stop: (() => void) | undefined = () => {};
+    void coming.then(() => {
+      if (stop && performance.now() - asked < LATE)
+        stop = play(sound, { on, ...options }, by);
+    });
+    return () => {
+      stop?.();
+      stop = undefined;
+    };
+  }
+  // The library has one for tabs besides the one for the rest.
+  if (
+    sound === "select" &&
+    by?.matches("[role=tab]") &&
+    isFile(sounds.select!) &&
+    sounds.tab
+  )
+    sound = "tab";
   // Without what it's for, it's the app's own code that asks.
   if (by === undefined && typeof sound === "string") sound = instead(sound);
   const loud = level();
   if (isMuted() || !loud) return () => {};
   const settings = typeof sound === "string" ? sounds[sound] : sound;
-  if (!settings) return () => {};
+  if (!settings) {
+    if (process.env.NODE_ENV !== "production") unknown(sound as string);
+    return () => {};
+  }
   // One made from settings isn't in any set.
   if (typeof sound !== "string") getReal([settings]);
   if (on) animate(on, settings);

@@ -1,6 +1,6 @@
 import {
   hoverFrom,
-  type Given,
+  type Changes,
   type SoundChange,
   type WholeChange,
 } from "@/lib/changes";
@@ -16,9 +16,10 @@ import {
   type Parts,
 } from "@/lib/parts";
 import { same } from "@/lib/saved";
+import { movedTo } from "@/lib/saving";
 import { packageName } from "@/lib/site";
 import { soundIds, soundNames, type SoundId } from "@/lib/sounds";
-import { newsFor, type Panel } from "./changes";
+import { newsFor, withPicked, type Panel, type Saving } from "./changes";
 import { allOf, partOf } from "./find";
 import { declared } from "./heard";
 import { givenTo } from "./listen";
@@ -30,14 +31,6 @@ import { NONE } from "./sounds";
 // the heading below, so the prompt never has to say it.
 
 const HEADING = "Save changes from the panel";
-
-export interface Saving {
-  /** What the app gives `<Sounds />`. */
-  given: Given;
-  /** What the panel had from that. */
-  was: Panel;
-  now: Panel;
-}
 
 /**
  * Whether what's on the page can tell that the code has it. After an undo it
@@ -207,6 +200,10 @@ function aboutOne(change: SoundChange | undefined) {
   return settings(change).join(", ");
 }
 
+/** The same for one the app has under a name of its own. */
+const aboutOwn = (change: SoundChange | undefined) =>
+  change?.from ? madeFrom(change) : aboutOne(change);
+
 /** Text from the page, as data: on one line, and with nothing to run into. */
 const quoted = (text: string) =>
   JSON.stringify(
@@ -265,15 +262,25 @@ function element({ where }: Part) {
 const WHEN = "once it has worked, and Failure if it hasn't";
 
 /** The lines, with the ones that say the same in one. */
-function lines({ given, was, now }: Saving) {
-  const { all, sounds } = newsFor(given, was, now);
+function lines(saving: Saving) {
+  const { given, was, now, preset } = withPicked(saving);
+  const { all, sounds: news } = newsFor(given, was, now);
+  // Where its files are once that command has put them there.
+  const sounds = preset
+    ? movedTo(news as Changes, preset.folder, `/sounds/${preset.id}`)
+    : news;
   const parts = now.parts ?? {};
   const marks = toMark(now);
   const said = new Map<string, string[]>();
   const say = (who: string, what: string) =>
     said.set(what, [...(said.get(what) ?? []), who]);
 
-  const first = all ? [`All sounds: ${aboutAll(all.now)}`] : [];
+  const first = preset
+    ? [
+        `Preset: ${preset.name}, with \`npx ${packageName}@latest add ${preset.id}\``,
+      ]
+    : [];
+  if (all) first.push(`All sounds: ${aboutAll(all.now)}`);
   if (was.hover !== now.hover)
     first.push(`Hover sounds: ${now.hover ? "on" : "off"}`);
   if (now.hover) {
@@ -291,7 +298,7 @@ function lines({ given, was, now }: Saving) {
       );
   }
   for (const id of soundIds)
-    if (id in sounds) say(called(id), aboutOne(sounds[id]));
+    if (id in sounds) say(called(id), aboutOne(sounds[id] as SoundChange));
   const named = Object.keys(sounds).filter((name) => !(name in soundNames));
   for (const { key, part, sound, hover } of marks) {
     if (hover) {
@@ -310,13 +317,13 @@ function lines({ given, was, now }: Saving) {
         : part.from === null
           ? "silent"
           : hasOwn(part)
-            ? `a sound of its own called ${key}${key in sounds ? `, ${madeFrom(sounds[key]!)}` : ""}${isOutcome(part) ? `, to play ${WHEN}` : ""}`
+            ? `a sound of its own called ${key}${key in sounds ? `, ${aboutOwn(sounds[key])}` : ""}${isOutcome(part) ? `, to play ${WHEN}` : ""}`
             : `play ${called(part.from)}${isOutcome(part) ? ` ${WHEN}` : ""}`,
     );
   }
   for (const key of named)
     if (!marks.some((marked) => marked.key === key && marked.sound))
-      say(`The sound called ${key}`, madeFrom(sounds[key]!));
+      say(`The sound called ${key}`, aboutOwn(sounds[key]));
   // Only the first of them starts the line.
   const inLine = (who: string, i: number) =>
     i ? who.replace(/^(Every|Just|The) /, (word) => word.toLowerCase()) : who;

@@ -124,6 +124,14 @@ If it picks more than you meant, choose **Just this one**. The outlines show wha
 
 Tonette needs React 18 or newer. `npm ls react` shows which one you have. On an older version you can still use [the package without React](using-the-sounds.md#without-react).
 
+### The command for a preset stopped
+
+`npx tonette@latest add` says why, and what to do about it. The usual reasons:
+
+- **It only gave you lines to add.** It wasn't certain where they go, so it left your code alone. The files are there. Add the lines it shows.
+- **It can't find your app.** Run it in the folder with your `package.json`. In a monorepo, that's the app's folder and not the root.
+- **It couldn't get a file.** Nothing has changed then. Check your connection, and whether a firewall blocks `tonette.maybepratik.com`.
+
 ### Something in these guides doesn't exist
 
 The guides describe the newest version, which can be a little ahead of npm. Compare the two:

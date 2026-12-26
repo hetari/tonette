@@ -8,15 +8,18 @@ const linkClass =
 export function Links({
   links,
   path,
+  label,
   className,
 }: {
   links: readonly { label: string; href: string; className?: string }[];
   /** The page it's on, which is lit. */
   path?: string;
+  /** What a screen reader calls them, if nothing around them says it. */
+  label?: string;
   className?: string;
 }) {
   return (
-    <ul className={cn("flex", className)}>
+    <ul aria-label={label} className={cn("flex", className)}>
       {links.map(({ label, href, className }) => {
         const here = href === path;
         const looks = cn(linkClass, here && "text-foreground");

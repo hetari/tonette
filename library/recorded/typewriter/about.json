@@ -1,0 +1,266 @@
+{
+ "key-1": {
+  "hit": 10,
+  "loud": -20.2
+ },
+ "key-2": {
+  "hit": 16,
+  "loud": -19.9
+ },
+ "key-3": {
+  "hit": 8,
+  "loud": -18.3
+ },
+ "key-4": {
+  "hit": 8,
+  "loud": -16.8
+ },
+ "key-5": {
+  "hit": 18,
+  "loud": -17.5
+ },
+ "key-6": {
+  "hit": 18,
+  "loud": -18.4
+ },
+ "key-7": {
+  "hit": 4,
+  "loud": -18.7
+ },
+ "key-8": {
+  "hit": 6,
+  "loud": -18.2
+ },
+ "light-1": {
+  "hit": 10,
+  "loud": -16.5
+ },
+ "light-2": {
+  "hit": 10,
+  "loud": -17.3
+ },
+ "light-3": {
+  "hit": 10,
+  "loud": -18.7
+ },
+ "light-4": {
+  "hit": 10,
+  "loud": -18.3
+ },
+ "light-5": {
+  "hit": 10,
+  "loud": -18.5
+ },
+ "light-6": {
+  "hit": 10,
+  "loud": -18.1
+ },
+ "light-7": {
+  "hit": 10,
+  "loud": -17.3
+ },
+ "light-8": {
+  "hit": 12,
+  "loud": -17.3
+ },
+ "light-9": {
+  "hit": 12,
+  "loud": -18.2
+ },
+ "hard-1": {
+  "hit": 10,
+  "loud": -14.1
+ },
+ "hard-2": {
+  "hit": 12,
+  "loud": -17.4
+ },
+ "hard-3": {
+  "hit": 12,
+  "loud": -21.4
+ },
+ "hard-4": {
+  "hit": 12,
+  "loud": -16.2
+ },
+ "clack-1": {
+  "hit": 8,
+  "loud": -15.8
+ },
+ "clack-2": {
+  "hit": 6,
+  "loud": -16.8
+ },
+ "clack-3": {
+  "hit": 8,
+  "loud": -15.8
+ },
+ "clack-4": {
+  "hit": 8,
+  "loud": -13.2
+ },
+ "space-1": {
+  "hit": 8,
+  "loud": -18.3
+ },
+ "space-2": {
+  "hit": 38,
+  "loud": -13.7
+ },
+ "space-3": {
+  "hit": 6,
+  "loud": -18.7
+ },
+ "lever-1": {
+  "hit": 12,
+  "loud": -12.2
+ },
+ "lever-2": {
+  "hit": 14,
+  "loud": -12.5
+ },
+ "notch-1": {
+  "hit": 6,
+  "loud": -17
+ },
+ "notch-2": {
+  "hit": 8,
+  "loud": -15.5
+ },
+ "notch-3": {
+  "hit": 6,
+  "loud": -14.7
+ },
+ "notch-4": {
+  "hit": 8,
+  "loud": -16.3
+ },
+ "catch-1": {
+  "hit": 6,
+  "loud": -14.4
+ },
+ "roll-1": {
+  "hit": 5,
+  "loud": -14.1
+ },
+ "carriage-1": {
+  "hit": 5,
+  "loud": -13.6
+ },
+ "home-1": {
+  "hit": 6,
+  "loud": -15.7
+ },
+ "bell-1": {
+  "hit": 12,
+  "loud": -11.1,
+  "hz": 1029.68
+ },
+ "bell-2": {
+  "hit": 12,
+  "loud": -12.8,
+  "hz": 746.84
+ },
+ "bell-3": {
+  "hit": 0,
+  "loud": -12.9,
+  "hz": 3096.28
+ },
+ "desk-bell-1": {
+  "hit": 10,
+  "loud": -5.4,
+  "hz": 1309.37
+ },
+ "staple-2": {
+  "hit": 12,
+  "loud": -9.9
+ },
+ "staple-3": {
+  "hit": 10,
+  "loud": -11.2
+ },
+ "staple-5": {
+  "hit": 8,
+  "loud": -10.3
+ },
+ "staple-7": {
+  "hit": 8,
+  "loud": -9.1
+ },
+ "punch-1": {
+  "hit": 8,
+  "loud": -13.6
+ },
+ "punch-2": {
+  "hit": 8,
+  "loud": -22
+ },
+ "cards-1": {
+  "hit": 10,
+  "loud": -20.1
+ },
+ "page-1": {
+  "hit": 5,
+  "loud": -8.2
+ },
+ "page-2": {
+  "hit": 5,
+  "loud": -11.8
+ },
+ "page-3": {
+  "hit": 5,
+  "loud": -15
+ },
+ "page-4": {
+  "hit": 5,
+  "loud": -6.3
+ },
+ "sheet-1": {
+  "hit": 5,
+  "loud": -19
+ },
+ "crumple-1": {
+  "hit": 5,
+  "loud": -11.5
+ },
+ "tear-1": {
+  "hit": 5,
+  "loud": -9.3
+ },
+ "tear-2": {
+  "hit": 5,
+  "loud": -13.2
+ },
+ "pencil-1": {
+  "hit": 5,
+  "loud": -10.2
+ },
+ "pencil-2": {
+  "hit": 5,
+  "loud": -10.2
+ },
+ "pencil-3": {
+  "hit": 5,
+  "loud": -8.6
+ },
+ "pencil-4": {
+  "hit": 5,
+  "loud": -6.5
+ },
+ "tap-1": {
+  "hit": 8,
+  "loud": -19.9
+ },
+ "tap-2": {
+  "hit": 12,
+  "loud": -19.8
+ },
+ "tap-3": {
+  "hit": 16,
+  "loud": -21.2
+ },
+ "drawer-1": {
+  "hit": 8,
+  "loud": -12.2
+ }
+}

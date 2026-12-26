@@ -7,7 +7,7 @@ import {
   useRef,
   useSyncExternalStore,
 } from "react";
-import type { Changes } from "@/lib/changes";
+import type { Changes, FilePreset } from "@/lib/changes";
 import { listen, type Options } from "../toolbar/listen";
 import {
   getVolume,
@@ -31,6 +31,8 @@ export {
 } from "./vanilla";
 
 export interface SoundsProps extends Options {
+  /** A preset of the library, as `npx tonette add` puts it in the app. */
+  preset?: FilePreset;
   /** The sounds that differ, and any under a name of your own. */
   sounds?: SoundSet;
   /** What's changed about the sounds, as the panel says it. */
@@ -42,6 +44,7 @@ export interface SoundsProps extends Options {
  * has the panel to change how.
  */
 export function Sounds({
+  preset,
   sounds,
   changes,
   links,
@@ -58,7 +61,7 @@ export function Sounds({
     [said],
   );
   useEffect(() => listen({ links, typing, hover }), [links, typing, hover]);
-  useEffect(() => give({ sounds, changes }), [sounds, changes]);
+  useEffect(() => give({ preset, sounds, changes }), [preset, sounds, changes]);
   useEffect(() => {
     // Builds for production drop all of this, and the panel's file with it.
     if (process.env.NODE_ENV !== "production") {
@@ -68,14 +71,17 @@ export function Sounds({
         .then(({ panel }) => panel())
         .then(({ mount }) => {
           if (!gone)
-            remove = mount({ sounds, changes, hover }, { links, typing });
+            remove = mount(
+              { preset, sounds, changes, hover },
+              { links, typing },
+            );
         });
       return () => {
         gone = true;
         remove?.();
       };
     }
-  }, [sounds, changes, links, typing, hover]);
+  }, [preset, sounds, changes, links, typing, hover]);
   return null;
 }
 

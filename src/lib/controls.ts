@@ -1,4 +1,5 @@
-import { isReal, type Sound } from "./engine";
+import { isFile, isReal, type Sound } from "./engine";
+import { asItComes } from "./file-sound";
 import { ranges } from "./ranges";
 
 type NumberKey = {
@@ -574,14 +575,54 @@ const FOR_REAL: Partial<Record<keyof Sound, true>> = {
   pan: true,
 };
 
+/** What changes a file. There are no notes in it to move apart. */
+const FOR_FILE = { ...FOR_REAL, gap: undefined };
+
+const isFor = (sound: Sound, key: keyof Sound) =>
+  isFile(sound) ? FOR_FILE[key] : !isReal(sound) || FOR_REAL[key];
+
+/** What a file's sliders say. It has no pitch in Hz: only more or less of it. */
+const ofFile: Partial<Record<keyof Sound, Partial<SliderControl>>> = {
+  pitch: {
+    unit: unit(
+      (v) =>
+        `${signed(Number((12 * Math.log2(v / asItComes.pitch)).toFixed(1)))} st`,
+      (text) => asItComes.pitch * 2 ** (parseFloat(text) / 12),
+    ),
+  },
+  decay: {
+    label: "Length",
+    // With how it comes nearer the middle than in a slider for any sound.
+    min: 250,
+    unit: unit(
+      (v) => `${signed(Math.round((v / asItComes.decay - 1) * 100))}%`,
+      (text) => asItComes.decay * (1 + parseFloat(text) / 100),
+    ),
+  },
+  strike: {
+    label: "Brightness",
+    unit: unit(
+      (v) => `${signed(Math.round((v / asItComes.strike - 1) * 100))}%`,
+      (text) => asItComes.strike * (1 + parseFloat(text) / 100),
+    ),
+  },
+};
+
+/** A setting as it's shown for this sound. */
+export const shownFor = <T extends Control>(control: T, sound: Sound): T =>
+  isFile(sound) ? { ...control, ...ofFile[control.key] } : control;
+
 /** Every setting of a sound, in the panel's groups and order. */
 export const groups: Group[] = every.map((group) => ({
   ...group,
   controls: group.controls.map((control) => ({
     ...control,
     when: (sound) =>
-      (!isReal(sound) || !!FOR_REAL[control.key]) &&
-      (!control.when || control.when(sound)),
+      !!isFor(sound, control.key) &&
+      // Nothing strikes a file, but it can sound as if something harder did.
+      ((isFile(sound) && control.key === "strike") ||
+        !control.when ||
+        control.when(sound)),
   })),
 }));
 

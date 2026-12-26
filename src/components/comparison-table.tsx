@@ -1,97 +1,99 @@
+import Link from "next/link";
 import { IconCheckmark2Medium, IconMinusMedium } from "@/components/icons";
+import type { Comparison, Value as Said } from "@/lib/compare";
 import { cn } from "@/lib/utils";
 
-const names = [
-  "Tonette",
-  "use-sound",
-  "Howler.js",
-  "react-sounds",
-  "soundcn",
-  "Cuelume",
-];
+const nameClass =
+  "font-[525] text-foreground hover:underline hover:decoration-muted-foreground hover:underline-offset-3";
 
-/** What each one has, in the order of the names. */
-const rows: [what: string, values: (string | boolean)[]][] = [
-  ["Sounds", ["44", "Yours", "Yours", "72", "700+", "14"]],
-  ["Size, in KB", ["11", "11", "~7", "14", "Varies", "10"]],
-  ["Plays by itself", [true, false, false, false, false, "Partly"]],
-  ["Tuning panel", [true, false, false, false, false, false]],
-  ["Made by code", [true, false, false, false, false, true]],
-  ["Recordings", [false, true, true, true, true, false]],
-  ["Mute is saved", [true, false, false, true, false, false]],
-  ["Without React", [true, false, true, false, false, true]],
-  ["Licence", ["MIT", "MIT", "MIT", "MIT", "Varies", "MIT"]],
-];
-
-/** Not a plain answer, so they're quieter. The page says what they mean. */
-const DEPENDS = ["Yours", "Varies", "Partly", "~7"];
-
-function Value({ of: value }: { of: string | boolean }) {
-  if (typeof value === "string")
-    return (
-      <span className={cn(DEPENDS.includes(value) && "text-muted-foreground")}>
-        {value}
-      </span>
-    );
+function Value({ of: value }: { of: Said }) {
+  if (typeof value === "string") return value;
   const Icon = value ? IconCheckmark2Medium : IconMinusMedium;
   return (
     <>
-      <Icon
-        size={18}
-        className={cn("mx-auto", !value && "text-muted-foreground")}
-      />
+      {/* The icon has 3px of air at its start, so it's pulled in line with words. */}
+      <Icon size={18} className={cn("-ml-0.75", !value && "text-label")} />
       <span className="sr-only">{value ? "Yes" : "No"}</span>
     </>
   );
 }
 
 /**
- * All of them at once, with Tonette's column on a card. On a phone the names
- * stand on their side, so that it fits without scrolling.
+ * One to a row, on one line, with Tonette's in white on a card and the others
+ * quieter. Where there's no room for the columns, a row is its name over three
+ * columns of its own, so nothing scrolls sideways. That takes the roles away
+ * from the elements, so they're said again.
  */
-export function ComparisonTable({ labelledBy }: { labelledBy: string }) {
+export function ComparisonTable({
+  of: { kind, columns, rows },
+  labelledBy,
+}: {
+  of: Comparison;
+  labelledBy: string;
+}) {
   return (
     <table
+      role="table"
       aria-labelledby={labelledBy}
-      className="w-full table-fixed border-separate border-spacing-0 text-center text-sm/[1.5]"
+      className="w-full table-fixed border-separate border-spacing-0 text-left text-sm/[1.5] tabular-nums max-md:block"
     >
-      <thead>
-        <tr className="*:border-b">
-          <td className="w-[26%] sm:w-28" />
-          {names.map((name, i) => (
+      <thead role="rowgroup" className="max-md:sr-only">
+        <tr role="row">
+          {[kind, ...columns].map((name) => (
             <th
               key={name}
+              role="columnheader"
               scope="col"
-              className={cn(
-                "h-29 pb-2.5 align-bottom text-[12px]/[16px] font-[525] sm:h-16 sm:text-[13px]/[18px]",
-                !i && "w-[13%] rounded-t-3xl bg-card sm:w-16",
-              )}
+              className="pr-3 pb-3 align-bottom text-[13px]/[1.5] font-normal text-muted-foreground first:w-[22%] first:pl-5 last:pr-0"
             >
-              <span className="inline-block max-sm:rotate-180 max-sm:[writing-mode:vertical-rl] sm:w-min">
-                {name}
-              </span>
+              {name}
             </th>
           ))}
         </tr>
       </thead>
-      <tbody>
-        {rows.map(([what, values]) => (
-          <tr key={what} className="not-last:*:border-b">
+      <tbody role="rowgroup" className="max-md:block">
+        {rows.map(({ name, href, values }, i) => (
+          <tr
+            key={name}
+            role="row"
+            className={cn(
+              "max-md:grid max-md:grid-cols-3 max-md:gap-x-3 max-md:gap-y-2.5 max-md:px-4 max-md:py-5",
+              i
+                ? "text-muted-foreground max-md:not-last:border-b not-last:md:*:border-b"
+                : "max-md:rounded-2xl max-md:bg-card md:*:bg-card md:*:first:rounded-l-2xl md:*:last:rounded-r-2xl",
+            )}
+          >
             <th
+              role="rowheader"
               scope="row"
-              className="h-10 text-left font-normal text-muted-foreground"
+              className="font-normal max-md:col-span-full md:h-13 md:pr-3 md:pl-5"
             >
-              {what}
+              {i ? (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={nameClass}
+                >
+                  {name}
+                </a>
+              ) : (
+                <Link href={href} className={nameClass}>
+                  {name}
+                </Link>
+              )}
             </th>
             {values.map((value, i) => (
-              <td
-                key={names[i]}
-                className={cn(
-                  "relative",
-                  !i && "bg-card [tr:last-child>&]:rounded-b-3xl",
-                )}
-              >
-                <Value of={value} />
+              <td key={columns[i]} role="cell" className="md:pr-3">
+                <span
+                  aria-hidden
+                  className="block text-xs/[1.5] text-label md:hidden"
+                >
+                  {columns[i]}
+                </span>
+                <span className="flex min-h-[21px] items-center">
+                  <Value of={value} />
+                </span>
               </td>
             ))}
           </tr>

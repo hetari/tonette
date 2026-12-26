@@ -32,7 +32,16 @@ type Shown = {
  * pointer moves. For every link inside with a `data-preview`: under the mouse,
  * or on the keyboard, where the card holds still.
  */
-export function LinkPreviews({ children }: { children: ReactNode }) {
+export function LinkPreviews({
+  only,
+  className,
+  children,
+}: {
+  /** The ones it can show, if not all. No picture is fetched for the rest. */
+  only?: readonly Preview[];
+  className?: string;
+  children: ReactNode;
+}) {
   const area = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState<Shown | null>(null);
@@ -220,6 +229,8 @@ export function LinkPreviews({ children }: { children: ReactNode }) {
   }, []);
 
   const isProfile = !!shown && shown.preview in people;
+  const has = ([key]: [string, unknown]) =>
+    !only || only.includes(key as Preview);
   const layer = (key: string) =>
     cn(
       "absolute inset-x-0 w-full transition-opacity duration-150 ease-out",
@@ -229,7 +240,7 @@ export function LinkPreviews({ children }: { children: ReactNode }) {
     );
 
   return (
-    <div ref={area} className="flex flex-col gap-14">
+    <div ref={area} className={className}>
       {children}
       {/* The link says where it goes, so this is only for the eyes. */}
       <div
@@ -256,29 +267,33 @@ export function LinkPreviews({ children }: { children: ReactNode }) {
         >
           {isReady && (
             <>
-              {Object.entries(previews).map(([key, picture]) => (
-                <Image
-                  key={key}
-                  src={picture}
-                  alt=""
-                  unoptimized
-                  loading="eager"
-                  style={{ height: HEIGHT - 2 }}
-                  className={cn(
-                    "rounded-[15px] object-cover p-0.5",
-                    layer(key),
-                  )}
-                />
-              ))}
-              {Object.entries(people).map(([key, person]) => (
-                <div
-                  key={key}
-                  style={{ height: PROFILE_HEIGHT - 2 }}
-                  className={layer(key)}
-                >
-                  <ProfileCard {...person} />
-                </div>
-              ))}
+              {Object.entries(previews)
+                .filter(has)
+                .map(([key, picture]) => (
+                  <Image
+                    key={key}
+                    src={picture}
+                    alt=""
+                    unoptimized
+                    loading="eager"
+                    style={{ height: HEIGHT - 2 }}
+                    className={cn(
+                      "rounded-[15px] object-cover p-0.5",
+                      layer(key),
+                    )}
+                  />
+                ))}
+              {Object.entries(people)
+                .filter(has)
+                .map(([key, person]) => (
+                  <div
+                    key={key}
+                    style={{ height: PROFILE_HEIGHT - 2 }}
+                    className={layer(key)}
+                  >
+                    <ProfileCard {...person} />
+                  </div>
+                ))}
             </>
           )}
         </div>
