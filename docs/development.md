@@ -10,7 +10,6 @@
 - [Add a sound](#add-a-sound)
 - [Change the engine or the originals](#change-the-engine-or-the-originals)
 - [Try it in an app](#try-it-in-an-app)
-- [The test apps](#the-test-apps)
 - [Publish the package](#publish-the-package)
 - [Design rules](#design-rules)
 - [Before going public](#before-going-public)
@@ -40,7 +39,6 @@ The site is at [localhost:3000](http://localhost:3000). Once it's installed, it 
 | `pnpm test`          | Runs the tests                                 |
 | `pnpm build:package` | Builds the npm package in `dist`               |
 | `pnpm build:library` | Makes the library's sounds, and checks them    |
-| `pnpm examples`      | Puts that in [the test apps](#the-test-apps)   |
 
 Before you push, run `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check` and `pnpm build`.
 
@@ -190,20 +188,6 @@ npm install /path/to/tonette/dist/tonette-0.1.1.tgz
 ```
 
 Run the last one in the app. After another build, package managers may keep the old copy, as the version is the same. Remove `tonette` from the app and install it again.
-
-## The test apps
-
-`examples/vue` and `examples/nuxt` have the same screen, with everything that should sound. They're apart from the site, each with its own `package.json` and lockfile, and have Tonette from a packed file, as someone who installs it would.
-
-```bash
-pnpm examples
-cd examples/vue    # or examples/nuxt
-pnpm dev
-```
-
-The first one builds the package, packs it and installs it in both. Run it again after a change to the package, and restart the dev server. Each lockfile then has a new line for that file.
-
-`pnpm build` and `pnpm preview` in either one show it as it is in production. **Save** and **Update** change the app's own files, so put those back after trying them.
 
 ## Publish the package
 

@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* The test apps are apps of their own. */
-@source not "../../examples";
-
 /* Semantic tokens: what components use (bg-background, …). Tailwind's neutral
    scale throughout. The site is dark only. */
 :root {

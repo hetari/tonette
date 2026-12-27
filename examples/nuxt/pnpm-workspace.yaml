@@ -1,5 +1,0 @@
-allowBuilds:
-  "@parcel/watcher": false
-  esbuild: false
-minimumReleaseAgeExclude:
-  - reka-ui@2.13.0

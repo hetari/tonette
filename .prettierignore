@@ -3,8 +3,6 @@ node_modules
 pnpm-lock.yaml
 dist
 toolbar/dist
-.nuxt
-.output
 src/lib/library*.json
 library/bank/*.json
 library/recorded/*/*.json

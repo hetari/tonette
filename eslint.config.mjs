@@ -14,8 +14,6 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "dist/**",
     "toolbar/dist/**",
-    // Apps of their own, with their own checks.
-    "examples/**",
   ]),
 ]);
 
