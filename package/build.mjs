@@ -486,8 +486,7 @@ writeFileSync(
     {
       name: packageName,
       version: packageVersion,
-      description:
-        "Interface sounds for the web, made by code. 44 sounds, no audio files, and a panel on localhost to tune them in your own app.",
+      description: `Interface sounds for the web, made by code. ${ids.length} sounds, no audio files, and a panel on localhost to tune them in your own app.`,
       keywords: [
         "sound",
         "sounds",

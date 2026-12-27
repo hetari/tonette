@@ -9,6 +9,7 @@ import { PageData } from "@/components/page-data";
 import { Code } from "@/components/text";
 import { WidePage, WideSection } from "@/components/wide-page";
 import { checked, packages, sites, versus } from "@/lib/compare";
+import { soundTotal } from "@/lib/facts";
 import { moments, sets } from "@/lib/library";
 import { pageMetadata } from "@/lib/page-metadata";
 import { packageName, repo, site } from "@/lib/site";
@@ -72,9 +73,10 @@ const questions: Question[] = [
     ask: "What is a good alternative to use-sound?",
     answer: (
       <>
-        {site.name}, if you don’t have audio files, as it comes with 44 sounds
-        and plays them without a hook in each component. If you do have files
-        and want more than a hook, use Howler.js, which use-sound is built on.{" "}
+        {site.name}, if you don’t have audio files, as it comes with{" "}
+        {soundTotal} sounds and plays them without a hook in each component. If
+        you do have files and want more than a hook, use Howler.js, which
+        use-sound is built on.{" "}
         <Link
           href="/guides/tonette-vs-use-sound-howler"
           className={textLinkClass}

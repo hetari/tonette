@@ -1,3 +1,4 @@
+import { soundTotal } from "./facts";
 import { moments, sets, soundCount } from "./library";
 
 // What /compare says, for the page, its structured data and llms.txt. Each
@@ -40,7 +41,7 @@ export const packages: Comparison = {
       name: "Tonette",
       href: "/docs",
       what: "Sounds for a whole app, from one line",
-      values: ["44", "12 KB", "One line", true, true, true],
+      values: [`${soundTotal}`, "12 KB", "One line", true, true, true],
     },
     {
       name: "UI SFX",
@@ -164,7 +165,7 @@ export const sites: Comparison = {
 export const versus: { name: string; text: string; pick: string }[] = [
   {
     name: "use-sound",
-    text: "use-sound is a React hook that plays audio files you bring, on top of Howler.js. Tonette comes with the sounds: 44 of them, made by code, which play on your buttons, switches and menus without a hook in each one.",
+    text: `use-sound is a React hook that plays audio files you bring, on top of Howler.js. Tonette comes with the sounds: ${soundTotal} of them, made by code, which play on your buttons, switches and menus without a hook in each one.`,
     pick: "you already have recordings, and want to choose exactly where each one plays.",
   },
   {
@@ -184,7 +185,7 @@ export const versus: { name: string; text: string; pick: string }[] = [
   },
   {
     name: "soundcn",
-    text: "soundcn is a registry of over 700 sounds that the shadcn command copies into your project. You pick each one and call it yourself. Tonette’s 44 are designed as one set, so they already go together. Check soundcn’s licences: its World of Warcraft sounds aren’t free to use commercially.",
+    text: `soundcn is a registry of over 700 sounds that the shadcn command copies into your project. You pick each one and call it yourself. Tonette’s ${soundTotal} are designed as one set, so they already go together. Check soundcn’s licences: its World of Warcraft sounds aren’t free to use commercially.`,
     pick: "you use shadcn/ui, and like to own every file.",
   },
   {
@@ -194,7 +195,7 @@ export const versus: { name: string; text: string; pick: string }[] = [
   },
   {
     name: "Cuelume",
-    text: "Cuelume is 14 careful sounds made by code, for the elements you mark with an attribute. Tonette has 44, needs no attributes, and can be tuned.",
+    text: `Cuelume is 14 careful sounds made by code, for the elements you mark with an attribute. Tonette has ${soundTotal}, needs no attributes, and can be tuned.`,
     pick: "you want very few sounds, on very few things.",
   },
   {
@@ -204,7 +205,7 @@ export const versus: { name: string; text: string; pick: string }[] = [
   },
   {
     name: "tiks",
-    text: "tiks is the smallest here, at 3 KB, with 10 sounds that you call from your code. Tonette is 12 KB, has 44, and plays them by itself.",
+    text: `tiks is the smallest here, at 3 KB, with 10 sounds that you call from your code. Tonette is 12 KB, has ${soundTotal}, and plays them by itself.`,
     pick: "every kilobyte counts and ten sounds are enough.",
   },
   {

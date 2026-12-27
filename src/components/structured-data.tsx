@@ -1,3 +1,4 @@
+import { description, soundTotal } from "@/lib/facts";
 import { sets } from "@/lib/library";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
@@ -13,7 +14,7 @@ const data = {
       "@id": `${url}#website`,
       name: site.name,
       url,
-      description: site.description,
+      description,
       inLanguage: "en",
     },
     {
@@ -21,7 +22,7 @@ const data = {
       "@id": `${url}#app`,
       name: site.name,
       url,
-      description: site.description,
+      description,
       image: new URL("/opengraph-image.png", siteUrl).href,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Web",
@@ -30,7 +31,7 @@ const data = {
       license: "https://opensource.org/licenses/MIT",
       codeRepository: "https://github.com/maybepratikk/tonette",
       featureList: [
-        "44 UI sound effects for buttons, switches, typing, menus, alerts and more",
+        `${soundTotal} UI sound effects for buttons, switches, typing, menus, alerts and more`,
         `${sets.length} presets, and sliders for pitch, length, loudness, brightness and room`,
         "Sounds matched to a website from its link",
         "A checker for sounds that are too loud, too long or too alike",

@@ -2,9 +2,6 @@ export const site = {
   name: "Tonette",
   /** The browser tab and search results. The words people search for are in it. */
   title: "Tonette: UI sound effects for websites and apps",
-  /** Under 160 characters, or search results cut it off. */
-  description:
-    "44 UI sound effects for buttons, switches, alerts and typing. Hear them here, install them in your React app and tune them there. No audio files needed.",
 };
 
 export const author = { name: "Pratik", href: "https://maybepratik.com" };
@@ -25,7 +22,7 @@ export const pages = [
   { label: "Playground", href: "/playground" },
   { label: "Compare", href: "/compare" },
   { label: "FAQ", href: "/faq" },
-];
+] as const;
 
 /**
  * The one that's new, which the menu beside the contents circles and tags. When
@@ -38,7 +35,7 @@ export const morePages = [
   { label: "Guides", href: "/guides" },
   { label: "Changelog", href: "/changelog" },
   { label: "Colophon", href: "/colophon" },
-];
+] as const;
 
 /** Where else to find this, at the end of a page. GitHub is at the top too. */
 export const links = [

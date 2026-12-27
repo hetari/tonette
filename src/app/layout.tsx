@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
 import { DevTools } from "@/components/dev-tools";
+import { description } from "@/lib/facts";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -22,7 +23,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: site.title,
-  description: site.description,
+  description,
   applicationName: site.name,
   alternates: { canonical: "/" },
   openGraph: {
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: site.name,
     title: site.title,
-    description: site.description,
+    description,
     locale: "en_US",
   },
   // The picture is opengraph-image.png, here too.

@@ -1,3 +1,5 @@
+import { soundTotal } from "./facts";
+
 /**
  * The guides on the site, for someone with a question and not yet a library.
  * The ones for people who have the package are in docs/, on GitHub.
@@ -23,8 +25,7 @@ export const howTos = {
     title:
       "Tonette vs use-sound and Howler.js: Adding UI Sounds to React Without MP3 Files",
     tab: "Tonette vs use-sound and Howler.js: Adding UI Sounds to React Without MP3 Files",
-    description:
-      "When to use Tonette, use-sound or Howler.js for UI sounds in React: your own MP3 files, or 44 sounds made in the browser with no audio files.",
+    description: `When to use Tonette, use-sound or Howler.js for UI sounds in React: your own MP3 files, or ${soundTotal} sounds made in the browser with no audio files.`,
     updated: "2026-12-25",
   },
 } as const;

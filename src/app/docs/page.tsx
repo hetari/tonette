@@ -5,6 +5,7 @@ import { OutsideLink, textLinkClass } from "@/components/outside-link";
 import type { Section } from "@/components/section-nav";
 import { Code, CodeBlock, Entry, New, TextSection } from "@/components/text";
 import { TextPage } from "@/components/text-page";
+import { soundTotal } from "@/lib/facts";
 import { sets } from "@/lib/library";
 import { pageMetadata } from "@/lib/page-metadata";
 import { guides, site } from "@/lib/site";
@@ -190,8 +191,8 @@ export default function Docs() {
           >
             <dl className="mt-1 flex flex-col gap-3.5 text-body">
               <Entry label="Preset">
-                Changes all 44 sounds at once. Pick the one that suits your app,
-                like Glass or Soft.
+                Changes all {soundTotal} sounds at once. Pick the one that suits
+                your app, like Glass or Soft.
               </Entry>
               <Entry label="Sliders">
                 Pitch, length, loudness, brightness and room, for when the set
@@ -372,7 +373,9 @@ export default function Docs() {
           </Entry>
           <Entry
             label={
-              <OutsideLink href={guide("sounds")}>All 44 sounds</OutsideLink>
+              <OutsideLink href={guide("sounds")}>
+                All {soundTotal} sounds
+              </OutsideLink>
             }
           >
             What each one is for

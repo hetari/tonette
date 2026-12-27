@@ -4,6 +4,7 @@ import { FaqData, type Question } from "@/components/faq-data";
 import { OutsideLink, textLinkClass } from "@/components/outside-link";
 import { Code, New, TextSection } from "@/components/text";
 import { TextPage } from "@/components/text-page";
+import { soundTotal } from "@/lib/facts";
 import { pageMetadata } from "@/lib/page-metadata";
 import { guides, repo, site } from "@/lib/site";
 
@@ -34,8 +35,7 @@ const topics: {
     questions: [
       {
         ask: "What is Tonette?",
-        answer:
-          "44 interface sounds for your web app, and a panel to tune them in. You add one line, and buttons, switches, tabs, menus and dialogs sound by themselves.",
+        answer: `${soundTotal} interface sounds for your web app, and a panel to tune them in. You add one line, and buttons, switches, tabs, menus and dialogs sound by themselves.`,
       },
       {
         ask: "Is it free?",
@@ -59,8 +59,7 @@ const topics: {
       },
       {
         ask: "Do I need to know about sound?",
-        answer:
-          "No. Pick a preset by ear, and stop there if you like it. All 44 share one scale and one beat, so they already go together.",
+        answer: `No. Pick a preset by ear, and stop there if you like it. All ${soundTotal} share one scale and one beat, so they already go together.`,
       },
       {
         ask: "How is it different from other sound libraries?",
