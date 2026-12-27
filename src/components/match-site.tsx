@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { buttonClass } from "@/components/button";
 import { FIELD } from "@/components/examples/shared";
 import { IconArrowUndoUp, IconCheckmark2Medium } from "@/components/icons";
-import type { Design } from "@/lib/design";
-import { readDesign } from "@/lib/read-design";
+import type { Design } from "@/lib/matching/design";
+import { readDesign } from "@/lib/matching/read-design";
 import {
   applyMatch,
   preview,

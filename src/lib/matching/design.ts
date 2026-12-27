@@ -1,4 +1,4 @@
-import { defaults, type Sound } from "./sound/engine";
+import { defaults, type Sound } from "../sound/engine";
 
 /** What a sound set can be made from: how an interface looks and moves. */
 export interface Design {

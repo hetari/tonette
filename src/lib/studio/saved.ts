@@ -1,4 +1,4 @@
-import { startingDesign, designSound, type Design } from "../design";
+import { startingDesign, designSound, type Design } from "../matching/design";
 import { defaults, type Sound } from "../sound/engine";
 import { asItCame, type Detached, type Family } from "../sound/family";
 import {

@@ -10,7 +10,7 @@ import {
 import { prepare } from "../sound/struck/real";
 import type { Sounds } from "../sound/match";
 import { controls } from "../sound/controls";
-import { designSound, startingDesign } from "../design";
+import { designSound, startingDesign } from "../matching/design";
 import {
   applyLinks,
   applyOwn,

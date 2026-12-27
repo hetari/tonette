@@ -285,7 +285,7 @@ What people type or paste is never sent, nor which site they matched. Nothing is
 
 The site is on Vercel, at its project's main domain. To host it anywhere else, set `CENTRAL_LICENSE_KEY` and `SITE_URL`, such as `https://example.com`, where it's built. Search engines and shared links use that address.
 
-`/design` fetches other sites for people, so it only answers this site's own page, ten times a minute for each address and 120 for everyone (`src/lib/rate-limit.ts`). Each server counts for itself. If someone still overdoes it, add a rule to the host's firewall.
+`/design` fetches other sites for people, so it only answers this site's own page, ten times a minute for each address and 120 for everyone (`src/lib/matching/rate-limit.ts`). Each server counts for itself. If someone still overdoes it, add a rule to the host's firewall.
 
 ---
 
