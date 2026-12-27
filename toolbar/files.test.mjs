@@ -65,6 +65,40 @@ function panel(given, change = (work) => work) {
 }
 const file = (name) => `/sounds/upright/${name}`;
 
+test("every sound of the library goes with one of the package's on purpose", async () => {
+  const things = JSON.parse(
+    await (
+      await import("node:fs/promises")
+    ).readFile("src/lib/library/things.json", "utf8"),
+  ).sounds;
+  const names = [...library.moments, ...things].map(({ id }) => id);
+  const takes = Object.fromEntries(names.map((name) => [name, 1]));
+  const { sounds, under } = it.withPreset({ preset: { ...preset, takes } });
+  // Each of ours has a file of its own, and none has to stand in for another.
+  const files = it.soundIds.map((id) => sounds[id].real.split("/").at(-1));
+  assert.equal(new Set(files).size, it.soundIds.length);
+  for (const file of files) assert.ok(names.includes(file), file);
+  // Whatever nobody thought of goes with Tap too, so what's meant to is here.
+  const withTap =
+    "click press release double-click long-press zoom-in zoom-out command found play pause reaction page-tear pencil-line stamp-ink stamp timer-wind flap-run coin-toss card-flip card-shuffle cork-twist cork-pop water-drop water-full bubble-pop bubble-more";
+  assert.deepEqual(
+    Object.keys(under).filter((name) => under[name].from === "tap"),
+    withTap.split(" "),
+  );
+  // And a file one of ours plays goes with that one, but for two that are
+  // borrowed: a tab is a choice, though Rate has its file, and Count has the
+  // one for a step down.
+  const borrowed = files.flatMap((file, i) =>
+    file in under && under[file].from !== it.soundIds[i]
+      ? [[it.soundIds[i], file, under[file].from]]
+      : [],
+  );
+  assert.deepEqual(borrowed, [
+    ["rate", "tab", "select"],
+    ["count", "step-down", "step"],
+  ]);
+});
+
 test("every one of our sounds is a file of the preset", () => {
   const sounds = plays({ preset });
   const expected = { tap: "click", toggle: "toggle-on", tick: "slide" };

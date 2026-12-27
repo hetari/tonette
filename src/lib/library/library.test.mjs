@@ -48,6 +48,38 @@ const {
   `data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`
 );
 
+/** The page's cards. What they show needs a browser, so it's left out. */
+const { cards, thingCards } = await (async () => {
+  const { outputFiles } = await build({
+    stdin: {
+      contents: `export { cards } from "./cards"; export { thingCards } from "./thing-cards";`,
+      resolveDir: "src/components/library",
+      loader: "ts",
+    },
+    bundle: true,
+    write: false,
+    format: "esm",
+    tsconfig: "tsconfig.json",
+    plugins: [
+      {
+        name: "no-demos",
+        setup(build) {
+          build.onResolve({ filter: /^\.\/demos\// }, ({ path }) => ({
+            path,
+            namespace: "demos",
+          }));
+          build.onLoad({ filter: /.*/, namespace: "demos" }, () => ({
+            contents: "module.exports = {};",
+          }));
+        },
+      },
+    ],
+  });
+  return import(
+    `data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`
+  );
+})();
+
 test("the code that comes with the files is up to date", async () => {
   assert.deepEqual(
     read("src/lib/library/library-code.json"),
@@ -76,6 +108,14 @@ test("the panel lists every preset that isn’t its own", () => {
 test("every sound says when it plays, and has a name of its own", () => {
   assert.deepEqual(Object.keys(when).sort(), [...names].sort());
   assert.equal(new Set(names).size, names.length);
+});
+
+test("every sound is in exactly one card", () => {
+  const inCards = (cards) => cards.flatMap(({ sounds }) => sounds).sort();
+  assert.deepEqual(inCards(cards), moments.map(({ id }) => id).sort());
+  assert.deepEqual(inCards(thingCards), things.map(({ id }) => id).sort());
+  const titles = [...cards, ...thingCards].map(({ title }) => title);
+  assert.equal(new Set(titles).size, titles.length);
 });
 
 test("presets are described in words that suggestions know", () => {
