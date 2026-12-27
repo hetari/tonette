@@ -246,7 +246,7 @@ export default function Docs() {
               >
                 README
               </OutsideLink>{" "}
-              has the moment for each of the 44.
+              has the moment for each of the {soundTotal}.
             </p>
           </Part>
         </div>

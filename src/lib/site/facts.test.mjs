@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { globSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { build } from "esbuild";
+import { ember } from "../../../library/sets/ember.mjs";
 
 const { outputFiles } = await build({
   stdin: {
@@ -57,6 +58,7 @@ const facts = {
     /\bthere are #, in the\b/,
     /\bthe # (?:names|share|jobs)\b/,
     /\ball #(?:, with| and finds| on every move| jobs)\b/,
+    /\ball #(?=[.:]| \[names\])/,
   ],
   "groups of sounds": [exampleGroups.length, /\bin the N groups you'll find/],
   "settings of a sound": [
@@ -94,6 +96,11 @@ const facts = {
     /\b(?:all|the) # moments\b(?! that are heard)/,
     /\ball # are in `library\/moments/,
     /\bthere are #, such as\b/,
+  ],
+  "recipes in a set of the library": [
+    // Every one made by code has the same.
+    Object.keys(ember.sounds).length,
+    /\brecipe for each of # moments\b/,
   ],
   "real things": [
     things.length,

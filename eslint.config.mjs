@@ -65,6 +65,15 @@ const eslintConfig = defineConfig([
   ),
   never(["runtime/**/*.{ts,tsx}"], icons, three, worlds, track, panel),
   never(["src/lib/**/*.{ts,tsx}"], icons, three, worlds, panel),
+  // The package has these too.
+  never(
+    ["src/lib/{library,sound,studio}/**/*.{ts,tsx}"],
+    icons,
+    three,
+    worlds,
+    track,
+    panel,
+  ),
   never(["src/{app,components}/**/*.{ts,tsx}"], icons, three, worlds, play),
   never(in3d, icons, play),
   never(["src/components/icons.ts"], three, worlds, play),

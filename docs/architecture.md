@@ -44,7 +44,7 @@ Tonette is a site and an npm package. The sounds are edited and played in the br
 
 `src/lib/sound/engine.ts` is the synthesizer, and `src/lib/sound/motion.ts` makes the movement. The site and the package both use them as they are.
 
-Every function they export needs its return type written out, as the package's types are made from them.
+Every function that `motion.ts` exports needs its return type written out, as the package's types are made from it.
 
 ## How a set is made
 
