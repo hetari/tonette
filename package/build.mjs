@@ -531,7 +531,7 @@ writeFileSync(
         "./package.json": "./package.json",
       },
       files: ["*.js", "*.d.ts", "CHANGELOG.md", "THIRD-PARTY-LICENSES.txt"],
-      peerDependencies: { react: ">=18", "react-dom": ">=18", vue: ">=3" },
+      peerDependencies: { react: ">=18", "react-dom": ">=18", vue: "*" },
       // Each app has one of them, and `tonette/vanilla` has no use for any.
       peerDependenciesMeta: {
         react: { optional: true },
