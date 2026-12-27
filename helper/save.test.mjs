@@ -1639,3 +1639,160 @@ test("React and Vue: words that are worked out, however deep", () => {
     ],
   ]);
 });
+
+test("React and Vue: words that something on it can bring", () => {
+  inBoth([
+    [
+      "all of its attributes",
+      `<button>Go <b {...rest} /></button>`,
+      `<button>Go <b v-bind="rest" /></button>`,
+      NOT_ONE,
+    ],
+    [
+      "its words",
+      `<button>Go <b children={x} /></button>`,
+      `<button>Go <b v-text="x" /></button>`,
+      NOT_ONE,
+    ],
+    [
+      "its HTML",
+      `<button>Go <b dangerouslySetInnerHTML={x} /></button>`,
+      `<button>Go <b v-html="x" /></button>`,
+      NOT_ONE,
+    ],
+    [
+      "something that's only there at times",
+      `<button>Go {x && <b />}</button>`,
+      `<button>Go <b v-if="x" /></button>`,
+      NOT_ONE,
+    ],
+    [
+      "nothing, as with a comment",
+      `<button>{/* On. */}Go</button>`,
+      `<button><!-- On. -->Go</button>`,
+      ALL,
+    ],
+    [
+      "nothing, as with an icon",
+      `<button><Icon /> Go</button>`,
+      `<button><Icon /> Go</button>`,
+      ALL,
+    ],
+    [
+      "a label",
+      `<button><Icon aria-label="Go" /></button>`,
+      `<button><Icon aria-label="Go" /></button>`,
+      ALL,
+    ],
+  ]);
+});
+
+test("React and Vue: one of several is a guess", () => {
+  inBoth([
+    [
+      "a list",
+      `{all.map((a) => <button>Go</button>)}`,
+      `<i v-for="a in all"><button>Go</button></i>`,
+      NOT_ONE,
+    ],
+    [
+      "what a component does with each",
+      `<Each of={all}>{(a) => <button>Go</button>}</Each>`,
+      `<Each :of="all" v-slot="{ a }"><button>Go</button></Each>`,
+      NOT_ONE,
+    ],
+    [
+      "the same by a name",
+      `<Each item={(a) => <button>Go</button>} />`,
+      `<Each><template #item="{ a }"><button>Go</button></template></Each>`,
+      NOT_ONE,
+    ],
+    [
+      "only there at times",
+      `{x && <button>Go</button>}`,
+      `<button v-if="x">Go</button>`,
+      ALL,
+    ],
+  ]);
+});
+
+test("React and Vue: what's written on it", () => {
+  inBoth([
+    [
+      "another class",
+      `<button className="x">Go</button>`,
+      `<button class="x">Go</button>`,
+      NEITHER,
+      { attributes: { class: "y" } },
+    ],
+    [
+      "its class and others",
+      `<button className="x">Go</button>`,
+      `<button class="x">Go</button>`,
+      ALL,
+      { attributes: { class: "y x" } },
+    ],
+    [
+      "another id",
+      `<button id="x">Go</button>`,
+      `<button id="x">Go</button>`,
+      NEITHER,
+      { attributes: { id: "y" } },
+    ],
+    [
+      "one that's worked out",
+      `<button id={x}>Go</button>`,
+      `<button :id="x">Go</button>`,
+      ALL,
+      { attributes: { id: "y" } },
+    ],
+    [
+      "a sound without a name",
+      `<button data-sound>Go</button>`,
+      `<button data-sound>Go</button>`,
+      NEITHER,
+    ],
+    [
+      "a sound that's worked out",
+      `<button data-sound={x}>Go</button>`,
+      `<button :data-sound="x">Go</button>`,
+      NEITHER,
+    ],
+    [
+      "two sounds",
+      `<button data-sound="tap" data-sound="copy">Go</button>`,
+      `<button data-sound="tap" data-sound="copy">Go</button>`,
+      NEITHER,
+    ],
+    [
+      "a sound that comes from elsewhere",
+      `<button {...rest}>Go</button>`,
+      `<button v-bind="rest">Go</button>`,
+      NEITHER,
+      { attributes: { "data-sound": "tap" } },
+    ],
+  ]);
+});
+
+test("React: more from elsewhere, as long as that has no sound", () => {
+  assert.deepEqual(saves("React", `<button {...rest}>Go</button>`), ALL);
+});
+
+test("React: a component that hands it on to several has it for none", () => {
+  for (const [is, inside] of [
+    [true, `on ? <Slot {...rest} />\n: <button {...rest} />`],
+    [false, `<p>{on && <Slot {...rest} />}\n<button {...rest} /></p>`],
+    [false, `<p><i {...rest} />\n<button {...rest} /></p>`],
+    [false, `<p {...rest}>\n<button {...rest} /></p>`],
+  ]) {
+    const app = project({
+      "src/a.tsx": `export const A = () => (\n  <Fancy>Go</Fancy>\n);\n`,
+      "src/fancy.tsx": `export function Fancy({ on, ...rest }) {\n  return ${inside};\n}\n`,
+    });
+    const mark = like({
+      ...placeIn(app, "src/a.tsx", "<Fancy", "Fancy"),
+      through: placeIn(app, "src/fancy.tsx", "<button", "button"),
+    });
+    assert.equal(app.save({}, {}, [mark]).marks.length === 1, is, inside);
+  }
+});

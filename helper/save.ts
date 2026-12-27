@@ -300,6 +300,14 @@ function tagAt(
 
 const squeezed = (text: string) => text.replace(/\s+/g, " ").trim();
 
+/** Whether something on a tag can put words in it. */
+const hasOwnWords = ({ openingElement }: Tree.JSXElement) =>
+  openingElement.attributes.some(
+    (each) =>
+      each.type === "JSXSpreadAttribute" ||
+      /^(children|dangerouslySetInnerHTML)$/.test(String(each.name.name)),
+  );
+
 /** The words on it, if all of them are written right there. */
 function wordsOn(element: Tree.JSXElement): string | undefined {
   for (const each of element.openingElement.attributes)
@@ -312,10 +320,15 @@ function wordsOn(element: Tree.JSXElement): string | undefined {
     if (child.type === "JSXText") words += ` ${child.value}`;
     else if (
       child.type === "JSXExpressionContainer" &&
+      child.expression.type === "JSXEmptyExpression"
+    )
+      continue;
+    else if (
+      child.type === "JSXExpressionContainer" &&
       child.expression.type === "StringLiteral"
     )
       words += ` ${child.expression.value}`;
-    else if (child.type === "JSXElement") {
+    else if (child.type === "JSXElement" && !hasOwnWords(child)) {
       const inner = wordsOn(child);
       if (inner === undefined) return undefined;
       // An icon has none, and says nothing about the rest.
@@ -329,13 +342,12 @@ function wordsOn(element: Tree.JSXElement): string | undefined {
 function isRepeated(around: Node[]) {
   return around.some((node, i) => {
     if (/^(For|While|DoWhile)/.test(node.type)) return true;
+    if (!/^(Arrow)?FunctionExpression$/.test(node.type)) return false;
     const call = around[i - 1];
-    if (
-      !/^(Arrow)?FunctionExpression$/.test(node.type) ||
-      call?.type !== "CallExpression" ||
-      call.callee === node
-    )
-      return false;
+    // Given to a component that calls it with each of what it has.
+    if (call?.type === "JSXExpressionContainer")
+      return (node as Tree.ArrowFunctionExpression).params.length > 0;
+    if (call?.type !== "CallExpression" || call.callee === node) return false;
     const { callee } = call;
     const name =
       callee.type === "Identifier"
@@ -371,6 +383,29 @@ function isGiven(name: string, around: Node[], attributes: string[]) {
     )
   );
 }
+
+/** Whether something else that's there with a tag gets the same as it. */
+function isShared(file: File, tag: Opening, around: Node[], name: string) {
+  const inside = around.findLast(isFunction);
+  return [...within(file.tree as unknown as Node)].some((other) => {
+    const { node } = other;
+    if (
+      node === tag ||
+      node.type !== "JSXOpeningElement" ||
+      other.around.findLast(isFunction) !== inside ||
+      !node.attributes.some((each) => isSpread(each, name))
+    )
+      return false;
+    // One or the other, if what's around both of them is a choice.
+    const both = around.findLast((each) => other.around.includes(each))!;
+    return /^JSX(Element|Fragment)$/.test(both.type);
+  });
+}
+
+const isSpread = (each: Tree.Node, name: string) =>
+  each.type === "JSXSpreadAttribute" &&
+  each.argument.type === "Identifier" &&
+  each.argument.name === name;
 
 /** Whether a tag is that element: itself, or by `asChild ? Slot : "button"`. */
 function isTag({ name }: Opening, around: Node[], tag: string, file: File) {
@@ -535,16 +570,26 @@ function putMark(project: Project, mark: Mark, plan: Plan) {
         (each) =>
           each.type === "JSXSpreadAttribute" &&
           each.argument.type === "Identifier" &&
-          isGiven(each.argument.name, around, names),
+          isGiven(each.argument.name, around, names) &&
+          !isShared(file, inner, around, each.argument.name),
       );
     const isSet = inner.attributes.some(isWanted);
     if (!isPassed || isSet) throw new Unclear("It may not be handed on.");
   }
 
   const edits = wanted.map(([name, value]): Edit => {
-    const there = node.attributes.find(
+    const all = node.attributes.filter(
       (each) => each.type === "JSXAttribute" && each.name.name === name,
-    ) as (Tree.JSXAttribute & Node) | undefined;
+    ) as (Tree.JSXAttribute & Node)[];
+    if (all.length > 1) throw new Unclear("It's there twice.");
+    const [there] = all;
+    // The page has what comes from elsewhere, which goes before this one.
+    if (
+      node.attributes.some(({ type }) => type === "JSXSpreadAttribute") &&
+      mark.attributes[name] !==
+        (there?.value as Tree.StringLiteral | undefined)?.value
+    )
+      throw new Unclear("Its props come from somewhere else.");
     if (there) {
       if (there.value?.type !== "StringLiteral")
         throw new Unclear("It's worked out there.");
