@@ -27,16 +27,13 @@ const { HALF, ROOM, Vector3, dropped, tumble } = await import(
 const SIDES = [3.65, 4.65, 6.2, 8.2, 12.5];
 
 /** Seconds from one frame to the next, as in-3d.tsx hands them on. */
-const even = {
+const RATES = {
   "20 frames a second": () => 1 / 20,
   "30 frames a second": () => 1 / 30,
   "60 frames a second": () => 1 / 60,
   "120 frames a second": () => 1 / 120,
   "240 frames a second": () => 1 / 240,
   "60 frames a second, with some left out": (i) => (i % 7 ? 1 : 3) / 60,
-};
-/** Those that don't come out at a whole number of its steps. */
-const uneven = {
   "59.94 frames a second": () => 1 / 59.94,
   "90 frames a second": () => 1 / 90,
   "144 frames a second": () => 1 / 144,
@@ -81,16 +78,8 @@ const lands = (seconds) => () => {
       assert.ok(hits.some((hit) => hit.i === i && hit.on === "floor"));
   }
 };
-for (const [rate, seconds] of Object.entries(even))
+for (const [rate, seconds] of Object.entries(RATES))
   test(`they land reading 404 at any width, at ${rate}`, lands(seconds));
-
-// `tumble` stretches its steps to fit the frame, and then one can tip over.
-for (const [rate, seconds] of Object.entries(uneven))
-  test(
-    `they land reading 404 at any width, at ${rate}`,
-    { todo: "one can end up on its side" },
-    lands(seconds),
-  );
 
 test("with less motion they're there already", () => {
   const { cubes, hits } = land(6.2, () => 1 / 60, true);
