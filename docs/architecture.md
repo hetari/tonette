@@ -34,6 +34,7 @@ Tonette is a site and an npm package. The sounds are edited and played in the br
 | `/playground`      | Ten things to play with, each with its own sounds and a panel for them                   |
 | `/compare`         | Other ways to give an app its sounds, and when to pick one of those                      |
 | `/faq`             | Short answers to what people ask                                                         |
+| `/guides`          | Answers for someone without a library yet, a page each, like `/guides/nextjs-ui-sounds`  |
 | `/changelog`       | What's new in each version, from `CHANGELOG.md`                                          |
 | `/colophon`        | Who and what made it                                                                     |
 | `/design?url=`     | Returns a page's corners, timing, easing, spacing and lightness, as JSON                 |
@@ -199,7 +200,8 @@ src/
     parts.ts                 what someone picked on the page, and its sound
     changes.ts               what an app's code says is different, and the sounds from it
     whole.ts                 the same for the whole set
-    site.ts                  the name, the tab's title, the description, and the package's name and version
+    site.ts                  the name, the tab's title, the pages, and the package's name and version
+    facts.ts                 how many sounds there are, and the description that says it
     site-url.ts              the site's address
 ```
 

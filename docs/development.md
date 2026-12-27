@@ -78,6 +78,7 @@ Its default has to leave a sound as it is without the setting, and every sound a
 2. Give it an example in `src/lib/examples.ts`, and build that in `src/components/examples/`.
 3. If it plays often, add it to its list in `src/lib/limits.ts`. If it repeats quickly, add it to `QUICK` in `src/lib/match.ts` too.
 4. Run the sound checker on the site. The originals should have nothing to fix.
+5. Run `pnpm test`. The site counts its sounds, and this names each line in the guides where the number is now wrong.
 
 Give the new sound its own `pitch`, `clickTone`, `clickLength` and `cutoff`, even where they can't be heard yet. That's what keeps it different from the rest when a preset turns those parts up.
 
