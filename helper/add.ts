@@ -24,6 +24,7 @@ import {
 import { Different, Locked, Plan } from "./plan";
 import {
   addHelper,
+  entryFor,
   helperLines,
   linesFor,
   madeWith,
@@ -56,7 +57,8 @@ export interface Done {
   preset: FilePreset;
   /** Whether the app plays them, or someone has to put a line in first. */
   isOn: boolean;
-  react: boolean;
+  /** What the app has the rest from, like `play`. */
+  from: string;
   /** Whether the package was put in, and with what. */
   installed?: string;
   /** Where the sounds are, and how many files. */
@@ -168,13 +170,13 @@ function sure<T>(run: () => T): { is: T } | undefined {
 }
 
 /** Where the preset's file goes when nobody knows where the app starts. */
-function besideCode(root: string, { react }: Made) {
+function besideCode(root: string, made: Made) {
   const folder = ["src", "app"].find((name) => existsSync(join(root, name)));
   const typed = existsSync(join(root, "tsconfig.json"));
   return {
     path: join(root, folder ?? "", `sound-preset.${typed ? "ts" : "js"}`),
     typed,
-    from: react ? packageName : `${packageName}/vanilla`,
+    from: entryFor(made),
   };
 }
 
@@ -330,7 +332,7 @@ export async function add(
   const done: Done = {
     preset,
     isOn: false,
-    react: made.react,
+    from: now?.start.from ?? entryFor(made),
     installed: by,
     folder: relative(root, folder),
     files: files.size,
@@ -357,7 +359,7 @@ export async function add(
   done.isOn = !!isOn;
   if (!isOn) done.left.push(byHand(root, made, preset, notes, done));
   // The panel saves and updates with this. Without it, it still works.
-  if (made.name === "Next.js" || uses("vite")) {
+  if (/^(Next\.js|Nuxt)$/.test(made.name) || uses("vite")) {
     const isIn = sure(() => {
       const plan = new Plan();
       addHelper(project(), made, plan);
@@ -365,7 +367,7 @@ export async function add(
     });
     if (!isIn)
       done.left.push({
-        what: `For Save and Update in the panel, put this in your ${made.name === "Next.js" ? "Next.js" : "Vite"} config:`,
+        what: `For Save and Update in the panel, put this in your ${/^(Next\.js|Nuxt)$/.test(made.name) ? made.name : "Vite"} config:`,
         lines: helperLines(made),
       });
   }

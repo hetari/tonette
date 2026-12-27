@@ -26,8 +26,8 @@ import {
   type Start,
   type TagStart,
 } from "./find";
-import { changesOf } from "./vue";
-import { add, besideFile, bringIn, nameFor, type Plan } from "./plan";
+import { givenInTag, styleIn } from "./vue";
+import { add, besideFile, bringIn, nameFor, nameIn, type Plan } from "./plan";
 
 // Has an app play a preset: finds where it starts, and puts Tonette there. Like
 // Save, it only does what it's certain about.
@@ -216,6 +216,8 @@ export interface Made {
   /** The folder that the browser gets as it is. */
   files: string;
   react: boolean;
+  /** Whether it goes in a template, as in React and not as a call. */
+  vue?: boolean;
   /** Where it goes, in words, for whoever has to do it by hand. */
   where: string;
   /** Where it goes, if that's certain. */
@@ -251,7 +253,9 @@ export function madeWith(root: string, uses: (name: string) => boolean): Made {
       name: "Nuxt",
       files: "public",
       react: false,
-      where: "in defineNuxtPlugin(), in plugins/sounds.client.ts",
+      vue: true,
+      where:
+        "in your app.vue, the imports in its <script setup> and the tag in its <template>",
     };
   if (uses("astro"))
     return {
@@ -316,14 +320,20 @@ export function madeWith(root: string, uses: (name: string) => boolean): Made {
 
 // ---- What goes there ----
 
+/** What an app like this has it all from. */
+export const entryFor = ({ react, vue }: Made) =>
+  react ? packageName : `${packageName}/${vue ? "vue" : "vanilla"}`;
+
 /** The lines that start it, for whoever puts them in by hand. */
-export const linesFor = ({ react }: Made, from: string) =>
-  react
+export const linesFor = (made: Made, from: string) =>
+  made.react || made.vue
     ? [
-        `import { Sounds } from "${packageName}";`,
+        `import { Sounds } from "${entryFor(made)}";`,
         `import { ${NAME} } from "${from}";`,
         "",
-        `<Sounds ${NAME}={${NAME}} />`,
+        made.vue
+          ? `<Sounds :${NAME}="${NAME}" />`
+          : `<Sounds ${NAME}={${NAME}} />`,
       ]
     : [
         `import { start } from "${packageName}/vanilla";`,
@@ -373,14 +383,8 @@ export function rewrite(
 }
 
 /** What it's given by a name, in code or in a template. */
-function givenIn(start: Start | TagStart, name = "changes") {
-  if (!("tag" in start)) return givenTo(start, name);
-  const node = changesOf(start, name);
-  // In the template itself, it's for Copy prompt.
-  if (node && node.type !== "Identifier")
-    throw new Unclear("It's written in the tag.");
-  return node;
-}
+const givenIn = (start: Start | TagStart, name?: string) =>
+  "tag" in start ? givenInTag(start, name) : givenTo(start, name);
 
 /** Makes that file beside another one, and gives what it's called in there. */
 function begin(
@@ -390,12 +394,12 @@ function begin(
   notes: Notes,
   from: string,
   plan: Plan,
+  name = nameFor(file, NAME, OTHER),
 ) {
   const typed = isTyped(file);
   const path = join(dirname(file.path), `${FILE}.${typed ? "ts" : "js"}`);
   if (existsSync(path)) rewrite(project, path, preset, notes, plan);
   else plan.make(path, presetFile(preset, notes, typed, from, file.text));
-  const name = nameFor(file, NAME, OTHER);
   bringIn(file, NAME, name, besideFile(file, FILE), plan);
   return name;
 }
@@ -413,6 +417,8 @@ export function playedNow(project: Project): Now | undefined {
   const start = only(starts, "There are several.");
   const from = givenIn(start, "preset");
   if (!from) return { start };
+  if ("tag" in start && from.type === "ObjectExpression")
+    throw new Unclear("It's all in the tag.");
   const { file, node } = objectFor(project, start.file, from);
   const value = valueOf(node) as unknown as FilePreset;
   if (typeof value.folder !== "string" || typeof value.takes !== "object")
@@ -431,7 +437,11 @@ function withoutOther(project: Project, { start }: Now, plan: Plan) {
   const rest = { ...changes };
   delete rest.all;
   const next = Object.keys(all).length ? { ...changes, all } : rest;
-  plan.edit(file, toBecome(file.text, node, next as never, styleOf(file.text)));
+  const isInTag = "tag" in start && node === from;
+  const style = isInTag ? styleIn(file.text, node.start) : styleOf(file.text);
+  const edits = toBecome(file.text, node, next as never, style);
+  if (isInTag) plan.editTemplate(file, edits);
+  else plan.edit(file, edits);
   return preset;
 }
 
@@ -457,13 +467,9 @@ export function turnOn(
   }
   if (now) {
     const { start } = now;
-    if ("tag" in start) {
-      // What's imported is only there in the template with `setup`.
-      if (!start.isSetup) throw new Unclear("No way to give it.");
-      if (/\b(sound)?preset\b/i.test(start.file.text))
-        throw new Unclear("The name can be something else there.");
-    }
-    const name = begin(project, start.file, preset, notes, start.from, plan);
+    const { file, from } = start;
+    const as = nameIn(start, NAME, OTHER);
+    const name = begin(project, file, preset, notes, from, plan, as);
     add(start, [[NAME, name]], plan);
     return withoutOther(project, now, plan);
   }
@@ -498,12 +504,17 @@ const CONFIGS = ["ts", "mts", "js", "mjs"];
 /** Puts the helper in the config, so that Save writes in the app's code. */
 export function addHelper(project: Project, made: Made, plan: Plan) {
   const isNext = made.name === "Next.js";
-  const names = ending([isNext ? "next.config" : "vite.config"], CONFIGS);
+  const isNuxt = made.name === "Nuxt";
+  const kind = isNext ? "next" : isNuxt ? "nuxt" : "vite";
+  const names = ending([`${kind}.config`], CONFIGS);
   const file = project.open(only(there(project, names), "Not one config."));
-  const from = `${packageName}/${isNext ? "next" : "vite"}`;
+  const from = `${packageName}/${kind}`;
   if (file.text.includes(from)) return;
   const what = isNext ? "withTonette" : "tonette";
   const name = nameFor(file, what, isNext ? "withSounds" : "sounds");
+  const { quote } = styleOf(file.text);
+  // Nuxt takes the name of one, and finds it by itself.
+  const said = isNuxt ? `${quote}${from}${quote}` : `${name}()`;
   if (isNext) {
     const given = file.tree.body.find(
       (each) => each.type === "ExportDefaultDeclaration",
@@ -520,7 +531,7 @@ export function addHelper(project: Project, made: Made, plan: Plan) {
     const lists = nodesOf(file).flatMap(({ node, around }) =>
       node.type === "ObjectProperty" &&
       node.key.type === "Identifier" &&
-      node.key.name === "plugins" &&
+      node.key.name === (isNuxt ? "modules" : "plugins") &&
       node.value.type === "ArrayExpression" &&
       around.filter(({ type }) => type === "ObjectExpression").length === 1
         ? [node.value as Tree.ArrayExpression & Node]
@@ -530,18 +541,18 @@ export function addHelper(project: Project, made: Made, plan: Plan) {
     const last = list.elements.at(-1);
     if (!last)
       plan.edit(file, [
-        { start: list.start, end: list.end, text: `[${name}()]` },
+        { start: list.start, end: list.end, text: `[${said}]` },
       ]);
     else {
       const line = lineStart(file.text, last.start!);
       const isTall = line > list.start;
       const gap = isTall ? `\n${indentAt(file.text, last.start!)}` : " ";
       plan.edit(file, [
-        { start: last.end!, end: last.end!, text: `,${gap}${name}()` },
+        { start: last.end!, end: last.end!, text: `,${gap}${said}` },
       ]);
     }
   }
-  bringIn(file, what, name, from, plan);
+  if (!isNuxt) bringIn(file, what, name, from, plan);
   return basename(file.path);
 }
 
@@ -553,8 +564,12 @@ export const helperLines = ({ name }: Made) =>
         "",
         "export default withTonette(nextConfig);",
       ]
-    : [
-        `import { tonette } from "${packageName}/vite";`,
-        "",
-        "export default defineConfig({ plugins: [tonette()] });",
-      ];
+    : name === "Nuxt"
+      ? [
+          `export default defineNuxtConfig({ modules: ["${packageName}/nuxt"] });`,
+        ]
+      : [
+          `import { tonette } from "${packageName}/vite";`,
+          "",
+          "export default defineConfig({ plugins: [tonette()] });",
+        ];

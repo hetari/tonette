@@ -46,14 +46,12 @@ import {
   type Tag as Written,
 } from "./template";
 import {
-  asProp,
-  changesOf,
+  givenInTag,
   fitsTag,
   hoverEdit,
   hoverOf,
   isElement,
   isHandedOn,
-  putIn,
   soundEdits,
   styleIn,
 } from "./vue";
@@ -63,7 +61,7 @@ import {
   bringIn,
   Different,
   Locked,
-  nameFor,
+  nameIn,
   Plan,
   type Added,
 } from "./plan";
@@ -166,8 +164,7 @@ function begin(
   plan: Plan,
 ): Added {
   const { file, from } = start;
-  // What's imported is only there in the template with `setup`.
-  if ("tag" in start && !start.isSetup) throw new Unclear("No way to give it.");
+  const name = nameIn(start, "changes", "soundChanges");
   const typed = isTyped(file);
   const style = styleOf(file.text);
   const { quote, semi } = style;
@@ -182,13 +179,6 @@ function begin(
       : `${about}/** @type {import(${quote}${from}${quote}).Changes} */\nexport const changes = ${values}${semi}\n`,
   );
 
-  // In a template it can be something that isn't in the script, like a prop.
-  if ("tag" in start && /\bsoundChanges\b/.test(file.text))
-    throw new Unclear("Both names are taken.");
-  const name =
-    "tag" in start && /\bchanges\b/.test(file.text)
-      ? "soundChanges"
-      : nameFor(file, "changes", "soundChanges");
   bringIn(file, "changes", name, besideFile(file, "sound-changes"), plan);
   return ["changes", name];
 }
@@ -201,7 +191,7 @@ function putChanges(
   const isSame = same(given as never, next as never);
   if (isSame && !hover) return;
   const starts = startsIn(project).map((start) => {
-    const from = "tag" in start ? changesOf(start) : givenTo(start);
+    const from = "tag" in start ? givenInTag(start) : givenTo(start);
     const object = from && objectFor(project, start.file, from);
     /** Whether it's written right there, in a template. */
     const isInTag = "tag" in start && !!object && object.node === from;
@@ -234,7 +224,7 @@ function putChanges(
       ({ tag }) => startOf(tag) === startOf(start.tag),
     );
     const made =
-      again && changesOf({ ...start, ...again, file: { ...file, text } });
+      again && givenInTag({ ...start, ...again, file: { ...file, text } });
     if (!made || !same(valueOf(made), next as never))
       throw new Unclear("It came out as something else.");
     return plan.editTemplate(file, edits);

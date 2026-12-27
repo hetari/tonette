@@ -60,7 +60,7 @@ function givenAs(tag: Tag, name: string) {
 // ---- <Sounds /> ----
 
 /** What it's given as `changes`, or by another name, if that's there. */
-export function changesOf(
+export function givenInTag(
   { file, tag, around, isSetup }: TagStart,
   name = "changes",
 ) {

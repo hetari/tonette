@@ -10,6 +10,7 @@ import {
   readFileSync,
   realpathSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { createServer } from "node:http";
@@ -61,6 +62,14 @@ after(() => {
   server.close();
   rmSync(work, { recursive: true, force: true });
 });
+
+// The compiler that a Vue app has.
+mkdirSync(join(work, "node_modules"));
+symlinkSync(
+  join(repo, "node_modules/vue"),
+  join(work, "node_modules/vue"),
+  "junction",
+);
 
 await build({
   absWorkingDir: repo,
@@ -371,6 +380,192 @@ startSounds({ preset })
   assert.match(it.read("src/sound-preset.ts"), /from 'tonette\/vanilla'/);
 });
 
+/** A Vue app with this in its App.vue. */
+const vue = (template, { script = "", files = {} } = {}) =>
+  app(["vite", "vue"], {
+    "vite.config.ts": `import { tonette } from "tonette/vite";\n\nexport default { plugins: [tonette()] };\n`,
+    "src/App.vue": `<script setup lang="ts">
+import { Sounds } from "tonette/vue";
+${script}</script>
+
+<template>
+  ${template}
+</template>
+`,
+    ...files,
+  });
+
+test("Vue: goes on <Sounds /> in the template", async () => {
+  const it = vue("<Sounds links />");
+  const done = await it.add("upright");
+  assert.ok(done.isOn && !done.left.length);
+  assert.equal(done.from, "tonette/vue");
+  assert.equal(
+    it.read("src/App.vue"),
+    `<script setup lang="ts">
+import { Sounds } from "tonette/vue";
+import { preset } from "./sound-preset";
+</script>
+
+<template>
+  <Sounds :preset="preset" links />
+</template>
+`,
+  );
+  assert.match(
+    it.read("src/sound-preset.ts"),
+    /^import type \{ FilePreset \} from "tonette\/vue";/,
+  );
+
+  // Another one takes its place, and the template stays as it is.
+  const was = it.read("src/App.vue");
+  const other = await it.add("glass");
+  assert.ok(other.isOn);
+  assert.equal(other.before, "/sounds/upright");
+  assert.equal(it.read("src/App.vue"), was);
+  assert.match(it.read("src/sound-preset.ts"), /name: "Glass"/);
+});
+
+test("Vue: a preset over all of it goes, the rest stays", async () => {
+  const beside = vue('<Sounds\n    hover\n    :changes="changes"\n  />', {
+    script: `import { changes } from "./sound-changes";\n`,
+    files: { "src/sound-changes.ts": CHANGES },
+  });
+  assert.equal((await beside.add("upright")).dropped, "Glass");
+  assert.match(
+    beside.read("src/App.vue"),
+    /<Sounds\n {4}:preset="preset"\n {4}hover\n {4}:changes="changes"\n {2}\/>/,
+  );
+  assert.match(beside.read("src/sound-changes.ts"), /all: \{ pitch: 2 \}/);
+
+  const inside = vue(
+    `<Sounds :changes="{ all: { preset: 'Glass', pitch: 2 } }" />`,
+  );
+  assert.equal((await inside.add("upright")).dropped, "Glass");
+  // The word is in there already, so it takes the other name to be safe.
+  assert.match(
+    inside.read("src/App.vue"),
+    /<Sounds :preset="soundPreset" :changes="\{ all: \{ pitch: 2 \} \}" \/>/,
+  );
+
+  const plain = vue(`<Sounds :changes="{ tap: { pitch: 2 } }" />`);
+  await plain.add("upright");
+  assert.match(
+    plain.read("src/App.vue"),
+    /<Sounds :preset="preset" :changes="\{ tap: \{ pitch: 2 \} \}" \/>/,
+  );
+});
+
+test("Vue: another name where that one is taken", async () => {
+  const it = vue("<Sounds />\n  <p>{{ preset }}</p>", {
+    script: `defineProps(["preset"]);\n`,
+  });
+  await it.add("upright");
+  assert.match(it.read("src/App.vue"), /<Sounds :preset="soundPreset" \/>/);
+  assert.match(
+    it.read("src/App.vue"),
+    /import \{ preset as soundPreset \} from "\.\/sound-preset";/,
+  );
+});
+
+test("Vue: says what to write where it can't be sure", async () => {
+  const cases = [
+    // Two of them, or one of a list.
+    vue('<Sounds v-if="a" />\n  <Sounds v-else />'),
+    // Its props come from somewhere else.
+    vue('<Sounds v-bind="all" />'),
+    vue('<Sounds :preset="mine ? a : b" />'),
+    vue(`<Sounds :preset="{ name: 'A', folder: '/a', takes: {} }" />`),
+    // Both names mean something else.
+    vue("<Sounds />\n  <p>{{ preset }} {{ soundPreset }}</p>"),
+    // Without `setup`, what's imported isn't in the template.
+    app(["vite", "vue"], {
+      "src/App.vue": `<script>
+import { Sounds } from "tonette/vue";
+export default { components: { Sounds } };
+</script>
+
+<template><Sounds /></template>
+`,
+    }),
+    // Pug.
+    app(["vite", "vue"], {
+      "src/App.vue": `<script setup>
+import { Sounds } from "tonette/vue";
+</script>
+
+<template lang="pug">
+Sounds
+</template>
+`,
+    }),
+  ];
+  for (const it of cases) {
+    const was = it.read("src/App.vue");
+    const done = await it.add("upright");
+    assert.ok(!done.isOn, was);
+    assert.equal(it.read("src/App.vue"), was);
+    assert.ok(it.has("public/sounds/upright/click.mp3"));
+  }
+});
+
+test("Nuxt: says what goes in app.vue, and adds its module", async () => {
+  const nuxt = (config, files = {}) =>
+    app(["nuxt", "vite"], {
+      "tsconfig.json": "{}",
+      "nuxt.config.ts": config,
+      "app/app.vue": "<template>\n  <NuxtPage />\n</template>\n",
+      ...files,
+    });
+  const it = nuxt(
+    `export default defineNuxtConfig({\n  modules: ["@nuxt/image"],\n  vite: { plugins: [] },\n});\n`,
+  );
+  const done = await it.add("upright");
+  assert.ok(!done.isOn);
+  assert.equal(done.from, "tonette/vue");
+  assert.equal(done.left.length, 1);
+  assert.match(done.left[0].what, /app\.vue/);
+  assert.deepEqual(done.left[0].lines, [
+    'import { Sounds } from "tonette/vue";',
+    'import { preset } from "./app/sound-preset";',
+    "",
+    '<Sounds :preset="preset" />',
+  ]);
+  assert.match(it.read("app/sound-preset.ts"), /from "tonette\/vue"/);
+  assert.match(
+    it.read("nuxt.config.ts"),
+    /modules: \["@nuxt\/image", "tonette\/nuxt"\],\n {2}vite: \{ plugins: \[\] \}/,
+  );
+  // Once is enough.
+  const was = it.read("nuxt.config.ts");
+  await it.add("glass");
+  assert.equal(it.read("nuxt.config.ts"), was);
+
+  const none = nuxt("export default defineNuxtConfig({ ssr: true });\n");
+  const [, config] = (await none.add("upright")).left;
+  assert.match(config.what, /Nuxt config/);
+  assert.deepEqual(config.lines, [
+    'export default defineNuxtConfig({ modules: ["tonette/nuxt"] });',
+  ]);
+
+  // Where it starts already, that's all there is to it.
+  const on = nuxt(`export default defineNuxtConfig({ modules: [] });\n`, {
+    "app/app.vue": `<script setup>
+import { Sounds } from "tonette/vue";
+</script>
+
+<template>
+  <Sounds />
+  <NuxtPage />
+</template>
+`,
+  });
+  const all = await on.add("upright");
+  assert.ok(all.isOn && !all.left.length);
+  assert.match(on.read("app/app.vue"), /<Sounds :preset="preset" \/>/);
+  assert.match(on.read("nuxt.config.ts"), /modules: \["tonette\/nuxt"\]/);
+});
+
 test("says what's left where it hasn't been tried", async () => {
   const it = app(["@sveltejs/kit", "svelte", "vite"], {
     "src/app.html": "<body></body>",
@@ -378,7 +573,7 @@ test("says what's left where it hasn't been tried", async () => {
   });
   const done = await it.add("upright");
   assert.ok(it.has("static/sounds/upright/click.mp3"));
-  assert.ok(!done.isOn && !done.react);
+  assert.ok(!done.isOn && done.from === "tonette/vanilla");
   assert.match(done.left[0].what, /src\/hooks\.client\.ts/);
   assert.ok(done.left[0].lines.includes("start({ preset });"));
 });
@@ -626,6 +821,73 @@ test("it takes the place of the one before, and of the panel's own", async () =>
   assert.match(it.read("app/sound-preset.ts"), /name: "Glass"/);
   assert.match(it.read("app/sound-changes.ts"), /pitch: 3/);
   assert.ok(it.has("public/sounds/upright/click.mp3"));
+});
+
+test("Vue: Save puts a preset in the template, with what was changed", async () => {
+  const it = vue("<Sounds />");
+  const answer = await save(
+    it.root,
+    wanted("upright", { all: { pitch: 2 }, tap: { decay: 90 } }),
+  );
+  assert.equal(answer.changes, true, answer.why);
+  assert.deepEqual(answer.files.sort(), [
+    "src/App.vue",
+    "src/sound-changes.ts",
+    "src/sound-preset.ts",
+  ]);
+  const text = it.read("src/App.vue");
+  assert.match(text, /import \{ preset \} from "\.\/sound-preset";/);
+  assert.match(text, /import \{ changes \} from "\.\/sound-changes";/);
+  assert.match(
+    text,
+    /<Sounds (?=[^>]*:preset="preset")(?=[^>]*:changes="changes")[^>]*\/>/,
+  );
+  assert.match(it.read("src/sound-changes.ts"), /pitch: 2/);
+
+  // The next one goes in the same place.
+  const again = await save(
+    it.root,
+    wanted(
+      "glass",
+      { all: { pitch: 3 }, tap: { decay: 90 } },
+      { all: { pitch: 2 }, tap: { decay: 90 } },
+    ),
+  );
+  assert.equal(again.changes, true, again.why);
+  assert.equal(it.read("src/App.vue"), text);
+  assert.match(it.read("src/sound-preset.ts"), /name: "Glass"/);
+
+  // Nothing at all where it can't be sure.
+  const two = vue('<Sounds v-if="a" />\n  <Sounds v-else />');
+  assert.equal((await save(two.root, wanted("upright"))).why, "unclear");
+  two.untouched();
+});
+
+test("Nuxt: Save finds what its aliases stand for", async () => {
+  const it = app(["nuxt"], {
+    "app/app.vue": `<script setup lang="ts">
+import { Sounds } from "tonette/vue";
+import { preset } from "~/sounds/preset";
+</script>
+
+<template>
+  <Sounds :preset="preset" />
+</template>
+`,
+    "app/sounds/preset.ts": `import type { FilePreset } from "tonette/vue";
+
+export const preset: FilePreset = {
+  name: "Glass",
+  folder: "/sounds/glass",
+  takes: { click: 1 },
+};
+`,
+  });
+  const aliases = { "~": join(it.root, "app") };
+  const answer = await save(it.root, wanted("upright"), aliases);
+  assert.equal(answer.changes, true, answer.why);
+  assert.deepEqual(answer.files, ["app/sounds/preset.ts"]);
+  assert.match(it.read("app/sounds/preset.ts"), /name: "Upright"/);
 });
 
 test("it writes nothing when the library or the code can't be read", async () => {

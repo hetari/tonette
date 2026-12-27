@@ -71,7 +71,7 @@ function report(done: Done) {
     "What only your code knows, it plays, and an element can have a sound of its own:",
     "",
     ...indented([
-      `import { play } from "${packageName}${done.react ? "" : "/vanilla"}";`,
+      `import { play } from "${done.from}";`,
       "",
       `play("${named(preset, "paid success")}");`,
       `<button data-sound="${named(preset, "like delete next add")}">`,
@@ -79,9 +79,9 @@ function report(done: Done) {
     "",
     `Their names, and what each is for, are in ${[...made, ...wrote].find((file) => /sound-preset/.test(file)) ?? "the preset's file"}.`,
     "",
-    done.react
-      ? `People need a way to turn sounds off: <SoundSettings /> from "${packageName}" is a switch and a volume slider for your settings.`
-      : `People need a way to turn sounds off: soundSettings(element) from "${packageName}/vanilla" puts a switch and a volume slider in there.`,
+    /(vanilla|plain)$/.test(done.from)
+      ? `People need a way to turn sounds off: soundSettings(element) from "${done.from}" puts a switch and a volume slider in there.`
+      : `People need a way to turn sounds off: <SoundSettings /> from "${done.from}" is a switch and a volume slider for your settings.`,
   );
 }
 

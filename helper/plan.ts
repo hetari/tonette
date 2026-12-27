@@ -18,6 +18,7 @@ import {
   lineStart,
   read,
   styleOf,
+  Unclear,
   withEdits,
   within,
   type Edit,
@@ -184,6 +185,24 @@ export function nameFor(file: File, name: string, other: string) {
       node.name === name,
   );
   return isTaken ? other : name;
+}
+
+/** The same for where it starts, once what's imported can be had there. */
+export function nameIn(
+  start: Start | TagStart,
+  name: string,
+  other: string,
+): string {
+  const { file } = start;
+  if (!("tag" in start)) return nameFor(file, name, other);
+  // What's imported is only there in the template with `setup`.
+  if (!start.isSetup) throw new Unclear("No way to give it.");
+  // A template can have a name that isn't in the script, like a prop.
+  const isTaken = (it: string) =>
+    new RegExp(`(?<![\\w$-])${it}(?![\\w$-])`).test(file.text);
+  if (!isTaken(name)) return name;
+  if (isTaken(other)) throw new Unclear("Both names are taken.");
+  return other;
 }
 
 /** How this file asks for one beside it, with or without the ending. */
