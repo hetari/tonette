@@ -15,7 +15,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, transform } from "esbuild";
 import ts from "typescript";
-import { changed } from "./pinned.mjs";
+import { check, saying } from "./pinned.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
@@ -52,11 +52,8 @@ if (!read("CHANGELOG.md").includes(`## ${packageVersion}`))
 
 // The same few words in an app's code have to give the same sounds for good, or
 // an update would change them.
-const differences = await changed(root);
-if (differences.length)
-  throw new Error(
-    `The sounds that come from an app's \`changes\` aren't what they were. See package/pinned.mjs.\n${differences.slice(0, 5).join("\n")}${differences.length > 5 ? `\nand ${differences.length - 5} more` : ""}`,
-  );
+const { differences, added } = await check(root);
+if (differences.length) throw new Error(saying(differences));
 
 /**
  * An app with React lends the panel its own, and any other gets one that comes
@@ -545,3 +542,7 @@ writeFileSync(
 );
 
 console.log(`${packageName} ${packageVersion} is ready in:\n${out}`);
+if (added.length)
+  console.log(
+    `Not pinned yet: ${added.join(", ")}. When you publish it, run \`node package/pin.mjs\` first.`,
+  );

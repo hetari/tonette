@@ -8,6 +8,7 @@
 - [Leaving comments](#leaving-comments)
 - [Add a setting](#add-a-setting)
 - [Add a sound](#add-a-sound)
+- [What's pinned](#whats-pinned)
 - [Change the engine or the originals](#change-the-engine-or-the-originals)
 - [Try it in an app](#try-it-in-an-app)
 - [Publish the package](#publish-the-package)
@@ -69,7 +70,7 @@ In development, [Agentation](https://agentation.com) sits at the bottom left. Op
 2. Use it in `schedule`, in the same file.
 3. Describe it in `src/lib/controls.ts`: its group, range, unit and what it does.
 
-Its default has to leave a sound as it is without the setting. The panel, the reference on the site and the package pick it up from there. Add it to [Designing a sound](designing-a-sound.md#every-setting) as well.
+Its default has to leave a sound as it is without the setting, and every sound and preset there is has to keep that default, or `pnpm build:package` stops. The panel, the reference on the site and the package pick it up from there. Add it to [Designing a sound](designing-a-sound.md#every-setting) as well.
 
 ## Add a sound
 
@@ -79,6 +80,12 @@ Its default has to leave a sound as it is without the setting. The panel, the re
 4. Run the sound checker on the site. The originals should have nothing to fix.
 
 Give the new sound its own `pitch`, `clickTone`, `clickLength` and `cutoff`, even where they can't be heard yet. That's what keeps it different from the rest when a preset turns those parts up.
+
+## What's pinned
+
+The same `changes` in an app have to give the same sounds after an update, so `pnpm build:package` compares them with what they were (`package/pinned.mjs`), and stops if one differs or is gone. A new sound, preset or setting is fine. Until it's pinned it can still change, and the build ends with its name so that it isn't forgotten.
+
+`node package/pin.mjs` pins what's new, as part of [publishing](#publish-the-package). It adds lines to `package/pinned-since.jsonl` and never changes what's pinned already. Don't edit that file, `pinned.txt` or `pinned.json.gz` by hand.
 
 ## Change the library
 
@@ -193,7 +200,7 @@ Run the last one in the app. After another build, package managers may keep the 
 
 1. Raise `packageVersion` in `src/lib/site.ts` and say what's new in `CHANGELOG.md`, with the date. The site's changelog page is made from it.
 2. Change **What's new** and **Project status** in the README to match: they say which version is on npm, and what was tested.
-3. Run `pnpm build:package`. It prints the folder it made.
+3. Run `pnpm build:package`. It prints the folder it made, and what's [not pinned yet](#whats-pinned). If there's any, run `node package/pin.mjs` and commit `package/pinned-since.jsonl`.
 4. In that folder, run `npm publish --dry-run` and read the list of files.
 5. Run `npm publish` there.
 6. Push. The site then shows the new version, which it takes from the changelog.
