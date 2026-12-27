@@ -23,7 +23,15 @@ import {
   type Edit,
   type Node,
 } from "./code";
-import { isTyped, type File, type Start } from "./find";
+import {
+  isTyped,
+  type File,
+  type Project,
+  type Start,
+  type TagStart,
+} from "./find";
+import { templateOf } from "./template";
+import { asProp, putIn } from "./vue";
 import { remember } from "./written";
 
 // Changes to someone's files: what they'd be, and then all of them or none.
@@ -33,12 +41,19 @@ export class Locked extends Error {}
 
 /** What to do to the project's files, before any of it is done. */
 export class Plan {
+  constructor(private readonly project?: Project) {}
+  private templates = new Set<File>();
   private edits = new Map<File, Edit[]>();
   private made = new Map<string, string>();
 
   edit(file: File, edits: Edit[]) {
     if (edits.length)
       this.edits.set(file, [...(this.edits.get(file) ?? []), ...edits]);
+  }
+  /** The same in the template of a .vue file. */
+  editTemplate(file: File, edits: Edit[]) {
+    this.templates.add(file);
+    this.edit(file, edits);
   }
   make(path: string, text: string) {
     this.made.set(path, text);
@@ -55,6 +70,8 @@ export class Plan {
     return [...this.edits].map(([file, edits]) => {
       const text = withEdits(file.text, edits);
       read(file.path, text);
+      if (this.project && this.templates.has(file))
+        templateOf(this.project, file.path, text);
       return { path: realpathSync(file.path), was: file.text, text, edits };
     });
   }
@@ -120,8 +137,13 @@ function gapIn({ text }: File, start: number, next: Tree.Node | undefined) {
 }
 
 /** Puts these in the tag, or in the options of `start()`. */
-export function add({ file, node }: Start, added: Added[], plan: Plan) {
+export function add(where: Start | TagStart, added: Added[], plan: Plan) {
   if (!added.length) return;
+  if ("tag" in where)
+    return plan.editTemplate(where.file, [
+      putIn(where.file, where.tag, added.map(asProp)),
+    ]);
+  const { file, node } = where;
   if (node.type === "JSXOpeningElement") {
     const at = node.typeParameters?.end ?? node.name.end!;
     const gap = gapIn(file, at, node.attributes[0]);

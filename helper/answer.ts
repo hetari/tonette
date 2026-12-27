@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { packageName } from "@/lib/site";
 import { after, isVersion } from "@/lib/version";
+import type { Aliases } from "./find";
 import type * as Save from "./bring";
 import { commandFor, install, installed } from "./install";
 import { HOME } from "./library";
@@ -43,7 +44,12 @@ async function body(request: IncomingMessage) {
  * and to have the sounds in the app's code changed, with a preset of the library
  * if one was picked.
  */
-export function answering(root: string, key: string, restart: () => void) {
+export function answering(
+  root: string,
+  key: string,
+  restart: () => void,
+  aliases?: Aliases,
+) {
   // Another one says that the server has started again.
   const id = randomUUID();
   let busy: Promise<string | undefined> | undefined;
@@ -96,7 +102,7 @@ export function answering(root: string, key: string, restart: () => void) {
         const { asked, save } = await saver();
         const wanted = asked(saving);
         if (!wanted) return reply(400);
-        const { files, ...answer } = await save(root, wanted);
+        const { files, ...answer } = await save(root, wanted, aliases);
         if (files.length) say(`saved in ${files.join(", ")}`);
         return reply(200, answer);
       } catch (error) {

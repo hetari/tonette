@@ -24,7 +24,9 @@ import {
   startsIn,
   type File,
   type Start,
+  type TagStart,
 } from "./find";
+import { changesOf } from "./vue";
 import { add, besideFile, bringIn, nameFor, type Plan } from "./plan";
 
 // Has an app play a preset: finds where it starts, and puts Tonette there. Like
@@ -370,6 +372,16 @@ export function rewrite(
   );
 }
 
+/** What it's given by a name, in code or in a template. */
+function givenIn(start: Start | TagStart, name = "changes") {
+  if (!("tag" in start)) return givenTo(start, name);
+  const node = changesOf(start, name);
+  // In the template itself, it's for Copy prompt.
+  if (node && node.type !== "Identifier")
+    throw new Unclear("It's written in the tag.");
+  return node;
+}
+
 /** Makes that file beside another one, and gives what it's called in there. */
 function begin(
   project: Project,
@@ -390,7 +402,7 @@ function begin(
 
 /** What the app plays now. */
 export interface Now {
-  start: Start;
+  start: Start | TagStart;
   /** Its preset, and the object that it's written in. */
   preset?: { file: File; node: Node; value: FilePreset };
 }
@@ -399,7 +411,7 @@ export function playedNow(project: Project): Now | undefined {
   const starts = startsIn(project);
   if (!starts.length) return undefined;
   const start = only(starts, "There are several.");
-  const from = givenTo(start, "preset");
+  const from = givenIn(start, "preset");
   if (!from) return { start };
   const { file, node } = objectFor(project, start.file, from);
   const value = valueOf(node) as unknown as FilePreset;
@@ -410,7 +422,7 @@ export function playedNow(project: Project): Now | undefined {
 
 /** What someone saved can say that all of it is Glass, which goes first. */
 function withoutOther(project: Project, { start }: Now, plan: Plan) {
-  const from = givenTo(start);
+  const from = givenIn(start);
   if (!from) return undefined;
   const { file, node } = objectFor(project, start.file, from);
   const changes = valueOf(node) as { all?: { preset?: string } };
@@ -445,6 +457,12 @@ export function turnOn(
   }
   if (now) {
     const { start } = now;
+    if ("tag" in start) {
+      // What's imported is only there in the template with `setup`.
+      if (!start.isSetup) throw new Unclear("No way to give it.");
+      if (/\b(sound)?preset\b/i.test(start.file.text))
+        throw new Unclear("The name can be something else there.");
+    }
     const name = begin(project, start.file, preset, notes, start.from, plan);
     add(start, [[NAME, name]], plan);
     return withoutOther(project, now, plan);

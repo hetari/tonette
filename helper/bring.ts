@@ -1,6 +1,7 @@
 import { realpathSync } from "node:fs";
 import { movedTo, withoutPreset, type SaveRequest } from "@/lib/saving";
 import { bring } from "./add";
+import type { Aliases } from "./find";
 import { libraryUrl, Stop } from "./library";
 import { reasonFor, save as put, type Answer } from "./save";
 
@@ -14,11 +15,12 @@ export { asked } from "./save";
 export async function save(
   root: string,
   { preset: id, ...request }: SaveRequest,
+  aliases?: Aliases,
 ): Promise<Answer> {
-  if (!id) return put(root, request);
+  if (!id) return put(root, request, aliases);
   let came: Awaited<ReturnType<typeof bring>>;
   try {
-    came = await bring(root, id);
+    came = await bring(root, id, aliases);
   } catch (error) {
     const why =
       error instanceof Stop
@@ -27,11 +29,15 @@ export async function save(
     return { changes: false, wrote: false, marks: [], files: [], ...why };
   }
   const { preset, files } = came;
-  const answer = put(root, {
-    ...request,
-    given: withoutPreset(request.given),
-    next: movedTo(request.next, `${libraryUrl}/${id}`, preset.folder),
-  });
+  const answer = put(
+    root,
+    {
+      ...request,
+      given: withoutPreset(request.given),
+      next: movedTo(request.next, `${libraryUrl}/${id}`, preset.folder),
+    },
+    aliases,
+  );
   return {
     ...answer,
     wrote: true,

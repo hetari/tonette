@@ -10,7 +10,7 @@ import { dirname, join, relative } from "node:path";
 import type { FilePreset } from "@/lib/changes";
 import { packageName, packageVersion } from "@/lib/site";
 import { Unclear, type Notes } from "./code";
-import { Project } from "./find";
+import { Project, type Aliases } from "./find";
 import { commandFor, install, installed } from "./install";
 import {
   filesOf,
@@ -252,21 +252,21 @@ function putFiles(folder: string, files: Map<string, Buffer>) {
  * Has an app that plays sounds already play this preset instead, for who picked
  * it in the panel. It's all or nothing, and it throws when it can't be certain.
  */
-export async function bring(from: string, asked: string) {
+export async function bring(from: string, asked: string, aliases?: Aliases) {
   const app = appAt(from);
   if (!app) throw new Unclear("There's no app here.");
   const { root, uses } = app;
   const made = madeWith(root, uses);
   const found = await named(asked);
   const { preset, notes, files } = await gather(
-    playedNow(new Project(root)),
+    playedNow(new Project(root, aliases)),
     found,
   );
   // Again, as fetching all that takes a while.
-  const project = new Project(root);
+  const project = new Project(root, aliases);
   const now = playedNow(project);
   if (!now) throw new Unclear("Nobody knows where it plays.");
-  const plan = new Plan();
+  const plan = new Plan(project);
   turnOn(project, made, now, preset, notes, plan);
   // First, as the app asks for them the moment its code has them.
   const undo = putFiles(join(root, placeFor(made, found.id)), files);
@@ -349,8 +349,8 @@ export async function add(
   const isOn =
     start &&
     sure(() => {
-      const plan = new Plan();
       const its = project();
+      const plan = new Plan(its);
       done.dropped = turnOn(its, made, playedNow(its), preset, notes, plan);
       carryOut(plan);
     });

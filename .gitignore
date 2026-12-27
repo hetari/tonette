@@ -13,6 +13,12 @@ next-env.d.ts
 /dist/
 /toolbar/dist/
 /toolbar/*.tgz
+# The test apps, and what they install.
+/examples/*.tgz
+/examples/*/node_modules
+/examples/*/dist
+/examples/*/.nuxt
+/examples/*/.output
 /library/out/
 /public/library/*.zip
 
