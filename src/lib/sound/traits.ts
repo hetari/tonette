@@ -1,3 +1,4 @@
+import type { MomentId } from "../library/library";
 import type { SoundId } from "./sounds";
 
 // What a set is worked out from besides its settings. An app needs this in
@@ -16,20 +17,28 @@ interface Traits {
   slides?: true;
 }
 
-export const traits: Record<SoundId, Traits> = {
-  tap: { often: "frequent" },
-  toggle: { often: "frequent" },
+/**
+ * The file it plays in an app with a preset of the library. It has to be said
+ * for one that the library hasn't got under the same name.
+ */
+type InLibrary<Id> = Id extends MomentId
+  ? { called?: MomentId }
+  : { called: MomentId };
+
+export const traits: { [Id in SoundId]: Traits & InLibrary<Id> } = {
+  tap: { often: "frequent", called: "click" },
+  toggle: { often: "frequent", called: "toggle-on" },
   select: { often: "frequent" },
-  tick: { often: "constant", quick: true },
-  type: { often: "constant", quick: true },
+  tick: { often: "constant", quick: true, called: "slide" },
+  type: { often: "constant", quick: true, called: "key" },
   check: { often: "frequent" },
   open: { often: "frequent", slides: true },
   notify: { often: "rare" },
   success: { often: "rare" },
   error: { often: "rare" },
-  step: { often: "constant", quick: true },
+  step: { often: "constant", quick: true, called: "step-up" },
   like: { often: "frequent", slides: true },
-  rate: { often: "rare" },
+  rate: { often: "rare", called: "tab" },
   delete: { often: "rare", slides: true },
   shutter: { often: "rare" },
   digit: { often: "constant", quick: true },
@@ -38,19 +47,20 @@ export const traits: Record<SoundId, Traits> = {
   undo: { often: "frequent" },
   lift: { often: "frequent", slides: true },
   drop: { often: "frequent", slides: true },
-  swipe: { often: "frequent" },
+  swipe: { often: "frequent", called: "next" },
   add: { often: "rare" },
   expand: { often: "frequent", slides: true },
   dialog: { often: "rare", slides: true },
-  failure: { often: "rare" },
+  failure: { often: "rare", called: "declined" },
   warning: { often: "rare" },
   info: { often: "rare" },
   accept: { often: "rare" },
-  achievement: { often: "rare" },
+  achievement: { often: "rare", called: "celebrate" },
   progress: { often: "constant", quick: true },
   complete: { often: "rare" },
-  count: { often: "frequent", quick: true },
-  alarm: { often: "rare" },
+  // It counts down.
+  count: { often: "frequent", quick: true, called: "step-down" },
+  alarm: { often: "rare", called: "time-up" },
   refresh: { often: "rare", slides: true },
   record: { often: "rare" },
   stop: { often: "rare" },
@@ -58,7 +68,7 @@ export const traits: Record<SoundId, Traits> = {
   receive: { often: "rare" },
   ring: { often: "rare" },
   answer: { often: "rare", slides: true },
-  hangup: { often: "rare" },
-  connect: { often: "rare" },
-  disconnect: { often: "rare" },
+  hangup: { often: "rare", called: "call-end" },
+  connect: { often: "rare", called: "join" },
+  disconnect: { often: "rare", called: "leave" },
 };

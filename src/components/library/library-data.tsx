@@ -5,7 +5,6 @@ import {
   pageOf,
   sets,
   type LibrarySet,
-  type MomentId,
 } from "@/lib/library/library";
 import { siteUrl } from "@/lib/site/site-url";
 
@@ -62,7 +61,7 @@ export function SoundsData({
 }: {
   path: string;
   name: string;
-  sounds: { set: LibrarySet; id: MomentId; name: string }[];
+  sounds: { set: LibrarySet; id: string; name: string }[];
 }) {
   const data = {
     "@context": "https://schema.org",

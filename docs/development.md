@@ -77,7 +77,7 @@ Its default has to leave a sound as it is without the setting, and every sound a
 ## Add a sound
 
 1. Add it to `drafts` in `src/lib/sound/sounds.ts`. `pnpm typecheck` then names each place that has to know it, which are the next two.
-2. Say what it means: how often it plays in `src/lib/sound/traits.ts`, and its name, its group and what it's for in `src/lib/sound/about.ts`. The limits, the checker, the menus, the panel and `llms.txt` go by those. If it can be mixed up with one that means the opposite, add the two to `opposites` there. If a word on a button gives it away, add that to `MEANS` in `toolbar/find.ts`.
+2. Say what it means: how often it plays, and which file it is in a preset of the library, in `src/lib/sound/traits.ts`, and its name, its group and what it's for in `src/lib/sound/about.ts`. The limits, the checker, the menus, the panel and `llms.txt` go by those. If it can be mixed up with one that means the opposite, add the two to `opposites` there. If a word on a button gives it away, add that to `MEANS` in `toolbar/find.ts`.
 3. Say what happens when something real plays it, in `jobs` in `src/lib/sound/struck/jobs.ts`.
 4. Give it an example in `src/lib/site/examples.ts`, and build that in `src/components/home/examples/`. Add it to the table in `package/README.md`, too.
 5. Run the sound checker on the site. The originals should have nothing to fix.
@@ -95,12 +95,20 @@ The same `changes` in an app have to give the same sounds after an update, so `p
 
 The sounds people download at `/library` are files, made on your computer by code: the same code always makes the same files. [How they're made](library-sounds.md) says what's behind them. A set is one file in `library/sets/`. The panel's nine presets are played by the package's engine instead, and `library/presets.mjs` says which of its 44 sounds each moment gets, and the room they're in.
 
-1. At the top of a set is what it's made of, and under it a recipe for each of 45 moments. All 90 are in `library/moments.mjs`, with how loud and long each may be.
-2. Run `node library/make.mjs`, or `node library/make.mjs paper` for one set. It needs `ffmpeg`, and writes an MP3 of each to `public/library/`, `src/lib/library/library.json` for the page, and `src/lib/library/library-list.json`, the short list for the panel. The WAVs they're made from are in `library/out/`, to listen to.
+1. At the top of a set is what it's made of, and under it a recipe for each of 45 moments. All 90 are in `library/moments.mjs`, with all that's said about each: how often it plays, so how loud and long it may be, when it plays, and the package's sound it goes with.
+2. Run `node library/make.mjs`, or `node library/make.mjs paper` for one set. It needs `ffmpeg`, and writes an MP3 of each to `public/library/`, `src/lib/library/library.json` for the page, and two short lists: `library-list.json` for the panel, and `library-sounds.json` for apps with a preset. If only the package's sound that something goes with has changed, `node library/list.mjs` is enough. The WAVs they're made from are in `library/out/`, to listen to.
 3. After a change to the engine or a preset, first run `node library/play.mjs`. It has Chrome play the presets (`CHROME` is where it is, if not in the usual place) and keeps that in `library/played/`.
 4. `node library/check.mjs` names what's too loud, too long, lost on a phone's speaker or in mono, or too much like another. For a preset it only checks how it was finished, as it has to sound as it does in the panel. It should find nothing. Then listen, as it can't tell you whether a sound is any good.
 
 What a preset is like and which apps it goes with is in `library/characters.mjs`, in the words that people and agents choose from. It's what suggestions go by, so keep the most fitting word first, and give no two presets the same ones.
+
+### Add a moment
+
+1. Add it to `library/moments.mjs`, in its group. `pnpm typecheck` names what's left out, and that the search has no words for it yet: those go in `src/lib/library/library-words.ts`.
+2. Give it a recipe. In `library/shared-sounds.mjs` it's once for all the sets made by code, and in each `library/recorded/*/index.mjs` for that preset. `plays` in `library/presets.mjs` has what the panel's presets play.
+3. Run `node library/play.mjs` and `node library/make.mjs` with its id, then `node library/check.mjs`.
+4. Put it in a card, in `src/components/library/cards.ts`, with something real that uses it.
+5. Run `pnpm test`. It names what isn't in a card, has no recipe in the panel's presets, or hasn't been made again, and each number in the guides that's now wrong.
 
 ### What people download
 
@@ -158,7 +166,7 @@ The panel's presets get theirs from the engine: `plays`, in `library/presets.mjs
 
 To add a card or change one:
 
-1. A sound is a recipe in `library/things/sounds.mjs`: which pieces of which recordings, when, and how loud. `use` stands under the card's name whenever that sound was the last one played, so it has to make sense by itself. No name may be one of the 90 moments, as they share a folder in people's apps.
+1. A sound is a recipe in `library/things/sounds.mjs`: which pieces of which recordings, when, and how loud. `use` stands under the card's name whenever that sound was the last one played, so it has to make sense by itself. `when` is the same for agents, and `sound` is the package's sound it goes with. No name may be one of the 90 moments, as they share a folder in people's apps.
 2. Run `node library/things/make.mjs`, with ids for only those. `SAY=1` before it says how long and how loud each came out.
 3. Its card is in `src/components/library/thing-cards.ts`, and what's in it in `src/components/library/demos/things/`. It has to fit in 224 pixels, as that's all there is on a phone.
 4. Listen. Nothing here can tell you whether it's any good.

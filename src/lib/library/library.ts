@@ -1,3 +1,4 @@
+import type { MomentId } from "../../../library/moments.mjs";
 import made from "./library.json";
 import packs from "./library-packs.json";
 import real from "./things.json";
@@ -7,7 +8,8 @@ import real from "./things.json";
 // those by hand.
 
 export type SetId = string;
-export type MomentId = string;
+/** The name of a sound that every preset has. What's said of each is in there. */
+export type { MomentId };
 
 export interface Named {
   id: string;
@@ -44,7 +46,7 @@ export interface LibrarySet {
   feels: string[];
   /** The kinds of app it goes with, the best first. See `apps`. */
   fits: string[];
-  sounds: Record<MomentId, Made>;
+  sounds: Record<string, Made>;
 }
 
 /** What the presets are made of. */

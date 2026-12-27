@@ -9,7 +9,10 @@ import {
   packageRules,
   rules,
 } from "../../../library/guide.mjs";
-import { listFrom } from "../../../library/list.mjs";
+import { listFrom, soundsFrom } from "../../../library/list.mjs";
+import * as made from "../../../library/moments.mjs";
+import { plays } from "../../../library/presets.mjs";
+import { sounds as madeThings } from "../../../library/things/sounds.mjs";
 import { when } from "../../../library/when.mjs";
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -105,8 +108,33 @@ test("the panel lists every preset that isn’t its own", () => {
   }
 });
 
+test("what’s made from what’s said about each sound is up to date", () => {
+  const said = ({ id, name, use, words }) => ({ id, name, use, words });
+  assert.deepEqual(
+    moments.map((one) => ({ ...said(one), group: one.group })),
+    made.moments.map((one) => ({ ...said(one), group: one.group })),
+    "run node library/make.mjs",
+  );
+  assert.deepEqual(
+    things.map(said),
+    madeThings.map((one) => ({ ...said(one), words: one.words.split(" ") })),
+    "run node library/things/make.mjs",
+  );
+  assert.deepEqual(
+    read("src/lib/library/library-sounds.json"),
+    soundsFrom(),
+    "run node library/list.mjs",
+  );
+  // The panel's presets have a recipe for each.
+  assert.deepEqual(
+    Object.keys(plays).sort(),
+    moments.map(({ id }) => id).sort(),
+  );
+});
+
 test("every sound says when it plays, and has a name of its own", () => {
   assert.deepEqual(Object.keys(when).sort(), [...names].sort());
+  for (const id of names) assert.ok(when[id], id);
   assert.equal(new Set(names).size, names.length);
 });
 

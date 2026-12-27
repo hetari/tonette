@@ -2,7 +2,7 @@ import { moments, sets, things } from "./library";
 import { calledFor, knownAs, saidFor } from "./library-ideas";
 import { SMALL, stem } from "./library-stem";
 import { suggest, type Wish } from "./library-suggest";
-import { saidOf, thingsSaidOf } from "./library-words";
+import { saidOf, thingsSaidOf, type Said } from "./library-words";
 
 // The library's search, for the page and for agents. It runs where it's asked,
 // in about a millisecond, and nothing that's typed is sent anywhere. People say
@@ -68,6 +68,7 @@ interface Term {
   isStrong: boolean;
 }
 
+const said: Record<string, Said> = { ...saidOf, ...thingsSaidOf };
 const all = [...moments, ...things];
 const FIRST_THING = moments.length;
 const placeOf = new Map(all.map(({ id }, i) => [id, i]));
@@ -103,7 +104,7 @@ const known = new Set<string>();
 const strongIn = new Map<string, Set<number>>();
 
 (() => {
-  const lists = all.flatMap(({ id }) => saidOf[id] ?? thingsSaidOf[id] ?? []);
+  const lists = all.flatMap(({ id }) => said[id] ?? []);
   for (const list of lists)
     for (const term of (list ?? "").split(", "))
       if (/^\p{L}{5,}$/u.test(term)) joined.add(term);
@@ -115,7 +116,7 @@ const strongIn = new Map<string, Set<number>>();
     }
   };
   all.forEach(({ id, name }, of) => {
-    const [is, helps = ""] = (saidOf[id] ?? thingsSaidOf[id])!;
+    const [is, helps = ""] = said[id];
     const isThing = of >= FIRST_THING;
     const put = (list: string, isStrong: boolean, isName = false) =>
       list.split(", ").forEach((term, i, { length }) => {

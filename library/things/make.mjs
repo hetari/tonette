@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
 import { isMainThread, parentPort, Worker } from "node:worker_threads";
+import { writeSounds } from "../list.mjs";
 import { loudness, RATE } from "../studio.mjs";
 import { toWav } from "../wav.mjs";
 import { compose, most } from "./compose.mjs";
@@ -105,6 +106,7 @@ if (isMainThread) {
     takes,
   }));
   writeFileSync(list, `${JSON.stringify({ sounds: about })}\n`);
+  writeSounds();
   if (process.env.SAY)
     for (const { id, takes = 3 } of sounds) {
       const all = Array.from({ length: takes }, (_, i) =>

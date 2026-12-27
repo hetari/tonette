@@ -1,35 +1,19 @@
+import type { MomentId } from "../library/library";
+import goingWith from "../library/library-sounds.json";
 import type { Changes, Given, SoundChange } from "../studio/changes";
 import { isFile, learnFiles, type Clip, type Sound } from "./engine";
 import { asItComes } from "./file-sound";
 import { loadFile } from "./play-files";
 import { shaped } from "./shape-file";
 import { soundIds, type SoundId } from "./sounds";
+import { traits } from "./traits";
 
 // A preset of the library in an app: files, in place of what the engine makes.
 // Only an app that has one loads this. The library has other names than the
 // package, and more of them, so this is also where the two meet.
 
-/** What the package's sounds are called in the library, if it isn't the same. */
-const CALLED: { [K in SoundId]?: string } = {
-  tap: "click",
-  toggle: "toggle-on",
-  tick: "slide",
-  type: "key",
-  step: "step-up",
-  rate: "tab",
-  swipe: "next",
-  failure: "declined",
-  achievement: "celebrate",
-  // It counts down.
-  count: "step-down",
-  alarm: "time-up",
-  hangup: "call-end",
-  connect: "join",
-  disconnect: "leave",
-};
-
 /** The other way round: off, back, closed. The package plays those lower. */
-const BACK: Record<string, string> = {
+const BACK: Partial<Record<string, MomentId>> = {
   "toggle-on": "toggle-off",
   check: "uncheck",
   open: "close",
@@ -41,10 +25,10 @@ const BACK: Record<string, string> = {
 };
 
 /** The ones that sound like a thing being moved, whatever it's moved to. */
-const STILL = ["slide", "step-up", "step-down"];
+const STILL: string[] = ["slide", "step-up", "step-down"];
 
 /** What plays when a preset was added without one of them. */
-const INSTEAD: Record<string, string> = {
+const INSTEAD: Partial<Record<string, MomentId>> = {
   "toggle-on": "click",
   "toggle-off": "toggle-on",
   check: "toggle-on",
@@ -66,35 +50,9 @@ const INSTEAD: Record<string, string> = {
 /**
  * Which of the package's sounds the library's other names go with. Someone who
  * makes Success softer in the panel has Paid softer as well. The rest go with
- * Tap.
+ * Tap. `library/list.mjs` makes this from what's said about each sound there.
  */
-const WITH = Object.entries({
-  toggle: "toggle-on toggle-off light-on light-off radio-on radio-off",
-  check: "uncheck verified coupon pencil-tick",
-  select: "tab filter sort mention suggestion",
-  tick: "hover slide swap thinking knob-tick knob-end safe-tick timer-tick radio-tune",
-  type: "key backspace type-key type-space type-return",
-  accept: "enter",
-  open: "close drawer-open drawer-close door-open door-close zip-up zip-down",
-  expand: "collapse answer-done",
-  step: "step-up step-down",
-  swipe: "next back archive upload download page-turn page-back",
-  success: "paid goal level-up till-open safe-open",
-  failure: "declined not-verified refuse not-found safe-stuck",
-  achievement: "celebrate star",
-  notify: "desk-bell type-bell door-knock",
-  alarm: "time-up timer-ring",
-  record: "mic-on call-start",
-  stop: "mic-off record-stop",
-  hangup: "call-end phone-down",
-  connect: "join",
-  disconnect: "leave lock",
-  send: "share",
-  drop: "snap group block-place block-fall coin-land",
-  lift: "ungroup block-lift card-deal phone-lift",
-  shutter: "film-shutter film-wind",
-  digit: "phone-dial till-key",
-} satisfies { [K in SoundId]?: string });
+const WITH = Object.entries(goingWith);
 
 const follows = (name: string) =>
   (WITH.find(([, names]) => names.split(" ").includes(name))?.[0] ??
@@ -151,7 +109,7 @@ export function withPreset(app: Given): Given {
   const sounds = Object.fromEntries(
     soundIds.map((id) => [
       id,
-      { ...asItComes, real: at(nearest(CALLED[id] ?? id)) },
+      { ...asItComes, real: at(nearest(traits[id].called ?? id)) },
     ]),
   );
   const under: Changes = {};

@@ -4,10 +4,12 @@
 // found. The endings of words, typing mistakes and words written together or
 // apart are taken care of in library-search.ts, so one form of each is enough.
 
-type Said = [is: string, helps?: string];
+import type { MomentId } from "./library";
+
+export type Said = [is: string, helps?: string];
 
 /** The sounds that every preset has. */
-export const saidOf: Record<string, Said> = {
+export const saidOf: Record<MomentId, Said> = {
   hover: [
     "hover, mouse over, mouse enter, rollover, roll over, pointer over, cursor over, point at, pass over, focus",
     "highlight, mouse, cursor, pointer, link",

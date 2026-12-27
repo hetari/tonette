@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { build } from "esbuild";
+import { moments } from "../library/moments.mjs";
+import { sounds as things } from "../library/things/sounds.mjs";
 
 // A preset of the library in an app: what each name plays, what the panel makes
 // of it, and what it writes in the code.
@@ -65,26 +67,18 @@ function panel(given, change = (work) => work) {
 }
 const file = (name) => `/sounds/upright/${name}`;
 
-test("every sound of the library goes with one of the package's on purpose", async () => {
-  const things = JSON.parse(
-    await (
-      await import("node:fs/promises")
-    ).readFile("src/lib/library/things.json", "utf8"),
-  ).sounds;
-  const names = [...library.moments, ...things].map(({ id }) => id);
-  const takes = Object.fromEntries(names.map((name) => [name, 1]));
+test("every sound of the library goes with one of the package's on purpose", () => {
+  const all = [...moments, ...things];
+  const takes = Object.fromEntries(all.map(({ id }) => [id, 1]));
   const { sounds, under } = it.withPreset({ preset: { ...preset, takes } });
+  for (const { id, sound } of all) {
+    assert.ok(it.soundIds.includes(sound), `${id} goes with ${sound}`);
+    assert.equal(under[id]?.from ?? id, sound, id);
+  }
   // Each of ours has a file of its own, and none has to stand in for another.
   const files = it.soundIds.map((id) => sounds[id].real.split("/").at(-1));
   assert.equal(new Set(files).size, it.soundIds.length);
-  for (const file of files) assert.ok(names.includes(file), file);
-  // Whatever nobody thought of goes with Tap too, so what's meant to is here.
-  const withTap =
-    "click press release double-click long-press zoom-in zoom-out command found play pause reaction page-tear pencil-line stamp-ink stamp timer-wind flap-run coin-toss card-flip card-shuffle cork-twist cork-pop water-drop water-full bubble-pop bubble-more";
-  assert.deepEqual(
-    Object.keys(under).filter((name) => under[name].from === "tap"),
-    withTap.split(" "),
-  );
+  for (const file of files) assert.ok(file in takes, file);
   // And a file one of ours plays goes with that one, but for two that are
   // borrowed: a tab is a choice, though Rate has its file, and Count has the
   // one for a step down.
