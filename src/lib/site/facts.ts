@@ -1,4 +1,4 @@
-import { soundIds } from "./sound/sounds";
+import { soundIds } from "../sound/sounds";
 
 // What the site says about the sounds, counted from them. It's for what's put
 // together on the server, as it brings all of the sounds along.

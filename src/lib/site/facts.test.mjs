@@ -8,10 +8,10 @@ const { outputFiles } = await build({
     contents: `
       export { GET } from "@/app/llms.txt/route";
       export { controls } from "@/lib/sound/controls";
-      export { exampleGroups } from "@/lib/examples";
-      export { soundTotal } from "@/lib/facts";
+      export { exampleGroups } from "@/lib/site/examples";
+      export { soundTotal } from "@/lib/site/facts";
       export { moments, sets, things } from "@/lib/library/library";
-      export { examples } from "@/lib/playground";
+      export { examples } from "@/lib/site/playground";
     `,
     resolveDir: "src/lib",
     loader: "ts",

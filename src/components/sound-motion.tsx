@@ -15,7 +15,7 @@ import {
   select,
   useStudio,
 } from "@/lib/studio/store";
-import { track } from "@/lib/track";
+import { track } from "@/lib/site/track";
 import { cn } from "@/lib/utils";
 
 // Sounds that move in ways you can tell apart.

@@ -8,7 +8,7 @@ import {
 import { Segmented } from "@/components/segmented";
 import { SoundMenu } from "@/components/sound-menu";
 import { SwitchTrack } from "@/components/switch";
-import { soundGroups } from "@/lib/examples";
+import { soundGroups } from "@/lib/site/examples";
 import {
   changedOnly,
   hasOwn,

@@ -1,14 +1,14 @@
-import { latest } from "@/lib/changelog";
+import { latest } from "@/lib/site/changelog";
 import {
   checked,
   type Comparison,
   packages,
   sites,
   versus,
-} from "@/lib/compare";
-import { soundGroups } from "@/lib/examples";
-import { soundTotal } from "@/lib/facts";
-import { howTos } from "@/lib/how-to";
+} from "@/lib/site/compare";
+import { soundGroups } from "@/lib/site/examples";
+import { soundTotal } from "@/lib/site/facts";
+import { howTos } from "@/lib/site/how-to";
 import {
   byKind,
   moments,
@@ -17,8 +17,8 @@ import {
   things,
   THINGS,
 } from "@/lib/library/library";
-import { links, morePages, packageName, pages, site } from "@/lib/site";
-import { siteUrl } from "@/lib/site-url";
+import { links, morePages, packageName, pages, site } from "@/lib/site/site";
+import { siteUrl } from "@/lib/site/site-url";
 import { soundKinds } from "@/lib/library/sound-kinds";
 
 export const dynamic = "force-static";

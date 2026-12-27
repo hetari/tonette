@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { IconVolumeFull, IconVolumeOff } from "@/components/icons";
-import { track } from "@/lib/track";
+import { track } from "@/lib/site/track";
 import { cn } from "@/lib/utils";
 import { isMuted, onSettings, setMuted } from "../../toolbar/sounds";
 

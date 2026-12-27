@@ -1,4 +1,4 @@
-import { packageName, repo } from "@/lib/site";
+import { packageName, repo } from "@/lib/site/site";
 
 /**
  * How old a count can get, in seconds. The page is made again with new ones

@@ -1,7 +1,7 @@
 "use client";
 
 import { CopyButton } from "@/components/copy-button";
-import { packageName } from "@/lib/site";
+import { packageName } from "@/lib/site/site";
 import { cn } from "@/lib/utils";
 
 export const command = `npm install ${packageName}`;

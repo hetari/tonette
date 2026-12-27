@@ -32,7 +32,7 @@ import {
 } from "@/lib/studio/parts";
 import { withPreset } from "@/lib/sound/files";
 import { same } from "@/lib/studio/saved";
-import { packageName, homeUrl } from "@/lib/site";
+import { packageName, homeUrl } from "@/lib/site/site";
 import { originals, type SoundId } from "@/lib/sound/sounds";
 import {
   adopt,

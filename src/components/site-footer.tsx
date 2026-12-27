@@ -3,7 +3,14 @@ import { buttonClass } from "@/components/button";
 import { IconCupHot } from "@/components/icons";
 import { Links } from "@/components/links";
 import { LinkPreviews } from "@/components/previews/link-previews";
-import { author, links, morePages, pages, site, supportUrl } from "@/lib/site";
+import {
+  author,
+  links,
+  morePages,
+  pages,
+  site,
+  supportUrl,
+} from "@/lib/site/site";
 import { cn } from "@/lib/utils";
 
 const groups = [

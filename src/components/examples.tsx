@@ -42,7 +42,7 @@ import {
   Undo,
 } from "@/components/examples/writing";
 import { IconSettingsSliderHor } from "@/components/icons";
-import { exampleGroups, type ExampleId } from "@/lib/examples";
+import { exampleGroups, type ExampleId } from "@/lib/site/examples";
 import { soundNames, type SoundId } from "@/lib/sound/sounds";
 import { openEditor, useStudio } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";

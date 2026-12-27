@@ -13,7 +13,7 @@ import {
   undoesMatch,
   useStudio,
 } from "@/lib/studio/store";
-import { track } from "@/lib/track";
+import { track } from "@/lib/site/track";
 import { cn } from "@/lib/utils";
 
 /** Pages only this computer can open. */

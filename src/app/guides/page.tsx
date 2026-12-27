@@ -2,9 +2,9 @@ import Link from "next/link";
 import { textLinkClass } from "@/components/outside-link";
 import { PageData } from "@/components/page-data";
 import { TextPage } from "@/components/text-page";
-import { howTos } from "@/lib/how-to";
-import { pageMetadata } from "@/lib/page-metadata";
-import { site } from "@/lib/site";
+import { howTos } from "@/lib/site/how-to";
+import { pageMetadata } from "@/lib/site/page-metadata";
+import { site } from "@/lib/site/site";
 
 export const metadata = pageMetadata({
   title: "Guides to UI sounds",

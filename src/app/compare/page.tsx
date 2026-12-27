@@ -8,11 +8,11 @@ import { OutsideLink, textLinkClass } from "@/components/outside-link";
 import { PageData } from "@/components/page-data";
 import { Code } from "@/components/text";
 import { WidePage, WideSection } from "@/components/wide-page";
-import { checked, packages, sites, versus } from "@/lib/compare";
-import { soundTotal } from "@/lib/facts";
+import { checked, packages, sites, versus } from "@/lib/site/compare";
+import { soundTotal } from "@/lib/site/facts";
 import { moments, sets } from "@/lib/library/library";
-import { pageMetadata } from "@/lib/page-metadata";
-import { packageName, repo, site } from "@/lib/site";
+import { pageMetadata } from "@/lib/site/page-metadata";
+import { packageName, repo, site } from "@/lib/site/site";
 
 // What people search for, word for word. The line under it is the answer.
 const title = "The best UI sound libraries for React and the web";

@@ -32,7 +32,7 @@ const { Scanner } = await import(tailwind.resolve("@tailwindcss/oxide"));
 const postcss = tailwind("postcss");
 
 const { packageName, packageVersion, homeUrl } = await (async () => {
-  const js = ts.transpileModule(read("src/lib/site.ts"), {
+  const js = ts.transpileModule(read("src/lib/site/site.ts"), {
     compilerOptions: { module: ts.ModuleKind.ESNext },
   }).outputText;
   return import(`data:text/javascript,${encodeURIComponent(js)}`);
@@ -130,7 +130,7 @@ const result = await build({
 // Lint keeps these out of toolbar/ and package/, but not out of what they use
 // from src/.
 for (const file of Object.keys(result.metafile.inputs))
-  if (/^src\/lib\/track\.ts$|node_modules\/three\//.test(file))
+  if (/^src\/lib\/site\/track\.ts$|node_modules\/three\//.test(file))
     throw new Error(`${file} is only for the site, and got into the package.`);
 
 /** Only the classes used by what went into the panel. */

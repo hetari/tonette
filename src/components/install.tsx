@@ -6,7 +6,7 @@ import { CopyButton } from "@/components/copy-button";
 import { textLinkClass } from "@/components/outside-link";
 import { Segmented } from "@/components/segmented";
 import { command, prompt, SetupFiles } from "@/components/setup-files";
-import { track } from "@/lib/track";
+import { track } from "@/lib/site/track";
 import { cn } from "@/lib/utils";
 
 const METHODS = [

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { isStill } from "@/components/playground/loop";
-import { burst, crunch, knock, patter } from "@/lib/christmas";
+import { burst, crunch, knock, patter } from "@/lib/site/christmas";
 import { claim } from "../../../toolbar/listen";
 import { flake } from "./colours";
 import { Drift, type Hand, type Heard } from "./drift";

@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import type { FilePreset } from "@/lib/studio/changes";
-import { packageName, packageVersion } from "@/lib/site";
+import { packageName, packageVersion } from "@/lib/site/site";
 import { Unclear, type Notes } from "./code";
 import { Project, type Aliases } from "./find";
 import { commandFor, install, installed } from "./install";

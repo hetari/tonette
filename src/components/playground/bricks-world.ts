@@ -12,7 +12,7 @@ import { paint } from "@/components/playground/colours";
 import type { Start, World } from "@/components/playground/in-3d";
 import { isStill, Spring } from "@/components/playground/loop";
 import { studio } from "@/components/playground/studio";
-import { sound } from "@/lib/playground";
+import { sound } from "@/lib/site/playground";
 
 // A stud is one wide, and a brick a little taller than that.
 const PLATE = { w: 12, d: 8 };

@@ -1,5 +1,5 @@
-import { author, site } from "@/lib/site";
-import { siteUrl } from "@/lib/site-url";
+import { author, site } from "@/lib/site/site";
+import { siteUrl } from "@/lib/site/site-url";
 
 const at = (path: string) => new URL(path, siteUrl).href;
 

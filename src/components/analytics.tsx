@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect } from "react";
-import { author, links, packageName, supportUrl } from "@/lib/site";
-import { track } from "@/lib/track";
+import { author, links, packageName, supportUrl } from "@/lib/site/site";
+import { track } from "@/lib/site/track";
 
 const TAG = "GTM-M9R2VJ67";
 

@@ -9,7 +9,7 @@ import {
 } from "react";
 import { outlineAt } from "@/components/melted-name-shapes";
 import { isStill, Spring, useLoop } from "@/components/playground/loop";
-import { site } from "@/lib/site";
+import { site } from "@/lib/site/site";
 import { cn } from "@/lib/utils";
 import styles from "./melted-name.module.css";
 

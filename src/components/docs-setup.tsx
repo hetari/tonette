@@ -2,7 +2,7 @@
 
 import { CopyButton } from "@/components/copy-button";
 import { command, prompt, SetupFiles } from "@/components/setup-files";
-import { track } from "@/lib/track";
+import { track } from "@/lib/site/track";
 
 const copied = (method: "agent" | "manual", what: string) =>
   track("install_copy", { method, what, place: "docs" });

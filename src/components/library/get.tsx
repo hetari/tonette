@@ -14,7 +14,7 @@ import {
   THINGS,
   type SetId,
 } from "@/lib/library/library";
-import { track } from "@/lib/track";
+import { track } from "@/lib/site/track";
 
 // The ways to get the sounds: an agent that adds them, a command, or a zip. Each
 // is one press, from a short list under its button or right where a preset is.

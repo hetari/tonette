@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { isStill } from "@/components/playground/loop";
-import type { Downloaded } from "@/lib/counts";
+import type { Downloaded } from "@/lib/site/counts";
 
 const KEPT = "tonette-downloads";
 

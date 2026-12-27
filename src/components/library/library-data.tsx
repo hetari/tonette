@@ -7,7 +7,7 @@ import {
   type LibrarySet,
   type MomentId,
 } from "@/lib/library/library";
-import { siteUrl } from "@/lib/site-url";
+import { siteUrl } from "@/lib/site/site-url";
 
 const at = (path: string) => new URL(path, siteUrl).href;
 const LICENCE = "https://opensource.org/licenses/MIT";

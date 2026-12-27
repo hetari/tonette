@@ -24,9 +24,9 @@ import {
   type LibrarySet,
 } from "@/lib/library/library";
 import { near } from "@/lib/library/library-suggest";
-import { pageMetadata } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/site/page-metadata";
 import { stories } from "@/lib/library/preset-stories";
-import { guides, site } from "@/lib/site";
+import { guides, site } from "@/lib/site/site";
 import { soundKinds, type SoundKind } from "@/lib/library/sound-kinds";
 
 // A page for each preset, and one for each kind of sound that people search

@@ -1,6 +1,6 @@
 import { buttonClass } from "@/components/button";
 import { IconGithub } from "@/components/icons";
-import { repo } from "@/lib/site";
+import { repo } from "@/lib/site/site";
 
 /**
  * To the code on GitHub, with its stars. It's as high as a row of the menu, so

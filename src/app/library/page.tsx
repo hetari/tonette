@@ -14,9 +14,9 @@ import { WidePage, WideSection } from "@/components/wide-page";
 import { addCommand } from "@/lib/library/add-command";
 import { moments, sets, soundCount, things } from "@/lib/library/library";
 import { suggestFor } from "@/lib/library/library-search";
-import { pageMetadata } from "@/lib/page-metadata";
-import { guides, site } from "@/lib/site";
-import { siteUrl } from "@/lib/site-url";
+import { pageMetadata } from "@/lib/site/page-metadata";
+import { guides, site } from "@/lib/site/site";
+import { siteUrl } from "@/lib/site/site-url";
 import { kindOfSound } from "@/lib/library/sound-kinds";
 
 const count = soundCount.toLocaleString("en");

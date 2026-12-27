@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { exampleGroups } from "@/lib/examples";
+import { exampleGroups } from "@/lib/site/examples";
 import { isPicked, onChange, read } from "@/lib/studio/store";
-import { track } from "@/lib/track";
+import { track } from "@/lib/site/track";
 
 const EXAMPLES = new Set<string>(
   exampleGroups.flatMap(({ examples }) => examples.map(({ id }) => id)),

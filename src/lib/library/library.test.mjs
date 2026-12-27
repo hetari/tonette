@@ -20,7 +20,7 @@ const names = [...moments, ...things].map(({ id }) => id);
 /** The site's own files, which Node can't read by themselves. */
 const { outputFiles } = await build({
   stdin: {
-    contents: `export * from "./library-ideas"; export * from "./library-suggest"; export { callTool } from "./library-mcp"; export * from "./library-search"; export * from "./library-words"; export { stem } from "./library-stem"; export * from "./preset-stories"; export * from "./sound-kinds"; export { originOf } from "../origin";`,
+    contents: `export * from "./library-ideas"; export * from "./library-suggest"; export { callTool } from "./library-mcp"; export * from "./library-search"; export * from "./library-words"; export { stem } from "./library-stem"; export * from "./preset-stories"; export * from "./sound-kinds"; export { originOf } from "../site/origin";`,
     resolveDir: "src/lib/library",
     loader: "ts",
   },

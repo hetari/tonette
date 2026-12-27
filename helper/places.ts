@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import type { Tag as Said } from "@/lib/studio/saving";
-import { packageName } from "@/lib/site";
+import { packageName } from "@/lib/site/site";
 import { Broken, read, Unclear } from "./code";
 import type { File, Project } from "./find";
 import { startsInCode, tagsInCode } from "./jsx";

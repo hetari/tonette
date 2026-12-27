@@ -8,7 +8,7 @@ import {
   type SaveAnswer,
   type SaveRequest,
 } from "@/lib/studio/saving";
-import { site } from "@/lib/site";
+import { site } from "@/lib/site/site";
 import {
   Broken,
   print,

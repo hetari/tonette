@@ -1,5 +1,5 @@
 import { soundTotal } from "./facts";
-import { moments, sets, soundCount } from "./library/library";
+import { moments, sets, soundCount } from "../library/library";
 
 // What /compare says, for the page, its structured data and llms.txt. Each
 // fact is from the library's own code or README, or the site's own pages.

@@ -19,8 +19,8 @@ import { TrackSounds } from "@/components/track-sounds";
 import { StructuredData } from "@/components/structured-data";
 import { Entry } from "@/components/text";
 import { groups } from "@/lib/sound/controls";
-import { downloads, stars } from "@/lib/counts";
-import { exampleGroups } from "@/lib/examples";
+import { downloads, stars } from "@/lib/site/counts";
+import { exampleGroups } from "@/lib/site/examples";
 import { sets } from "@/lib/library/library";
 import { mixControls } from "@/lib/sound/set";
 

@@ -84,7 +84,7 @@ await build({
 const { add, isAsNew, closest } = await import(join(work, "add.mjs"));
 const { save } = await import(join(work, "bring.mjs"));
 const [, packageVersion] = readFileSync(
-  join(repo, "src/lib/site.ts"),
+  join(repo, "src/lib/site/site.ts"),
   "utf8",
 ).match(/packageVersion = "([^"]+)"/);
 

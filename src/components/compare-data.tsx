@@ -1,5 +1,5 @@
-import { packages, sites, type Compared } from "@/lib/compare";
-import { siteUrl } from "@/lib/site-url";
+import { packages, sites, type Compared } from "@/lib/site/compare";
+import { siteUrl } from "@/lib/site/site-url";
 
 const at = (path: string) => new URL(path, siteUrl).href;
 

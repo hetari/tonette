@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { PageData } from "@/components/page-data";
 import type { Section } from "@/components/section-nav";
 import { TextPage } from "@/components/text-page";
-import type { HowTo } from "@/lib/how-to";
+import type { HowTo } from "@/lib/site/how-to";
 
 const written = new Intl.DateTimeFormat("en-US", {
   dateStyle: "long",

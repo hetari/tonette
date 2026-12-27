@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { IconChevronLeftMedium } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
-import { site } from "@/lib/site";
+import { site } from "@/lib/site/site";
 import { cn } from "@/lib/utils";
 
 const bigClass = "font-[525] tracking-[-0.03em] text-balance";

@@ -35,7 +35,7 @@ const play = {
   message: "The mute button wouldn't silence this. Play it through the store.",
 };
 const track = {
-  regex: "(^|/)lib/track$",
+  regex: "(^|/)lib/site/track$",
   message: "Counting is for the live site, never for the package.",
 };
 // A file only has the last of these that it's in, so each says all of them.

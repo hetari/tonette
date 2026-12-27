@@ -31,7 +31,7 @@ import {
   turnTo,
   usePlayground,
   type ExampleId,
-} from "@/lib/playground";
+} from "@/lib/site/playground";
 import { cn } from "@/lib/utils";
 import { listen } from "../../../toolbar/listen";
 

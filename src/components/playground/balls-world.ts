@@ -22,7 +22,7 @@ import type { Start, World } from "@/components/playground/in-3d";
 import { isStill } from "@/components/playground/loop";
 import { studio } from "@/components/playground/studio";
 import { traced } from "@/components/playground/traced";
-import { sound } from "@/lib/playground";
+import { sound } from "@/lib/site/playground";
 
 export const balls = ["wood", "glass", "steel"] as const;
 export type Ball = (typeof balls)[number];

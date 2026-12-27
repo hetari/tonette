@@ -22,7 +22,7 @@ import {
 } from "@/components/panel-settings";
 import { TryNote } from "@/components/try-note";
 import { downloadWav } from "@/lib/sound/download";
-import { exampleGroups } from "@/lib/examples";
+import { exampleGroups } from "@/lib/site/examples";
 import type { SoundId } from "@/lib/sound/sounds";
 import {
   current,
@@ -30,7 +30,7 @@ import {
   setPressedPart,
   useStudio,
 } from "@/lib/studio/store";
-import { track } from "@/lib/track";
+import { track } from "@/lib/site/track";
 import { cn } from "@/lib/utils";
 import { partOf, setUsual, usualKind } from "../../toolbar/find";
 import { pressed } from "../../toolbar/listen";

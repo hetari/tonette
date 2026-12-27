@@ -77,7 +77,7 @@ Its default has to leave a sound as it is without the setting, and every sound a
 ## Add a sound
 
 1. Add it to `drafts` and `soundNames` in `src/lib/sound/sounds.ts`, and to the table in `package/README.md`.
-2. Give it an example in `src/lib/examples.ts`, and build that in `src/components/examples/`.
+2. Give it an example in `src/lib/site/examples.ts`, and build that in `src/components/examples/`.
 3. If it plays often, add it to its list in `src/lib/sound/limits.ts`. If it repeats quickly, add it to `QUICK` in `src/lib/sound/match.ts` too.
 4. Run the sound checker on the site. The originals should have nothing to fix.
 5. Run `pnpm test`. The site counts its sounds, and this names each line in the guides where the number is now wrong.
@@ -201,7 +201,7 @@ Run the last one in the app. After another build, package managers may keep the 
 
 ## Publish the package
 
-1. Raise `packageVersion` in `src/lib/site.ts` and say what's new in `CHANGELOG.md`, with the date. The site's changelog page is made from it.
+1. Raise `packageVersion` in `src/lib/site/site.ts` and say what's new in `CHANGELOG.md`, with the date. The site's changelog page is made from it.
 2. Change **What's new** and **Project status** in the README to match: they say which version is on npm, and what was tested.
 3. Run `pnpm build:package`. It prints the folder it made, and what's [not pinned yet](#whats-pinned). If there's any, run `node package/pin.mjs` and commit `package/pinned-since.jsonl`.
 4. In that folder, run `npm publish --dry-run` and read the list of files.
@@ -227,7 +227,7 @@ The site is dark, quiet and flat.
 
 ## Stars and downloads
 
-The stars in the Star button and the downloads beside it, at the top of the home page, are made with the page (`src/lib/counts.ts`), and made again on the server when someone visits after five minutes. Visitors' browsers never ask for them.
+The stars in the Star button and the downloads beside it, at the top of the home page, are made with the page (`src/lib/site/counts.ts`), and made again on the server when someone visits after five minutes. Visitors' browsers never ask for them.
 
 - **Stars** come from GitHub, or from shields.io if GitHub says no.
 - **Downloads** are npm's, since the first version. npm adds a day once it's over, so the total moves once a day.
@@ -238,7 +238,7 @@ Without an answer, the page leaves that number out, and the button only says Sta
 
 ## What's counted
 
-The live site has Google Analytics (`src/components/analytics.tsx`). Previews, a copy on your computer and the npm package don't. Google counts visits, moves between pages, scrolling and links to other sites by itself. These are ours, sent with `track()` from `src/lib/track.ts`:
+The live site has Google Analytics (`src/components/analytics.tsx`). Previews, a copy on your computer and the npm package don't. Google counts visits, moves between pages, scrolling and links to other sites by itself. These are ours, sent with `track()` from `src/lib/site/track.ts`:
 
 | Event                                     | When                                                             | With                                                                                                            |
 | ----------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |

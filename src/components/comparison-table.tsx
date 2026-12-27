@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { IconCheckmark2Medium, IconMinusMedium } from "@/components/icons";
-import type { Comparison, Value as Said } from "@/lib/compare";
+import type { Comparison, Value as Said } from "@/lib/site/compare";
 import { cn } from "@/lib/utils";
 
 const nameClass =

@@ -4,9 +4,9 @@ import { GuidePage } from "@/components/guide-page";
 import { OutsideLink, textLinkClass } from "@/components/outside-link";
 import { PageSounds } from "@/components/page-sounds";
 import { Code, CodeBlock, Entry, New, TextSection } from "@/components/text";
-import { howTos } from "@/lib/how-to";
-import { pageMetadata } from "@/lib/page-metadata";
-import { packageName, site } from "@/lib/site";
+import { howTos } from "@/lib/site/how-to";
+import { pageMetadata } from "@/lib/site/page-metadata";
+import { packageName, site } from "@/lib/site/site";
 
 const guide = howTos.click;
 

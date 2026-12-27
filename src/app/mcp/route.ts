@@ -14,8 +14,8 @@ import {
   viewMeta,
   VIEWS,
 } from "@/lib/library/library-view";
-import { originOf } from "@/lib/origin";
-import { site } from "@/lib/site";
+import { originOf } from "@/lib/site/origin";
+import { site } from "@/lib/site/site";
 
 // The library for coding agents, over MCP. Every request stands alone, so it
 // runs on any server and keeps nothing. The newest version of MCP has no

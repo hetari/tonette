@@ -85,13 +85,13 @@ An app says what's different in `changes`, in a few words: Glass, two semitones 
 
 ## The playground
 
-`src/lib/playground.ts` lists the ten examples and the sounds each one has: a sound of the package, and what's different about it. It also keeps what someone changed. An example's own changes never reach the site's set, or another example.
+`src/lib/site/playground.ts` lists the ten examples and the sounds each one has: a sound of the package, and what's different about it. It also keeps what someone changed. An example's own changes never reach the site's set, or another example.
 
 The scenes are in `src/components/playground`, a file each. They play a sound with `sound("cds", "open")`, in the same frame as what's seen. Most are drawn in SVG. The balls and the bricks are 3D: [three.js](https://threejs.org) is loaded on that page only, once one of them is near the screen.
 
 To add one:
 
-1. Add it to `examples` in `src/lib/playground.ts`, with two or three sounds that differ from the package's in a few settings. That's the line of code under it.
+1. Add it to `examples` in `src/lib/site/playground.ts`, with two or three sounds that differ from the package's in a few settings. That's the line of code under it.
 2. Make its scene. `useLoop` in `loop.ts` draws frames only while something moves and it's on screen, and `Spring` moves things so they can be caught halfway.
 3. Add the scene to `SCENES` in `playground.tsx`.
 

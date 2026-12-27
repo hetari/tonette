@@ -13,7 +13,7 @@ import {
 import { randomUUID } from "node:crypto";
 import { dirname, join } from "node:path";
 import type * as Tree from "@babel/types";
-import { packageName } from "@/lib/site";
+import { packageName } from "@/lib/site/site";
 import {
   lineStart,
   read,

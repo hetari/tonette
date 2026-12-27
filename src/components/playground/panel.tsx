@@ -41,8 +41,8 @@ import {
   soundOf,
   startOf,
   usePlayground,
-} from "@/lib/playground";
-import { track } from "@/lib/track";
+} from "@/lib/site/playground";
+import { track } from "@/lib/site/track";
 import { cn } from "@/lib/utils";
 
 const WIDE = "(min-width: 56rem)";

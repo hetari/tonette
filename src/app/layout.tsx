@@ -3,9 +3,9 @@ import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
 import { DevTools } from "@/components/dev-tools";
-import { description } from "@/lib/facts";
-import { site } from "@/lib/site";
-import { siteUrl } from "@/lib/site-url";
+import { description } from "@/lib/site/facts";
+import { site } from "@/lib/site/site";
+import { siteUrl } from "@/lib/site/site-url";
 import "./globals.css";
 
 // The variable font at its default roundness, less than half the size of the

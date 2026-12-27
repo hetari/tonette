@@ -11,7 +11,7 @@ import {
 import { textLinkClass } from "@/components/outside-link";
 import { command, prompt } from "@/components/setup-files";
 import { Swap } from "@/components/swap";
-import { track } from "@/lib/track";
+import { track } from "@/lib/site/track";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 

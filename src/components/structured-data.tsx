@@ -1,7 +1,7 @@
-import { description, soundTotal } from "@/lib/facts";
+import { description, soundTotal } from "@/lib/site/facts";
 import { sets } from "@/lib/library/library";
-import { site } from "@/lib/site";
-import { siteUrl } from "@/lib/site-url";
+import { site } from "@/lib/site/site";
+import { siteUrl } from "@/lib/site/site-url";
 
 const url = new URL("/", siteUrl).href;
 

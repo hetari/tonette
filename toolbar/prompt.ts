@@ -17,7 +17,7 @@ import {
 } from "@/lib/studio/parts";
 import { same } from "@/lib/studio/saved";
 import { movedTo } from "@/lib/studio/saving";
-import { packageName } from "@/lib/site";
+import { packageName } from "@/lib/site/site";
 import { soundIds, soundNames, type SoundId } from "@/lib/sound/sounds";
 import { newsFor, withPicked, type Panel, type Saving } from "./changes";
 import { allOf, partOf } from "./find";

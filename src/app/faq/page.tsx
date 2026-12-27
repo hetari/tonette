@@ -4,9 +4,9 @@ import { FaqData, type Question } from "@/components/faq-data";
 import { OutsideLink, textLinkClass } from "@/components/outside-link";
 import { Code, New, TextSection } from "@/components/text";
 import { TextPage } from "@/components/text-page";
-import { soundTotal } from "@/lib/facts";
-import { pageMetadata } from "@/lib/page-metadata";
-import { guides, repo, site } from "@/lib/site";
+import { soundTotal } from "@/lib/site/facts";
+import { pageMetadata } from "@/lib/site/page-metadata";
+import { guides, repo, site } from "@/lib/site/site";
 
 export const metadata = pageMetadata({
   title: "FAQ",
