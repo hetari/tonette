@@ -10,6 +10,7 @@ import {
   IconPlusMedium,
 } from "@/components/icons";
 import { Swap } from "@/components/swap";
+import { useReorder } from "@/components/use-reorder";
 import { down } from "@/lib/sound/sounds";
 import { trigger } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
@@ -18,24 +19,12 @@ const PARTS = ["Intro", "Verse", "Chorus"];
 // A row and the gap under it.
 const ROW = 44;
 
-const moved = (order: string[], part: string, to: number) =>
-  order.filter((other) => other !== part).toSpliced(to, 0, part);
-
 export function Reorder() {
-  const [order, setOrder] = useState(PARTS);
-  const [held, setHeld] = useState<{
-    part: string;
-    pointer: number;
-    from: number;
-    startY: number;
-    by: number;
-  } | null>(null);
-
-  const release = (e: React.PointerEvent) => {
-    if (held?.pointer !== e.pointerId) return;
-    setHeld(null);
-    trigger("drop");
-  };
+  const item = useReorder(PARTS, {
+    size: ROW,
+    onLift: () => trigger("lift"),
+    onDrop: () => trigger("drop"),
+  });
 
   return (
     <ul
@@ -43,8 +32,7 @@ export function Reorder() {
       style={{ height: PARTS.length * ROW - 4 }}
     >
       {PARTS.map((part) => {
-        const at = order.indexOf(part);
-        const lifted = held?.part === part;
+        const { at, lifted, offset, handle } = item(part);
         return (
           <li
             key={part}
@@ -54,49 +42,13 @@ export function Reorder() {
                 ? "z-10 scale-[1.03] bg-toast transition-[scale,background-color]"
                 : "bg-control",
             )}
-            style={{
-              translate: `0 ${lifted ? held.from * ROW + held.by : at * ROW}px`,
-            }}
+            style={{ translate: `0 ${offset}px` }}
           >
             {part}
             <button
               type="button"
               aria-label={`Move ${part}, ${at + 1} of ${PARTS.length}`}
-              onPointerDown={(e) => {
-                if (e.button !== 0 || held) return;
-                e.currentTarget.setPointerCapture(e.pointerId);
-                setHeld({
-                  part,
-                  pointer: e.pointerId,
-                  from: at,
-                  startY: e.clientY,
-                  by: 0,
-                });
-                trigger("lift");
-              }}
-              onPointerMove={(e) => {
-                if (held?.pointer !== e.pointerId) return;
-                const top = -held.from * ROW;
-                const bottom = top + (PARTS.length - 1) * ROW;
-                const by = Math.min(
-                  Math.max(e.clientY - held.startY, top),
-                  bottom,
-                );
-                setHeld({ ...held, by });
-                const to = held.from + Math.round(by / ROW);
-                if (to !== at) setOrder(moved(order, part, to));
-              }}
-              onPointerUp={release}
-              onPointerCancel={release}
-              onKeyDown={(e) => {
-                const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
-                if (!step) return;
-                e.preventDefault();
-                const to = at + step;
-                if (to < 0 || to >= PARTS.length) return;
-                setOrder(moved(order, part, to));
-                trigger("drop");
-              }}
+              {...handle}
               className="flex size-8 cursor-grab touch-none items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground active:cursor-grabbing"
             >
               <IconDotGrid2x3 size={18} />
