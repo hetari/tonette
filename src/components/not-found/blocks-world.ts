@@ -107,6 +107,19 @@ function sides() {
   ]);
 }
 
+/** Where they start: in the air, or where they'd land. */
+export const dropped = (still: boolean) =>
+  blocks.map(({ x, yaw }, i) => {
+    // They drop in one after another, a touch askew, as if put down by hand.
+    const cube = cubeAt(x, still ? HALF : 6.4 + i * 1.6, 0);
+    cube.turned.setFromEuler(
+      new Euler(still ? 0 : 0.007, yaw, still ? 0 : 0.012 * (i - 1 || 0.6)),
+    );
+    return cube;
+  });
+
+export const ROOM: Room = { side: 6, back: -1.8, front: 0.6 };
+
 export interface BlocksWorld extends World {
   /** Throws one up, to tumble and land again. */
   toss: (i: number) => void;
@@ -150,14 +163,9 @@ export function makeBlocks({ canvas, box, wake }: Start): BlocksWorld {
   floor.receiveShadow = true;
   stage.scene.add(sun, fill, floor);
 
-  const still = isStill();
+  const cubes = dropped(isStill());
   const family = getComputedStyle(document.body).fontFamily;
-  const all = blocks.map(({ digit, colour, ink, x, yaw }, i) => {
-    // They drop in one after another, a touch askew, as if put down by hand.
-    const cube = cubeAt(x, still ? HALF : 6.4 + i * 1.6, 0);
-    cube.turned.setFromEuler(
-      new Euler(still ? 0 : 0.007, yaw, still ? 0 : 0.012 * (i - 1 || 0.6)),
-    );
+  const all = blocks.map(({ digit, colour, ink }, i) => {
     const mesh = new Mesh(
       brickOf(2, 2, 2 * HALF, 0.08).translate(0, -HALF, 0),
       plastic(colour),
@@ -179,10 +187,9 @@ export function makeBlocks({ canvas, box, wake }: Start): BlocksWorld {
     front.receiveShadow = true;
     mesh.add(front);
     stage.scene.add(mesh);
-    return { cube, mesh };
+    return { cube: cubes[i], mesh };
   });
-  const cubes = all.map(({ cube }) => cube);
-  const room: Room = { side: 6, back: -1.8, front: 0.6 };
+  const room = { ...ROOM };
 
   // What was knocked since the last frame. Four corners that land within one
   // are heard as one slap.
