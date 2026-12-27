@@ -39,28 +39,24 @@ import {
 import { cn } from "@/lib/utils";
 import {
   allOf,
-  mayDo,
   partOf,
-  pickedFrom,
   playsItself,
   shown,
-  suiting,
   textAlone,
   withAttribute,
-  type Picked,
-  type Plays,
-  type Scope,
 } from "./find";
 import type { Heard } from "./heard";
 import { isFine, type Missing } from "./missing";
 import { canHover, givenTo, hoversItself, setNames } from "../runtime/listen";
 import type { Options } from "../package/types/vanilla";
 import { Outlines } from "./outlines";
+import { pickedFrom, type Picked, type Plays, type Scope } from "./picked";
 import { Picker } from "./picker";
 import { lookingFor, placeOf } from "./place";
 import { hovers, without } from "./pointing";
 import { NONE, playHover, setPanelSounds } from "../runtime/sounds";
 import { sourceOf } from "./source";
+import { mayDo, suiting } from "./suggest";
 
 // Select: click a thing, choose its sound. The toolbar has it in people's apps
 // and the site's own panel on its page.

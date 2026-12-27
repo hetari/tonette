@@ -13,12 +13,8 @@ import {
   aloneOf,
   describe,
   everything,
-  functionsIn,
-  originOf,
   partOf,
-  propsOf,
   shown,
-  steady,
   textAlone,
   usualKind,
   wordFor,
@@ -27,6 +23,7 @@ import type { Heard } from "./heard";
 import { IconChevronDownMedium } from "./icons";
 import { ANY, FIELD, givenTo, OURS } from "../runtime/listen";
 import { promptForMissing } from "./prompt";
+import { functionsIn, originOf, propsOf, steady } from "./origin";
 import { gently, ROW } from "./selection";
 import { onPlay } from "../runtime/sounds";
 import { sourceOf } from "./source";

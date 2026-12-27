@@ -119,6 +119,8 @@ The panel's list of presets is `src/components/panel/preset-row.tsx`, on the sit
 
 `package/settings.ts` is the switch and the volume slider that apps can show the people who use them. `<SoundSettings />`, for React and for Vue, and `soundSettings` are all made from it.
 
+In the panel, `toolbar/origin.ts` says which component an element is and where it's written. It asks the files in `toolbar/frameworks/`, one each for React, Vue and Svelte, and nothing outside those knows what a framework keeps on an element. `find.ts` finds what someone points at and everything like it from that, `picked.ts` makes what can be changed about it, and `suggest.ts` has the sounds to choose from first. `source.ts` turns a place in what the browser runs into one in the file that was written. [Development](development.md#add-a-framework) has how to add another.
+
 `toolbar/missing.tsx` finds what has no fitting sound yet. It goes by words, so it only lists what's easy to read, and forgets what someone says is only a press.
 
 Everything is kept in the browser, in `localStorage`:

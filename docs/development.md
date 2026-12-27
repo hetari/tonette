@@ -8,6 +8,7 @@
 - [Leaving comments](#leaving-comments)
 - [Add a setting](#add-a-setting)
 - [Add a sound](#add-a-sound)
+- [Add a framework](#add-a-framework)
 - [What's pinned](#whats-pinned)
 - [Change the engine or the originals](#change-the-engine-or-the-originals)
 - [Try it in an app](#try-it-in-an-app)
@@ -77,7 +78,7 @@ Its default has to leave a sound as it is without the setting, and every sound a
 ## Add a sound
 
 1. Add it to `drafts` in `src/lib/sound/sounds.ts`. `pnpm typecheck` then names each place that has to know it, which are the next two.
-2. Say what it means: how often it plays, and which file it is in a preset of the library, in `src/lib/sound/traits.ts`, and its name, its group and what it's for in `src/lib/sound/about.ts`. The limits, the checker, the menus, the panel and `llms.txt` go by those. If it can be mixed up with one that means the opposite, add the two to `opposites` there. If a word on a button gives it away, add that to `MEANS` in `toolbar/find.ts`.
+2. Say what it means: how often it plays, and which file it is in a preset of the library, in `src/lib/sound/traits.ts`, and its name, its group and what it's for in `src/lib/sound/about.ts`. The limits, the checker, the menus, the panel and `llms.txt` go by those. If it can be mixed up with one that means the opposite, add the two to `opposites` there. If a word on a button gives it away, add that to `MEANS` in `toolbar/suggest.ts`.
 3. Say what happens when something real plays it, in `jobs` in `src/lib/sound/struck/jobs.ts`.
 4. Give it an example in `src/lib/site/examples.ts`, and build that in `src/components/home/examples/`. Add it to the table in `package/README.md`, too.
 5. Run the sound checker on the site. The originals should have nothing to fix.
@@ -93,6 +94,16 @@ For `<Sounds />` and `start`, or something else an app can use.
 2. Say what it does in `package/README.md`.
 
 Something new to import, like `tonette/vue`, is a row in `package/entries.mjs`. The build then asks for its types, in `package/types/` under the same name, and for a line in `check.ts` there that compares them with its code.
+
+## Add a framework
+
+An app with any framework can play sounds. These are for what's beside that, and each works without the others.
+
+- **The panel** asks where an element was made. That's a file in `toolbar/frameworks/` in the way of `Framework` (`framework.ts` there), and its name in the list in `toolbar/origin.ts`. Return `undefined` for an element that isn't the framework's, and leave out what it doesn't say. Without one, the panel goes by attributes and by what looks alike.
+- **The command** goes by what an app installs. That's one more `if` in `madeWith` in `helper/turn-on.ts`, with all there is to know: the folder it serves, where the line goes, and the config that the helper goes in. Nothing else there asks which framework it is, but give it a test in `helper/add.test.mjs`.
+- **Save** reads and writes markup, in the way of `helper/markup.ts`, and `helper/places.ts` picks who reads a file.
+
+The tests of the panel run on pages recorded from real apps, in `toolbar/recorded/`. To record one, run a small app with a dev server and paste `record.mjs` from there in the browser's console, without its `export`. Then `copy(record({ made: "Vue 3.5.48" }))` has all of it. Record it again for a version that says things differently, and keep the old one for as long as that version works.
 
 ## What's pinned
 

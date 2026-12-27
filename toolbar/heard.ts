@@ -1,14 +1,5 @@
-import {
-  aloneOf,
-  functionsIn,
-  isPart,
-  isPressed,
-  meant,
-  originOf,
-  propsOf,
-  steady,
-  textAlone,
-} from "./find";
+import { aloneOf, isPart, isPressed, meant, textAlone } from "./find";
+import { functionsIn, originOf, propsOf, steady } from "./origin";
 import { givenTo, ANY, OURS } from "../runtime/listen";
 import { isKnown, isMuted, NONE, onPlay } from "../runtime/sounds";
 import type { Where } from "@/lib/studio/parts";
