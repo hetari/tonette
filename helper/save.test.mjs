@@ -1778,6 +1778,33 @@ test("React: more from elsewhere, as long as that has no sound", () => {
   assert.deepEqual(saves("React", `<button {...rest}>Go</button>`), ALL);
 });
 
+test("React: what's spread on it only counts where it can win", () => {
+  const save = (tag, attributes, ...names) => {
+    const code = (said) => `export const A = (rest) => (\n  ${said}\n);\n`;
+    const app = project({ "a.tsx": code(tag) });
+    // The page stays as it was in between.
+    const at = placeIn(app, "a.tsx", "<button", "button");
+    const done = names.map((name) => {
+      const mark = like({ ...at, only: false, attributes, name });
+      return app.save({}, {}, [mark]).marks.length;
+    });
+    return [done, app.read("a.tsx").split("\n")[1].trim()];
+  };
+  assert.deepEqual(save(`<button {...rest}>Go</button>`, {}, "like", "copy"), [
+    [1, 1],
+    `<button data-sound="copy" {...rest}>Go</button>`,
+  ]);
+  const tap = { "data-sound": "tap" };
+  const last = `<button {...rest} data-sound="like">Go</button>`;
+  assert.deepEqual(save(last, tap, "copy"), [
+    [1],
+    last.replace("like", "copy"),
+  ]);
+  // The page has another one, so that can be from what's spread.
+  const first = `<button data-sound="like" {...rest}>Go</button>`;
+  assert.deepEqual(save(first, tap, "copy"), [[0], first]);
+});
+
 test("React: a component that hands it on to several has it for none", () => {
   for (const [is, inside] of [
     [true, `on ? <Slot {...rest} />\n: <button {...rest} />`],

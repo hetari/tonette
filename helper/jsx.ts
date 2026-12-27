@@ -314,10 +314,16 @@ function findOn(
     there?.value?.type === "StringLiteral"
       ? (there.value as Tree.StringLiteral & Node)
       : undefined;
-  // The page has what comes from elsewhere, which goes before this one.
+  // What's spread after it wins, and is what the page has then. A page that has
+  // none is only from before it was saved here.
+  const shown = attributes[name];
+  const later = node.attributes.slice(
+    there ? node.attributes.indexOf(there) : 0,
+  );
   if (
-    node.attributes.some(({ type }) => type === "JSXSpreadAttribute") &&
-    attributes[name] !== said?.value
+    shown !== undefined &&
+    shown !== said?.value &&
+    later.some(({ type }) => type === "JSXSpreadAttribute")
   )
     throw new Unclear("Its props come from somewhere else.");
   return there && { start: there.start, end: there.end, text: said };
