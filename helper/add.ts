@@ -276,7 +276,7 @@ export async function bring(from: string, asked: string, aliases?: Aliases) {
   const project = new Project(root, aliases);
   const now = playedNow(project);
   if (!now) throw new Unclear("Nobody knows where it plays.");
-  const plan = new Plan(project);
+  const plan = new Plan();
   turnOn(project, made, now, preset, notes, plan);
   // First, as the app asks for them the moment its code has them.
   const undo = putFiles(join(root, placeFor(made, found.id)), files);
@@ -363,7 +363,7 @@ export async function add(
     start &&
     sure(() => {
       const its = project();
-      const plan = new Plan(its);
+      const plan = new Plan();
       done.dropped = turnOn(its, made, playedNow(its), preset, notes, plan);
       carryOut(plan);
     });

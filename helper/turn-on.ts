@@ -16,19 +16,10 @@ import {
   type Node,
   type Notes,
 } from "./code";
-import {
-  givenTo,
-  isTyped,
-  objectFor,
-  Project,
-  startsIn,
-  type Aliases,
-  type File,
-  type Start,
-  type TagStart,
-} from "./find";
-import { givenInTag, styleIn } from "./vue";
-import { add, besideFile, bringIn, nameFor, nameIn, type Plan } from "./plan";
+import { isTyped, objectFor, Project, type Aliases, type File } from "./find";
+import type { Start, WrittenObject } from "./markup";
+import { startsIn } from "./places";
+import { besideFile, bringIn, nameFor, type Plan } from "./plan";
 
 // Has an app play a preset: finds where it starts, and puts Tonette there. Like
 // Save, it only does what it's certain about.
@@ -405,10 +396,6 @@ export function rewrite(
   );
 }
 
-/** What it's given by a name, in code or in a template. */
-const givenIn = (start: Start | TagStart, name?: string) =>
-  "tag" in start ? givenInTag(start, name) : givenTo(start, name);
-
 /** Makes that file beside another one, and gives what it's called in there. */
 function begin(
   project: Project,
@@ -429,42 +416,36 @@ function begin(
 
 /** What the app plays now. */
 export interface Now {
-  start: Start | TagStart;
+  start: Start;
   /** Its preset, and the object that it's written in. */
-  preset?: { file: File; node: Node; value: FilePreset };
+  preset?: WrittenObject & { value: FilePreset };
 }
 
 export function playedNow(project: Project): Now | undefined {
   const starts = startsIn(project);
   if (!starts.length) return undefined;
   const start = only(starts, "There are several.");
-  const from = givenIn(start, "preset");
-  if (!from) return { start };
-  if ("tag" in start && from.type === "ObjectExpression")
-    throw new Unclear("It's all in the tag.");
-  const { file, node } = objectFor(project, start.file, from);
-  const value = valueOf(node) as unknown as FilePreset;
+  const object = start.object("preset");
+  if (!object) return { start };
+  if (object.isInTag) throw new Unclear("It's all in the tag.");
+  const value = valueOf(object.node) as unknown as FilePreset;
   if (typeof value.folder !== "string" || typeof value.takes !== "object")
     throw new Unclear("It's something else.");
-  return { start, preset: { file, node, value } };
+  return { start, preset: { ...object, value } };
 }
 
 /** What someone saved can say that all of it is Glass, which goes first. */
-function withoutOther(project: Project, { start }: Now, plan: Plan) {
-  const from = givenIn(start);
-  if (!from) return undefined;
-  const { file, node } = objectFor(project, start.file, from);
+function withoutOther({ start }: Now, plan: Plan) {
+  const object = start.object("changes");
+  if (!object) return undefined;
+  const { file, node, style, check } = object;
   const changes = valueOf(node) as { all?: { preset?: string } };
   if (!changes.all?.preset) return undefined;
   const { preset, ...all } = changes.all;
   const rest = { ...changes };
   delete rest.all;
   const next = Object.keys(all).length ? { ...changes, all } : rest;
-  const isInTag = "tag" in start && node === from;
-  const style = isInTag ? styleIn(file.text, node.start) : styleOf(file.text);
-  const edits = toBecome(file.text, node, next as never, style);
-  if (isInTag) plan.editTemplate(file, edits);
-  else plan.edit(file, edits);
+  plan.edit(file, toBecome(file.text, node, next as never, style), check);
   return preset;
 }
 
@@ -481,20 +462,17 @@ export function turnOn(
   plan: Plan,
 ) {
   if (now?.preset) {
-    const { file, node } = now.preset;
-    plan.edit(
-      file,
-      toBecome(file.text, node, preset as never, styleOf(file.text), notes),
-    );
-    return withoutOther(project, now, plan);
+    const { file, node, style } = now.preset;
+    plan.edit(file, toBecome(file.text, node, preset as never, style, notes));
+    return withoutOther(now, plan);
   }
   if (now) {
     const { start } = now;
     const { file, from } = start;
-    const as = nameIn(start, NAME, OTHER);
+    const as = start.nameFor(NAME, OTHER);
     const name = begin(project, file, preset, notes, from, plan, as);
-    add(start, [[NAME, name]], plan);
-    return withoutOther(project, now, plan);
+    plan.edit(file, [start.put([[NAME, name]])], start.check);
+    return withoutOther(now, plan);
   }
   if (!made.find) throw new Unclear("Nobody knows where.");
   const [file, put] = made.find(project);
