@@ -5,7 +5,7 @@ import {
   play,
   setMuted,
   setVolume,
-} from "../toolbar/sounds";
+} from "../runtime/sounds";
 
 // A switch and a slider for an app's own settings page, so that the people who
 // use it can turn its sounds off or down. It has the app's font and colour.

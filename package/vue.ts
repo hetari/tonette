@@ -21,7 +21,7 @@ import {
   setMuted,
   setVolume,
   type SoundSet,
-} from "../toolbar/sounds";
+} from "../runtime/sounds";
 import { connect, css, LABELS, NAME, type SettingsLabels } from "./settings";
 import type { StartOptions } from "./start";
 import { start } from "./vanilla";

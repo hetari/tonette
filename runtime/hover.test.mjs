@@ -6,7 +6,7 @@ import { build } from "esbuild";
 // pressed yet but the panel, which the app's own listener never hears of.
 
 const { outputFiles } = await build({
-  entryPoints: ["toolbar/sounds.ts"],
+  entryPoints: ["runtime/sounds.ts"],
   bundle: true,
   write: false,
   format: "esm",

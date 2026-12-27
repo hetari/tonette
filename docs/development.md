@@ -105,7 +105,7 @@ What a preset is like and which apps it goes with is in `library/characters.mjs`
 
 `node library/pack.mjs` makes the zips, in a second, and `pnpm build` always does it first, so they aren't in the repository. There's one for every preset, one for the real things, and one with all of it. Each has both the MP3 files and the code that plays them, so there's nothing to choose. `src/lib/library/library-packs.json` has their sizes, which the page shows.
 
-- The code is one file, `tonette.js`, with its types. It's put together from the package's own parts by `node library/code/build.mjs`, into `src/lib/library/library-code.json`: the care for iPhones from the engine, and what listens to buttons and menus from `toolbar/listen.ts`. `library/code/sounds.ts` stands in for what makes the sounds, and plays files instead. Run it after changing any of those. A test says so if you forget.
+- The code is one file, `tonette.js`, with its types. It's put together from the package's own parts by `node library/code/build.mjs`, into `src/lib/library/library-code.json`: the care for iPhones from the engine, and what listens to buttons and menus from `runtime/listen.ts`. `library/code/sounds.ts` stands in for what makes the sounds, and plays files instead. Run it after changing any of those. A test says so if you forget.
 - `library/guide.mjs` has how to use it, for each kind of app. The downloads and the MCP link both say it from there, so it's changed once.
 - `README.md` in a download is for people, and `SKILL.md` for agents. With its first lines, the folder also works as a Claude skill.
 - `/library/{preset}/tonette.js?only=click,success` is the same player for just those sounds, for an agent to fetch.

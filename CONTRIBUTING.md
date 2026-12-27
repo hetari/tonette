@@ -28,7 +28,7 @@ pnpm dev    # the site at http://localhost:3000
 ## Pull requests
 
 - Keep each one to a single change.
-- Run `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check` and `pnpm build`. If you touched `package/`, `toolbar/` or `src/lib/`, run `pnpm build:package` too. It stops if an app's sounds would change. GitHub runs [those that need no icons](docs/development.md#scripts) for every pull request.
+- Run `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check` and `pnpm build`. If you touched `package/`, `runtime/`, `toolbar/` or `src/lib/`, run `pnpm build:package` too. It stops if an app's sounds would change. GitHub runs [those that need no icons](docs/development.md#scripts) for every pull request.
 - Listen to what you changed, in the site and in an app.
 - Update the docs in the same pull request: the [README](README.md), [`docs/`](docs/), and [`package/README.md`](package/README.md) for the npm page.
 

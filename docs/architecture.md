@@ -139,7 +139,8 @@ The first two keys use the name the project had at first, so what people saved t
 ```text
 docs/                        these guides, and their pictures in images/
 package/                     what's published on npm: its entries, README and build
-toolbar/                     what listens to an app, and the panel in it
+runtime/                     what listens to an app and plays, also in production
+toolbar/                     the panel in an app, in development only
 helper/                      what an app's dev server runs, for Update and Save
 library/                     what makes the sounds to download, a file per set
 public/library/              those sounds, as MP3
@@ -157,52 +158,59 @@ src/
     not-found.tsx            the 404 page
     llms.txt/route.ts        what this is, for language models
     design/route.ts          reads the design of a site
-  components/                the panel, the sliders and the page's sections
-    examples/                the live examples, a file per group
+  components/                what every part uses, like the buttons, switches and icons
+    panel/                   the panel and its rows, which the toolbar has too
+    page/                    what the pages share: menu, footer, text and tables
+    home/                    the home page's sections, with a file per group of examples
     playground/              the playground: its scenes, panel and 3D
     library/                 the library: its search, cards, what they show and the address for agents
     not-found/               the 404 page's blocks, and how they fall
     christmas/               the lights and the snow on the home page, in season
     previews/                the colophon's pictures of sites, and how they sway
-  lib/
-    engine.ts                the synthesizer
-    motion.ts                the movement that goes with a sound
-    controls.ts              every setting: its group, range and words
-    sounds.ts                the drafts, the original sounds and the presets
-    examples.ts              the examples' titles and words
-    playground.ts            the playground's examples, their sounds and changes
-    library.ts               the library's sets and moments, from library.json
-    panel-presets.ts         the library's presets in the panel, from library-list.json
-    library-player.ts        plays its files
-    library-mcp.ts           what an agent can ask it, and the answers
-    library-search.ts        finds a sound by what someone says, with library-words.ts
-    library-suggest.ts       which presets suit an app, by library-ideas.ts
-    library-view.ts          the player that a chat with an agent shows
-    library-code.ts          the player that comes with the files
-    origin.ts                the address someone asked at, for the links in an answer
-    christmas.ts             when it's Christmas, and what the lights and the snow play
-    store.ts                 the sounds being edited, and their history
-    saved.ts                 what the browser keeps, and older versions of it
-    set.ts                   the sliders for all sounds, and differences from the set
-    family.ts                links the sounds, detaches settings and links them again
-    tune.ts                  puts a set on one scale and one beat
-    ranges.ts                the slider ranges that tuning needs
-    struck/                  the preset that works out what's really struck
-    match.ts                 gives every sound a preset's character
-    limits.ts                how loud and long each sound can be
-    check.ts                 finds problems in the set, and fixes them
-    render.ts                draws the waveform and makes the WAV file
-    design.ts                makes sounds from a design
-    read-site.ts             fetches a site, safely
-    read-design.ts           finds a design in a page, CSS or tokens
-    read-page.ts             works out the CSS for a page's buttons
-    css.ts                   reads CSS rules and their values
-    parts.ts                 what someone picked on the page, and its sound
-    changes.ts               what an app's code says is different, and the sounds from it
-    whole.ts                 the same for the whole set
-    site.ts                  the name, the tab's title, the pages, and the package's name and version
-    facts.ts                 how many sounds there are, and the description that says it
-    site-url.ts              the site's address
+  lib/                       a few helpers for everything, and:
+    sound/                   the synthesizer, and what's worked out about the sounds
+      engine.ts              the synthesizer
+      motion.ts              the movement that goes with a sound
+      controls.ts            every setting: its group, range and words
+      sounds.ts              the drafts, the original sounds and the presets
+      set.ts                 the sliders for all sounds, and differences from the set
+      family.ts              links the sounds, detaches settings and links them again
+      tune.ts                puts a set on one scale and one beat
+      ranges.ts              the slider ranges that tuning needs
+      struck/                the preset that works out what's really struck
+      match.ts               gives every sound a preset's character
+      limits.ts              how loud and long each sound can be
+      check.ts               finds problems in the set, and fixes them
+      render.ts              draws the waveform and makes the WAV file
+    studio/                  what's being edited, kept and said in an app's code
+      store.ts               the sounds being edited, and their history
+      saved.ts               what the browser keeps, and older versions of it
+      parts.ts               what someone picked on the page, and its sound
+      changes.ts             what an app's code says is different, and the sounds from it
+      whole.ts               the same for the whole set
+      panel-presets.ts       the library's presets in the panel, from library-list.json
+    library/                 what the site knows about the library
+      library.ts             the library's sets and moments, from library.json
+      library-player.ts      plays its files
+      library-mcp.ts         what an agent can ask it, and the answers
+      library-search.ts      finds a sound by what someone says, with library-words.ts
+      library-suggest.ts     which presets suit an app, by library-ideas.ts
+      library-view.ts        the player that a chat with an agent shows
+      library-code.ts        the player that comes with the files
+    matching/                makes sounds from the design of another site
+      design.ts              makes sounds from a design
+      read-site.ts           fetches a site, safely
+      read-design.ts         finds a design in a page, CSS or tokens
+      read-page.ts           works out the CSS for a page's buttons
+      css.ts                 reads CSS rules and their values
+    site/                    what the pages say, and what they play
+      site.ts                the name, the tab's title, the pages, and the package's name and version
+      facts.ts               how many sounds there are, and the description that says it
+      site-url.ts            the site's address
+      origin.ts              the address someone asked at, for the links in an answer
+      examples.ts            the examples' titles and words
+      playground.ts          the playground's examples, their sounds and changes
+      christmas.ts           when it's Christmas, and what the lights and the snow play
 ```
 
 ---

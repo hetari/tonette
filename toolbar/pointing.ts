@@ -6,7 +6,7 @@ import {
   type Parts,
 } from "@/lib/studio/parts";
 import { allOf, partOf } from "./find";
-import { givenTo, hoversAs, hoverSaid } from "./listen";
+import { givenTo, hoversAs, hoverSaid } from "../runtime/listen";
 
 // Whether pointing at something sounds, with what's changed in the panel. Its
 // own word goes first, then that of everything like it, then what its element

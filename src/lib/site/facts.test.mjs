@@ -111,7 +111,7 @@ const facts = {
 const documents = globSync([
   "{AGENTS,CONTRIBUTING,README}.md",
   "docs/*.md",
-  "{helper,library,package,src,toolbar}/**/{AGENTS,README}.md",
+  "{helper,library,package,runtime,src,toolbar}/**/{AGENTS,README}.md",
 ]);
 
 test("the numbers in Markdown are the ones there are", () => {

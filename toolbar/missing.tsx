@@ -24,10 +24,10 @@ import {
 } from "./find";
 import type { Heard } from "./heard";
 import { IconChevronDownMedium } from "./icons";
-import { ANY, FIELD, givenTo, OURS } from "./listen";
+import { ANY, FIELD, givenTo, OURS } from "../runtime/listen";
 import { promptForMissing } from "./prompt";
 import { gently, ROW } from "./selection";
-import { onPlay } from "./sounds";
+import { onPlay } from "../runtime/sounds";
 import { sourceOf } from "./source";
 
 // The parts of an app that have no fitting sound yet: a button that says it

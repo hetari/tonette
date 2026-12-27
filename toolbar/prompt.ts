@@ -22,9 +22,9 @@ import { soundIds, soundNames, type SoundId } from "@/lib/sound/sounds";
 import { newsFor, withPicked, type Panel, type Saving } from "./changes";
 import { allOf, partOf } from "./find";
 import { declared } from "./heard";
-import { givenTo } from "./listen";
+import { givenTo } from "../runtime/listen";
 import { hoverHere, hoverInCode, hoverIsInCode } from "./pointing";
-import { NONE } from "./sounds";
+import { NONE } from "../runtime/sounds";
 
 // What someone gives their agent to put the changes in the code: a short list,
 // as a person would write it. How to do it is in the package's README, under

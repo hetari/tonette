@@ -15,7 +15,7 @@ const root = resolve(here, "../..");
 const withFiles = {
   name: "with-files",
   setup({ onLoad, onResolve }) {
-    onResolve({ filter: /(^@\/lib\/sound|^\.|toolbar)\/sounds$/ }, () => ({
+    onResolve({ filter: /(^@\/lib\/sound|^\.|runtime)\/sounds$/ }, () => ({
       path: resolve(here, "sounds.ts"),
     }));
     // Only its care for browsers is needed, and none of what makes sounds.

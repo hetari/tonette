@@ -1,4 +1,4 @@
-import { isMuted, play } from "../../../toolbar/sounds";
+import { isMuted, play } from "../../../runtime/sounds";
 import { isAwake, rouse, type Sound } from "../sound/engine";
 import { originals } from "../sound/sounds";
 

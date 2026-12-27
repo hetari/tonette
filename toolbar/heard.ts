@@ -9,8 +9,8 @@ import {
   steady,
   textAlone,
 } from "./find";
-import { givenTo, ANY, OURS } from "./listen";
-import { isKnown, isMuted, NONE, onPlay } from "./sounds";
+import { givenTo, ANY, OURS } from "../runtime/listen";
+import { isKnown, isMuted, NONE, onPlay } from "../runtime/sounds";
 import type { Where } from "@/lib/studio/parts";
 
 // Which sounds an app's code plays for a button. Only the code knows that a

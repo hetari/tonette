@@ -33,7 +33,7 @@ import {
   type ExampleId,
 } from "@/lib/site/playground";
 import { cn } from "@/lib/utils";
-import { listen } from "../../../toolbar/listen";
+import { listen } from "../../../runtime/listen";
 
 const SCENES: Record<ExampleId, ComponentType> = {
   cds: Cds,

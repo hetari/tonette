@@ -127,7 +127,7 @@ const result = await build({
   legalComments: "none",
 });
 
-// Lint keeps these out of toolbar/ and package/, but not out of what they use
+// Lint keeps these out of runtime/, toolbar/ and package/, but not out of what they use
 // from src/.
 for (const file of Object.keys(result.metafile.inputs))
   if (/^src\/lib\/site\/track\.ts$|node_modules\/three\//.test(file))
@@ -136,7 +136,7 @@ for (const file of Object.keys(result.metafile.inputs))
 /** Only the classes used by what went into the panel. */
 async function styles() {
   const files = Object.keys(result.metafile.inputs).filter((file) =>
-    /^(src|package|toolbar)\/.*\.tsx?$/.test(file),
+    /^(src|package|runtime|toolbar)\/.*\.tsx?$/.test(file),
   );
   const scanner = new Scanner({});
   const classes = scanner.scanFiles(

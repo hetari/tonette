@@ -18,11 +18,11 @@ import {
   usualKind,
   type Kind,
   type Options,
-} from "./listen";
+} from "../runtime/listen";
 import { AT, AT_KEY, readMark, ROOT_KEY } from "@/lib/studio/saving";
 import type { ComponentInternalInstance, VNode } from "vue";
 import type { Heard } from "./heard";
-import { NONE } from "./sounds";
+import { NONE } from "../runtime/sounds";
 
 // Finds the part of an app someone points at, and everything like it. React,
 // Vue and Svelte say during development which component made an element. How

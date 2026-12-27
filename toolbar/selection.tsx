@@ -60,12 +60,12 @@ import {
   hoversItself,
   setNames,
   type Options,
-} from "./listen";
+} from "../runtime/listen";
 import { Outlines } from "./outlines";
 import { Picker } from "./picker";
 import { lookingFor, placeOf } from "./place";
 import { hovers, without } from "./pointing";
-import { NONE, playHover, setPanelSounds } from "./sounds";
+import { NONE, playHover, setPanelSounds } from "../runtime/sounds";
 import { sourceOf } from "./source";
 
 // Select: click a thing, choose its sound. The toolbar has it in people's apps

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { IconVolumeFull, IconVolumeOff } from "@/components/icons";
 import { track } from "@/lib/site/track";
 import { cn } from "@/lib/utils";
-import { isMuted, onSettings, setMuted } from "../../../toolbar/sounds";
+import { isMuted, onSettings, setMuted } from "../../../runtime/sounds";
 
 /** Turns every sound on the page off, and keeps it that way. */
 export function MuteButton({ className }: { className?: string }) {

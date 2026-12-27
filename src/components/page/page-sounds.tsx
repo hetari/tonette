@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { play } from "@/lib/sound/engine";
 import { playWith, useStudio } from "@/lib/studio/store";
-import { claim, listen } from "../../../toolbar/listen";
-import { isMuted, setSounds } from "../../../toolbar/sounds";
+import { claim, listen } from "../../../runtime/listen";
+import { isMuted, setSounds } from "../../../runtime/sounds";
 
 /**
  * Has the whole page play the set, with what plays it in people's apps: its

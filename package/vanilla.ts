@@ -1,6 +1,6 @@
 import type { Sound } from "@/lib/sound/engine";
 import { originals, type SoundId } from "@/lib/sound/sounds";
-import { claim, listen, type Options } from "../toolbar/listen";
+import { claim, listen, type Options } from "../runtime/listen";
 import {
   getVolume,
   isMuted,
@@ -10,7 +10,7 @@ import {
   setVolume,
   type PlayOptions,
   type SoundSet,
-} from "../toolbar/sounds";
+} from "../runtime/sounds";
 import { begin, type StartOptions } from "./start";
 
 // Everything that works without React.

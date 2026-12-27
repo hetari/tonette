@@ -8,7 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { Changes, FilePreset } from "@/lib/studio/changes";
-import { listen, type Options } from "../toolbar/listen";
+import { listen, type Options } from "../runtime/listen";
 import {
   getVolume,
   isMuted,
@@ -16,7 +16,7 @@ import {
   setMuted,
   setVolume,
   type SoundSet,
-} from "../toolbar/sounds";
+} from "../runtime/sounds";
 import { give } from "./give";
 import { connect, css, LABELS, NAME, type SettingsLabels } from "./settings";
 

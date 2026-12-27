@@ -26,7 +26,7 @@ import { isStill } from "@/components/playground/loop";
 import { studio } from "@/components/playground/studio";
 import type { Sound } from "@/lib/sound/engine";
 import { originals } from "@/lib/sound/sounds";
-import { play } from "../../../toolbar/sounds";
+import { play } from "../../../runtime/sounds";
 
 const blocks = [
   { digit: "4", colour: paint.clay, ink: paint.paper, x: -2.25, yaw: 0.11 },

@@ -72,7 +72,7 @@ import { hovers } from "./pointing";
 import { allFound } from "./place";
 import { inCode, isDone, promptFor, toMark } from "./prompt";
 import { saveAll, type Saved } from "./save";
-import { setPanelHover, type Options } from "./listen";
+import { setPanelHover, type Options } from "../runtime/listen";
 import { ROW, usePlaying, useSelection } from "./selection";
 import styles from "./panel.module.css";
 import {
@@ -83,7 +83,7 @@ import {
   playHover,
   setInstead,
   setMuted,
-} from "./sounds";
+} from "../runtime/sounds";
 import { Update } from "./update";
 
 /** The most the page takes to have what was saved. */

@@ -1,7 +1,7 @@
 import type { Changes, FilePreset } from "@/lib/studio/changes";
-import { listen, type Options } from "../toolbar/listen";
+import { listen, type Options } from "../runtime/listen";
 import type { mount as Mount } from "../toolbar/panel";
-import type { SoundSet } from "../toolbar/sounds";
+import type { SoundSet } from "../runtime/sounds";
 import { give } from "./give";
 
 export interface StartOptions extends Options {

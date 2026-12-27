@@ -38,6 +38,11 @@ const track = {
   regex: "(^|/)lib/site/track$",
   message: "Counting is for the live site, never for the package.",
 };
+const panel = {
+  regex: "(^|/)toolbar/",
+  message:
+    "toolbar/ is only the panel. What apps run in production too is in runtime/.",
+};
 // A file only has the last of these that it's in, so each says all of them.
 const never = (files, ...patterns) => ({
   files,
@@ -57,6 +62,8 @@ const eslintConfig = defineConfig([
     worlds,
     track,
   ),
+  never(["runtime/**/*.{ts,tsx}"], icons, three, worlds, track, panel),
+  never(["src/lib/**/*.{ts,tsx}"], icons, three, worlds, panel),
   never(["src/{app,components}/**/*.{ts,tsx}"], icons, three, worlds, play),
   never(in3d, icons, play),
   never(["src/components/icons.ts"], three, worlds, play),
