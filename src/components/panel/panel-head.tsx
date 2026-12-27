@@ -1,22 +1,16 @@
 "use client";
 
 import type { ComponentProps, ReactNode, RefObject } from "react";
-import { buttonClass } from "@/components/button";
 import { History } from "@/components/panel/history";
-import {
-  IconArrowRotateCounterClockwise,
-  IconCrossMedium,
-  IconPlay,
-} from "@/components/icons";
+import { Head, lasts, PanelName } from "@/components/panel/head-parts";
 import { SoundPicker } from "@/components/panel/sound-picker";
-import { Waveform } from "@/components/panel/waveform";
-import { length } from "@/lib/sound/engine";
 import { same } from "@/lib/studio/saved";
 import { plain } from "@/lib/studio/parts";
 import { soundNames } from "@/lib/sound/about";
 import type { SoundId } from "@/lib/sound/sounds";
 import {
   current,
+  onPreview,
   pick,
   preview,
   resetSet,
@@ -25,11 +19,7 @@ import {
   starting,
   useStudio,
 } from "@/lib/studio/store";
-import { cn } from "@/lib/utils";
 import styles from "./panel.module.css";
-
-const seconds = (value: number) =>
-  value < 1 ? `${Math.round(value * 1000)} ms` : `${value.toFixed(1)} s`;
 
 /**
  * The top of the panel: what's being edited, undo, and the sound itself. The
@@ -73,8 +63,11 @@ export function PanelHead({
     : changed;
 
   return (
-    <div className="relative z-10 flex flex-col gap-1.5 p-3">
-      <div className="flex items-center gap-1 pr-9 pointer-coarse:gap-0 pointer-coarse:pr-11">
+    <Head
+      open={open}
+      onToggle={onToggle}
+      about={all ? "all sounds" : title}
+      heading={
         <SoundPicker
           value={all ? "all" : picked ? `part:${picked.key}` : active}
           onChange={(what) => {
@@ -90,94 +83,35 @@ export function PanelHead({
           used={used}
           inert={!open}
         >
-          <span ref={name} className={cn(styles.name, "relative min-w-0")}>
-            <span
-              ref={lead}
-              aria-hidden
-              className={cn(
-                styles.lead,
-                "absolute inset-y-0 right-full flex items-center gap-2 pr-[5px] font-normal text-muted-foreground",
-              )}
-            >
-              {children}
-            </span>
-            <span className="block truncate">{title}</span>
-          </span>
+          <PanelName name={name} lead={lead} title={title}>
+            {children}
+          </PanelName>
         </SoundPicker>
-        {/* Before undo, as its place stays when it has nothing to do. */}
-        <span className={cn(styles.fade, "shrink-0")}>
-          <button
-            type="button"
-            aria-label={`Reset ${all ? "all sounds" : title}`}
-            title={
-              all
-                ? "Reset, keeping your edits"
-                : picked
-                  ? "Back to how it was"
-                  : "Back in line with the set"
-            }
-            onClick={all ? resetSet : resetSound}
-            className={buttonClass(
-              "icon",
-              cn(
-                "transition-[background-color,color,scale,opacity,visibility]",
-                !edited && "invisible scale-90 opacity-0",
-              ),
-            )}
-          >
-            <IconArrowRotateCounterClockwise size={18} />
-          </button>
-        </span>
-        <div className={cn(styles.fade, "shrink-0")}>
-          <History />
-        </div>
-      </div>
-
-      {/* One button that covers the closed shape and is a cross on the
-              panel, so it keeps the focus either way. */}
-      <button
-        type="button"
-        data-sound="open"
-        aria-expanded={open}
-        aria-label={
-          open ? "Hide the panel" : `Edit ${all ? "all sounds" : title}`
-        }
-        onClick={onToggle}
-        className={cn(
-          styles.toggle,
-          "absolute top-3 right-3 z-10 flex items-center justify-center rounded-full text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out hover:bg-control hover:text-foreground focus-visible:halo-inside",
-        )}
-      >
-        <IconCrossMedium size={18} className={styles.cross} />
-      </button>
-
-      <button
-        type="button"
-        aria-label={`Play ${all ? soundNames[active] : title}`}
-        onClick={() => preview()}
-        className={cn(
-          styles.fade,
-          "group/play relative flex h-13 items-center rounded-full bg-control pr-4 pl-2 text-muted-foreground inner-ring hover:bg-control-hover",
-        )}
-      >
-        <span className="mr-3 flex size-9 shrink-0 items-center justify-center rounded-full bg-fill text-foreground inner-ring">
-          <IconPlay
-            size={18}
-            className="transition-[scale] duration-150 ease-out group-active/play:scale-85"
-          />
-        </span>
-        <Waveform sound={sound} />
-        {/* With all sounds, which of them this is. */}
-        <span className="ml-3 min-w-11 shrink-0 text-right text-xs whitespace-nowrap tabular-nums">
-          {all
-            ? soundNames[active]
-            : silent
-              ? unsure
-                ? "Not heard yet"
-                : "Silent"
-              : seconds(length(sound))}
-        </span>
-      </button>
-    </div>
+      }
+      reset={{
+        title: all
+          ? "Reset, keeping your edits"
+          : picked
+            ? "Back to how it was"
+            : "Back in line with the set",
+        shown: edited,
+        onReset: all ? resetSet : resetSound,
+      }}
+      history={<History />}
+      play={{
+        name: all ? soundNames[active] : title,
+        sound,
+        onPlay: preview,
+        listen: onPreview,
+        // With all sounds, which of them this is.
+        said: all
+          ? soundNames[active]
+          : silent
+            ? unsure
+              ? "Not heard yet"
+              : "Silent"
+            : lasts(sound),
+      }}
+    />
   );
 }

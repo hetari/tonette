@@ -1,13 +1,17 @@
 "use client";
 
 import type { ComponentProps, ReactNode } from "react";
-import { ChoiceRow } from "@/components/panel/choice-row";
-import { MenuRow } from "@/components/panel/menu-row";
 import { LinkButton } from "@/components/panel/link-button";
 import { chosenIn, NOT_THERE, PresetRow } from "@/components/panel/preset-row";
+import {
+  Group,
+  Groups,
+  groupsFor,
+  settingFor,
+  SettingRow,
+} from "@/components/panel/setting-parts";
 import { SliderRow } from "@/components/panel/slider-row";
-import { groups, shownFor, type Control } from "@/lib/sound/controls";
-import type { Sound } from "@/lib/sound/engine";
+import type { Control } from "@/lib/sound/controls";
 import { mixControls } from "@/lib/sound/set";
 import { soundIds } from "@/lib/sound/sounds";
 import {
@@ -22,27 +26,6 @@ import {
   useStudio,
 } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
-
-export function Group({
-  name,
-  action,
-  children,
-}: {
-  name: string;
-  /** A button beside the name. */
-  action?: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-label={name} className="flex flex-col gap-1.5">
-      <div className="flex items-center justify-between pr-2 pb-0.5 pl-3.5">
-        <h2 className="text-xs/5 text-label">{name}</h2>
-        {action}
-      </div>
-      {children}
-    </section>
-  );
-}
 
 /** A quiet button or link beside a group's name. */
 export const groupButtonClass =
@@ -152,8 +135,8 @@ export function Setting({
 }) {
   const studio = useStudio();
   const { own, set, edits, detached, sound } = current(studio);
-  const control = shownFor(usual, sound);
-  if (control.when && !control.when(sound)) return null;
+  const control = settingFor(usual, sound);
+  if (!control) return null;
   const { key } = control;
   const linked = !(detached && key in detached);
   // What double-clicking goes back to: see `putBack`.
@@ -162,28 +145,13 @@ export function Setting({
     <Row settled={settled}>
       <div className="group/setting flex items-center gap-1">
         <div className="min-w-0 flex-1">
-          {control.kind === "choice" && control.options.length > 4 ? (
-            <MenuRow
-              control={control}
-              value={sound[control.key]}
-              original={(differs ? set : own)[control.key]}
-              onChange={(value) => edit(control.key, value as Sound["wave"])}
-            />
-          ) : control.kind === "choice" ? (
-            <ChoiceRow
-              control={control}
-              value={sound[control.key]}
-              onChange={(value) => edit(control.key, value as Sound["wave"])}
-            />
-          ) : (
-            <SliderRow
-              control={control}
-              value={sound[control.key]}
-              original={(differs ? set : own)[control.key]}
-              onChange={(value) => edit(control.key, value)}
-              onReset={() => resetSetting(control.key)}
-            />
-          )}
+          <SettingRow
+            control={control}
+            sound={sound}
+            original={differs ? set : own}
+            onChange={(value) => edit(key, value)}
+            onReset={() => resetSetting(key)}
+          />
         </div>
         {/* Outside the slider, so neither gets in the other's way. */}
         {!isPicked(studio) && (
@@ -201,14 +169,11 @@ export function Setting({
 /** Every setting of the panel's sound. */
 export function OneSound({ settled }: { settled: boolean }) {
   const { sound } = current(useStudio());
-  const used = groups.filter(({ controls }) =>
-    controls.some(({ when }) => !when || when(sound)),
-  );
-  return used.map(({ id, name, controls }) => (
-    <Group key={id} name={name}>
-      {controls.map((control) => (
+  return (
+    <Groups of={groupsFor(sound)}>
+      {(control) => (
         <Setting key={control.key} control={control} settled={settled} />
-      ))}
-    </Group>
-  ));
+      )}
+    </Groups>
+  );
 }

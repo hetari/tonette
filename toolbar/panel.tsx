@@ -13,10 +13,16 @@ import { Collapse } from "@/components/collapse";
 import { HistoryKeys } from "@/components/panel/history";
 import { useMorph } from "@/components/panel/morph";
 import { PanelHead } from "@/components/panel/panel-head";
-import { AllSounds, Group, Setting } from "@/components/panel/panel-settings";
+import { AllSounds, Setting } from "@/components/panel/panel-settings";
+import {
+  Groups,
+  groupsFor,
+  groupsWithout,
+  More,
+  onItsOwn,
+} from "@/components/panel/setting-parts";
 import { SwitchTrack } from "@/components/switch";
 import shellStyles from "@/components/panel/panel.module.css";
-import { controls, groups, type Control } from "@/lib/sound/controls";
 import {
   hoverFrom,
   type Given,
@@ -62,7 +68,7 @@ import {
 import { arrived, inPanel, ownOf, withPicked } from "./changes";
 import { callOf, partOf } from "./find";
 import { expect, heardFrom, lastHeard, leadsTo, wasNew, watch } from "./heard";
-import { IconChevronDownMedium, IconVolumeFull, IconVolumeOff } from "./icons";
+import { IconVolumeFull, IconVolumeOff } from "./icons";
 import { useInUse } from "./in-use";
 import { Keep } from "./keep";
 import { MissingSounds, useMissing, type Missing } from "./missing";
@@ -101,65 +107,25 @@ const mainOf = (sound: Sound): (keyof Sound)[] =>
       ? ["pitch", "decay", "volume", "click", "room"]
       : ["clickTone", "clickLength", "volume", "click", "room"];
 
-/** A setting on its own, so its label can't lean on its group's name. */
-function main(key: keyof Sound): Control {
-  const control = controls.get(key)!;
-  return { ...control, label: control.name ?? control.label };
-}
-
 function OneSound({ settled }: { settled: boolean }) {
   const { sound } = current(useStudio());
   const [more, setMore] = useState(false);
   const keys = mainOf(sound);
-  // Something real has no use for some of the groups.
-  const rest = groups
-    .map((group) => ({
-      ...group,
-      controls: group.controls.filter(({ key }) => !keys.includes(key)),
-    }))
-    .filter(({ controls }) =>
-      controls.some(({ when }) => !when || when(sound)),
-    );
   return (
     <div>
       <div className="flex flex-col gap-1.5">
         {keys.map((key) => (
-          <Setting key={key} control={main(key)} settled={settled} />
+          <Setting key={key} control={onItsOwn(key)} settled={settled} />
         ))}
       </div>
-      <button
-        type="button"
-        aria-expanded={more}
-        onClick={() => setMore(!more)}
-        className={buttonClass(
-          "icon",
-          "mt-1.5 w-auto px-3.5 text-xs pointer-coarse:w-auto",
-        )}
-      >
-        More
-        <IconChevronDownMedium
-          size={18}
-          className={cn(
-            "-mr-1 transition-[rotate] duration-200 ease-out",
-            more && "rotate-180",
+      <More open={more} onToggle={() => setMore(!more)} className="mt-1.5">
+        {/* Something real has no use for some of the groups. */}
+        <Groups of={groupsFor(sound, groupsWithout(keys))}>
+          {(control) => (
+            <Setting key={control.key} control={control} settled={settled} />
           )}
-        />
-      </button>
-      <Collapse open={more}>
-        <div className="flex flex-col gap-5 pt-3">
-          {rest.map(({ id, name, controls }) => (
-            <Group key={id} name={name}>
-              {controls.map((control) => (
-                <Setting
-                  key={control.key}
-                  control={control}
-                  settled={settled}
-                />
-              ))}
-            </Group>
-          ))}
-        </div>
-      </Collapse>
+        </Groups>
+      </More>
     </div>
   );
 }

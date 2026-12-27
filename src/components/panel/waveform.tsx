@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { length, type Sound } from "@/lib/sound/engine";
 import { peaks, render } from "@/lib/sound/render";
-import { onPreview } from "@/lib/studio/store";
 
 const BARS = 64;
 // How long the light takes to go once the sound has, in milliseconds.
@@ -30,11 +29,11 @@ export function useLevels(sound: Sound) {
 /** The panel's sound drawn as it will play, from a silent run through the engine. */
 export function Waveform({
   sound,
-  listen = onPreview,
+  listen,
 }: {
   sound: Sound;
   /** Calls back whenever it plays. */
-  listen?: (onPlay: () => void) => () => void;
+  listen: (onPlay: () => void) => () => void;
 }) {
   const levels = useLevels(sound);
   const lit = useRef<HTMLDivElement>(null);

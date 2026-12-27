@@ -1,8 +1,12 @@
 import { useSyncExternalStore } from "react";
 import type { Sound } from "@/lib/sound/engine";
 import { originals, type SoundId } from "@/lib/sound/sounds";
+import { prepare } from "@/lib/sound/struck/real";
 import { claim } from "../../../runtime/listen";
 import { play as playSound } from "../../../runtime/sounds";
+
+// Most of these are of something real.
+prepare();
 
 /** One sound of an example: one of the 44, with a few settings changed. */
 export interface Voice {

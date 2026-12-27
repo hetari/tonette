@@ -1,13 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/button";
 import { HistoryKeys } from "@/components/panel/history";
 import { IconArrowInbox, IconSettingsSliderHor } from "@/components/icons";
@@ -21,6 +15,7 @@ import {
   OneSound,
 } from "@/components/panel/panel-settings";
 import { TryNote } from "@/components/panel/try-note";
+import { isWide, useWide } from "@/components/panel/wide";
 import { downloadWav } from "@/lib/sound/download";
 import { exampleGroups } from "@/lib/site/examples";
 import type { SoundId } from "@/lib/sound/sounds";
@@ -37,18 +32,10 @@ import { pressed } from "../../../runtime/listen";
 import { usePlaying, useSelection } from "../../../toolbar/selection";
 import styles from "./panel.module.css";
 
-const WIDE = "(min-width: 56rem)";
-
-const subscribeWide = (onChange: () => void) => {
-  const query = window.matchMedia(WIDE);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
-
 /** The same as in page-sounds.tsx. */
 const PLAYS = { links: true, typing: true };
 
-const covers = () => !window.matchMedia(WIDE).matches;
+const covers = () => !isWide();
 
 /** What each example's own controls play, where that's not what they look like. */
 const EXAMPLES = new Map<string, readonly SoundId[]>(
@@ -85,11 +72,7 @@ export function Panel() {
     const settle = setTimeout(() => setSettled(true), 500);
     return () => clearTimeout(settle);
   }, []);
-  const wide = useSyncExternalStore(
-    subscribeWide,
-    () => window.matchMedia(WIDE).matches,
-    () => true,
-  );
+  const wide = useWide();
   const open = wide ? panelOpen : sheetOpen;
 
   const wasOpen = useRef(open);
@@ -104,7 +87,7 @@ export function Panel() {
     (open: boolean) => {
       setSettled(true);
       move();
-      if (window.matchMedia(WIDE).matches) setPanelOpen(open);
+      if (isWide()) setPanelOpen(open);
       else setSheetOpen(open);
     },
     [move],

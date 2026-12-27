@@ -113,6 +113,8 @@ Vue only says which file an element is from, and Save has to know which of sever
 
 `template.ts` reads a template with the `vue/compiler-sfc` that the app has itself, so none is in the package. Its places count from the start of the `.vue` file, so `code.ts` edits it like any other. With it, `vue.ts` knows where `<Sounds>` has its `changes`, and whether a component hands on what's written on it.
 
+The head of the panel, a setting's row and what's behind More are in `src/components/panel/head-parts.tsx` and `setting-parts.tsx`. They get values and say what changes, and know no store. `panel-head.tsx` and `panel-settings.tsx` give them the site's and the toolbar's, and `src/components/playground/panel.tsx` the playground's.
+
 The panel's list of presets is `src/components/panel/preset-row.tsx`, on the site and in the toolbar. Of those in the library it only has the names (`library-list.json`), and `src/lib/studio/panel-presets.ts` makes one into sounds that play from the library's address. It's told apart from an app's own preset by that address. On Save, `helper/bring.ts` puts the files and the lines for them in the app first, all of it or nothing, with what `helper/add.ts` does for the command. Then `arrived` in `toolbar/changes.ts` has the panel, and its undo, go by the app's own files.
 
 `helper/cli.ts` is `npx tonette add`, which puts [a preset from the library](using-the-sounds.md#a-preset-from-the-library) in an app. [Development](development.md#the-command) has more about it. What plays its files, `src/lib/sound/file-sound.ts` and what goes with it, is only loaded in an app that has a preset.
