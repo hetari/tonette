@@ -6,7 +6,13 @@ import { FIELD } from "@/components/examples/shared";
 import { IconArrowUndoUp, IconCheckmark2Medium } from "@/components/icons";
 import type { Design } from "@/lib/design";
 import { readDesign } from "@/lib/read-design";
-import { applyMatch, preview, undo, undoesMatch, useStudio } from "@/lib/store";
+import {
+  applyMatch,
+  preview,
+  undo,
+  undoesMatch,
+  useStudio,
+} from "@/lib/studio/store";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 

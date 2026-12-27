@@ -16,7 +16,7 @@ import { Swap } from "@/components/swap";
 import { SwitchTrack } from "@/components/switch";
 import type { Slider } from "@/lib/sound/controls";
 import { down, up } from "@/lib/sound/sounds";
-import { trigger } from "@/lib/store";
+import { trigger } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 import { useLater } from "./shared";
 

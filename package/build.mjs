@@ -175,7 +175,7 @@ const declarationsOf = (file) =>
   ts.transpileDeclaration(read(file), { compilerOptions: {} }).outputText;
 
 /** How an app says what's different, which the panel's words are for. */
-const [, changeTypes] = declarationsOf("src/lib/changes.ts")
+const [, changeTypes] = declarationsOf("src/lib/studio/changes.ts")
   .replaceAll("SoundId", "SoundName")
   .match(/(export type PresetName[^]*?)\/\*\* What an app gives/);
 

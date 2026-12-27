@@ -1,11 +1,11 @@
 import type { WholeChange } from "./changes";
-import type { Sound } from "./sound/engine";
-import { applyLinks, asItCame, change, type Family } from "./sound/family";
-import type { Sounds } from "./sound/match";
+import type { Sound } from "../sound/engine";
+import { applyLinks, asItCame, change, type Family } from "../sound/family";
+import type { Sounds } from "../sound/match";
 import type { Work } from "./saved";
-import { applyMix, flat, type Mix } from "./sound/set";
-import type { SoundId } from "./sound/sounds";
-import { setNamed } from "./sound/struck/sets";
+import { applyMix, flat, type Mix } from "../sound/set";
+import type { SoundId } from "../sound/sounds";
+import { setNamed } from "../sound/struck/sets";
 
 // Works out all the sounds from what an app's code says about them together.
 // People's apps depend on what comes out: the same words must always give the

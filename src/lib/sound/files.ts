@@ -1,4 +1,4 @@
-import type { Changes, Given, SoundChange } from "../changes";
+import type { Changes, Given, SoundChange } from "../studio/changes";
 import { isFile, learnFiles, type Clip, type Sound } from "./engine";
 import { asItComes } from "./file-sound";
 import { loadFile } from "./play-files";

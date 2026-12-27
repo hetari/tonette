@@ -1,5 +1,10 @@
-import type { Hover } from "@/lib/changes";
-import { changedOnly, nameInCode, type Part, type Parts } from "@/lib/parts";
+import type { Hover } from "@/lib/studio/changes";
+import {
+  changedOnly,
+  nameInCode,
+  type Part,
+  type Parts,
+} from "@/lib/studio/parts";
 import { allOf, partOf } from "./find";
 import { givenTo, hoversAs, hoverSaid } from "./listen";
 

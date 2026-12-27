@@ -5,7 +5,7 @@ import { buttonClass } from "@/components/button";
 import { IconArrowRotateClockwise } from "@/components/icons";
 import { Swap } from "@/components/swap";
 import { up } from "@/lib/sound/sounds";
-import { playAfter, trigger } from "@/lib/store";
+import { playAfter, trigger } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 import { Meter, useLater } from "./shared";
 

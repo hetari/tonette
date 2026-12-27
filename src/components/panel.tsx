@@ -24,7 +24,12 @@ import { TryNote } from "@/components/try-note";
 import { downloadWav } from "@/lib/sound/download";
 import { exampleGroups } from "@/lib/examples";
 import type { SoundId } from "@/lib/sound/sounds";
-import { current, onOpenEditor, setPressedPart, useStudio } from "@/lib/store";
+import {
+  current,
+  onOpenEditor,
+  setPressedPart,
+  useStudio,
+} from "@/lib/studio/store";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { partOf, setUsual, usualKind } from "../../toolbar/find";

@@ -44,7 +44,7 @@ import {
 import { IconSettingsSliderHor } from "@/components/icons";
 import { exampleGroups, type ExampleId } from "@/lib/examples";
 import { soundNames, type SoundId } from "@/lib/sound/sounds";
-import { openEditor, useStudio } from "@/lib/store";
+import { openEditor, useStudio } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 
 const DEMOS: Record<ExampleId, ComponentType> = {

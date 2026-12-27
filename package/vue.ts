@@ -13,7 +13,7 @@ import {
   type PropType,
   type WritableComputedRef,
 } from "vue";
-import type { Changes, FilePreset, Hover } from "@/lib/changes";
+import type { Changes, FilePreset, Hover } from "@/lib/studio/changes";
 import {
   getVolume,
   isMuted,

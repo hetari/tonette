@@ -8,7 +8,13 @@ import { designSound, easings, startingDesign } from "@/lib/design";
 import { animate, motion, motionCss } from "@/lib/sound/motion";
 import { setFrom } from "@/lib/sound/set";
 import { soundNames, type SoundId } from "@/lib/sound/sounds";
-import { current, playOther, preview, select, useStudio } from "@/lib/store";
+import {
+  current,
+  playOther,
+  preview,
+  select,
+  useStudio,
+} from "@/lib/studio/store";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 

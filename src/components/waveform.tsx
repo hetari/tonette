@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { length, type Sound } from "@/lib/sound/engine";
 import { peaks, render } from "@/lib/sound/render";
-import { onPreview } from "@/lib/store";
+import { onPreview } from "@/lib/studio/store";
 
 const BARS = 64;
 // How long the light takes to go once the sound has, in milliseconds.

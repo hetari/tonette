@@ -1,9 +1,9 @@
 import { madeFrom } from "./changes";
-import { isReal, type Sound } from "./sound/engine";
-import type { Sounds } from "./sound/match";
+import { isReal, type Sound } from "../sound/engine";
+import type { Sounds } from "../sound/match";
 import type { Place } from "./saving";
-import { applyEditsTo, withValues, type Edits } from "./sound/set";
-import { originals, soundIds, type SoundId } from "./sound/sounds";
+import { applyEditsTo, withValues, type Edits } from "../sound/set";
+import { originals, soundIds, type SoundId } from "../sound/sounds";
 
 // Parts of someone's app with a sound of their own, like its tiles. The
 // toolbar picks them. Each starts from one of the sounds and follows it, so it

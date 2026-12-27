@@ -5,7 +5,7 @@ import { buttonClass } from "@/components/button";
 import { Collapse } from "@/components/collapse";
 import { IconChevronDownMedium } from "@/components/icons";
 import { down } from "@/lib/sound/sounds";
-import { trigger } from "@/lib/store";
+import { trigger } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 import { ANY } from "../../../toolbar/listen";
 

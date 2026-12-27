@@ -6,7 +6,13 @@ import { IconPlay } from "@/components/icons";
 import { check, fixAll, pause, type Problem } from "@/lib/sound/check";
 import type { Sounds } from "@/lib/sound/match";
 import { soundIds, soundNames } from "@/lib/sound/sounds";
-import { applyFix, playAfter, trigger, undo, useStudio } from "@/lib/store";
+import {
+  applyFix,
+  playAfter,
+  trigger,
+  undo,
+  useStudio,
+} from "@/lib/studio/store";
 import { useLater } from "@/components/examples/shared";
 
 const FEW = 6;

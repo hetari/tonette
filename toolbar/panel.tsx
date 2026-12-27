@@ -17,7 +17,11 @@ import { AllSounds, Group, Setting } from "@/components/panel-settings";
 import { SwitchTrack } from "@/components/switch";
 import shellStyles from "@/components/panel.module.css";
 import { controls, groups, type Control } from "@/lib/sound/controls";
-import { hoverFrom, type Given, type Hover as Hovering } from "@/lib/changes";
+import {
+  hoverFrom,
+  type Given,
+  type Hover as Hovering,
+} from "@/lib/studio/changes";
 import { isReal, type Sound } from "@/lib/sound/engine";
 import {
   changedOnly,
@@ -25,9 +29,9 @@ import {
   nameInCode,
   plain,
   type Part,
-} from "@/lib/parts";
+} from "@/lib/studio/parts";
 import { withPreset } from "@/lib/sound/files";
-import { same } from "@/lib/saved";
+import { same } from "@/lib/studio/saved";
 import { packageName, homeUrl } from "@/lib/site";
 import { originals, type SoundId } from "@/lib/sound/sounds";
 import {
@@ -45,7 +49,7 @@ import {
   turnHover,
   useStudio,
   read,
-} from "@/lib/store";
+} from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 import { useDrag } from "./drag";
 import {

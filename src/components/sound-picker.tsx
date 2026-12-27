@@ -5,7 +5,7 @@ import { IconChevronDownMedium } from "@/components/icons";
 import { SoundMenu } from "@/components/sound-menu";
 import { soundGroups } from "@/lib/examples";
 import { soundNames, type SoundId } from "@/lib/sound/sounds";
-import { useStudio } from "@/lib/store";
+import { useStudio } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 
 /** A sound, all of them, or a part of an app that has one of its own. */

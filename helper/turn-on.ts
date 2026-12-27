@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 import type * as Tree from "@babel/types";
-import type { FilePreset } from "@/lib/changes";
+import type { FilePreset } from "@/lib/studio/changes";
 import { packageName, site } from "@/lib/site";
 import {
   indentAt,

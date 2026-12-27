@@ -3,7 +3,7 @@
 import { useEffect, useState, type RefObject } from "react";
 import { buttonClass } from "@/components/button";
 import { IconArrowUndoUp } from "@/components/icons";
-import { preview, redo, undo, useStudio } from "@/lib/store";
+import { preview, redo, undo, useStudio } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 
 const DIRECTIONS = {

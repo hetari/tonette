@@ -11,18 +11,18 @@ const { outputFiles } = await build({
       export { allChanges, withPreset } from "@/lib/sound/files";
       export { asItComes } from "@/lib/sound/file-sound";
       export { shape, fadeFor } from "@/lib/sound/shape-file";
-      export { complete, withChanges } from "@/lib/changes";
-      export { whole } from "@/lib/whole";
+      export { complete, withChanges } from "@/lib/studio/changes";
+      export { whole } from "@/lib/studio/whole";
       export { originals, soundIds, down, up } from "@/lib/sound/sounds";
       export { applyOwn } from "@/lib/sound/family";
       export { applyMix, flat } from "@/lib/sound/set";
       export { setNamed } from "@/lib/sound/struck/sets";
       export { arrived, inPanel, newsFor, ownOf, withNews, withPicked } from "./toolbar/changes";
-      export { fromLibrary, kinds, pickedIn, follow } from "@/lib/panel-presets";
-      export { movedTo } from "@/lib/saving";
+      export { fromLibrary, kinds, pickedIn, follow } from "@/lib/studio/panel-presets";
+      export { movedTo } from "@/lib/studio/saving";
       export { shownFor, controls } from "@/lib/sound/controls";
       export { applyLinks } from "@/lib/sound/family";
-      export { partSound } from "@/lib/parts";
+      export { partSound } from "@/lib/studio/parts";
       export { schedule, length } from "@/lib/sound/engine";
     `,
     resolveDir: ".",

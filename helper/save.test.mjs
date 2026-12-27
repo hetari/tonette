@@ -31,7 +31,7 @@ symlinkSync(
 );
 await build({
   absWorkingDir: repo,
-  entryPoints: ["helper/save.ts", "src/lib/saving.ts"],
+  entryPoints: ["helper/save.ts", "src/lib/studio/saving.ts"],
   entryNames: "[name]",
   outdir: work,
   outExtension: { ".js": ".mjs" },

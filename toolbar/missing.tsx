@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/button";
 import { Collapse } from "@/components/collapse";
 import { Swap } from "@/components/swap";
-import { nameFor, type Part, type Parts, type Where } from "@/lib/parts";
+import { nameFor, type Part, type Parts, type Where } from "@/lib/studio/parts";
 import { soundNames, type SoundId } from "@/lib/sound/sounds";
-import { partsBefore } from "@/lib/store";
+import { partsBefore } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 import { copy } from "./copy";
 import {

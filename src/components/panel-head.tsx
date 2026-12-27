@@ -11,8 +11,8 @@ import {
 import { SoundPicker } from "@/components/sound-picker";
 import { Waveform } from "@/components/waveform";
 import { length } from "@/lib/sound/engine";
-import { same } from "@/lib/saved";
-import { plain } from "@/lib/parts";
+import { same } from "@/lib/studio/saved";
+import { plain } from "@/lib/studio/parts";
 import { soundNames, type SoundId } from "@/lib/sound/sounds";
 import {
   current,
@@ -23,7 +23,7 @@ import {
   select,
   starting,
   useStudio,
-} from "@/lib/store";
+} from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 import styles from "./panel.module.css";
 

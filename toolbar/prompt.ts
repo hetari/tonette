@@ -3,7 +3,7 @@ import {
   type Changes,
   type SoundChange,
   type WholeChange,
-} from "@/lib/changes";
+} from "@/lib/studio/changes";
 import type { Sound } from "@/lib/sound/engine";
 import {
   changedOnly,
@@ -14,9 +14,9 @@ import {
   partSound,
   type Part,
   type Parts,
-} from "@/lib/parts";
-import { same } from "@/lib/saved";
-import { movedTo } from "@/lib/saving";
+} from "@/lib/studio/parts";
+import { same } from "@/lib/studio/saved";
+import { movedTo } from "@/lib/studio/saving";
 import { packageName } from "@/lib/site";
 import { soundIds, soundNames, type SoundId } from "@/lib/sound/sounds";
 import { newsFor, withPicked, type Panel, type Saving } from "./changes";

@@ -12,7 +12,7 @@ import {
 } from "@/components/icons";
 import { Swap } from "@/components/swap";
 import { down, up } from "@/lib/sound/sounds";
-import { trigger } from "@/lib/store";
+import { trigger } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 import { FIELD, useLater } from "./shared";
 

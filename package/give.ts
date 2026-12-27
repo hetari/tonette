@@ -1,4 +1,4 @@
-import { complete, withChanges, type Given } from "@/lib/changes";
+import { complete, withChanges, type Given } from "@/lib/studio/changes";
 import type { Sounds as Set } from "@/lib/sound/match";
 import { originals } from "@/lib/sound/sounds";
 import { setSounds, waitFor, type SoundSet } from "../toolbar/sounds";

@@ -8,7 +8,7 @@ const sound = (settings: Partial<Sound>): Sound => ({
 
 /**
  * The sounds the page's examples play, one for each job an interface has.
- * Each is a starting point: the panel edits a copy (src/lib/store.ts). Some
+ * Each is a starting point: the panel edits a copy (src/lib/studio/store.ts). Some
  * have a click or cutoff they don't use yet, for when a change to another
  * sound turns theirs on (src/lib/sound/match.ts).
  */

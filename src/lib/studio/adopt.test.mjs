@@ -7,7 +7,7 @@ import { build } from "esbuild";
 
 const { outputFiles } = await build({
   stdin: {
-    contents: `export * from "@/lib/store"; export { nameInCode } from "@/lib/parts";`,
+    contents: `export * from "@/lib/studio/store"; export { nameInCode } from "@/lib/studio/parts";`,
     resolveDir: ".",
   },
   bundle: true,

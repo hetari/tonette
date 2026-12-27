@@ -1,13 +1,13 @@
 import { existsSync, realpathSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import type { Hover } from "@/lib/changes";
+import type { Hover } from "@/lib/studio/changes";
 import {
   savedChanges,
   type Mark,
   type Reason,
   type SaveAnswer,
   type SaveRequest,
-} from "@/lib/saving";
+} from "@/lib/studio/saving";
 import { site } from "@/lib/site";
 import {
   Broken,

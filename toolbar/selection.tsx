@@ -19,7 +19,7 @@ import {
   plain,
   type Part,
   type Parts,
-} from "@/lib/parts";
+} from "@/lib/studio/parts";
 import { soundNames, type SoundId } from "@/lib/sound/sounds";
 import {
   hearFirst,
@@ -35,7 +35,7 @@ import {
   turnHoverOf,
   turnHoverOn,
   useStudio,
-} from "@/lib/store";
+} from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 import {
   allOf,

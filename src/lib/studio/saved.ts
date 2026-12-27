@@ -1,12 +1,12 @@
-import { startingDesign, designSound, type Design } from "./design";
-import { defaults, type Sound } from "./sound/engine";
-import { asItCame, type Detached, type Family } from "./sound/family";
+import { startingDesign, designSound, type Design } from "../design";
+import { defaults, type Sound } from "../sound/engine";
+import { asItCame, type Detached, type Family } from "../sound/family";
 import {
   applyMoves,
   inCharacter,
   type Moves,
   type Sounds,
-} from "./sound/match";
+} from "../sound/match";
 import type { Parts } from "./parts";
 import {
   applyEdits,
@@ -16,9 +16,9 @@ import {
   withValues,
   type Mix,
   type SoundEdits,
-} from "./sound/set";
-import { drafts, originals, soundIds, type SoundId } from "./sound/sounds";
-import { tune } from "./sound/tune";
+} from "../sound/set";
+import { drafts, originals, soundIds, type SoundId } from "../sound/sounds";
+import { tune } from "../sound/tune";
 
 // What the browser keeps, and how to read it back.
 

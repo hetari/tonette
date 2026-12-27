@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { exampleGroups } from "@/lib/examples";
-import { isPicked, onChange, read } from "@/lib/store";
+import { isPicked, onChange, read } from "@/lib/studio/store";
 import { track } from "@/lib/track";
 
 const EXAMPLES = new Set<string>(

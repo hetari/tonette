@@ -1,4 +1,4 @@
-import type { Changes, FilePreset } from "@/lib/changes";
+import type { Changes, FilePreset } from "@/lib/studio/changes";
 import { listen, type Options } from "../toolbar/listen";
 import type { mount as Mount } from "../toolbar/panel";
 import type { SoundSet } from "../toolbar/sounds";

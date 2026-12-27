@@ -1,4 +1,4 @@
-import type { FilePreset } from "@/lib/changes";
+import type { FilePreset } from "@/lib/studio/changes";
 import { homeUrl } from "@/lib/site";
 
 // Fetches a preset from the library on the website: which sounds it has, and

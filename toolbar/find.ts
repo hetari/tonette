@@ -4,7 +4,7 @@ import {
   type Part,
   type Parts,
   type Where,
-} from "@/lib/parts";
+} from "@/lib/studio/parts";
 import { soundGroups } from "@/lib/examples";
 import { soundIds, soundNames, type SoundId } from "@/lib/sound/sounds";
 import {
@@ -19,7 +19,7 @@ import {
   type Kind,
   type Options,
 } from "./listen";
-import { AT, AT_KEY, readMark, ROOT_KEY } from "@/lib/saving";
+import { AT, AT_KEY, readMark, ROOT_KEY } from "@/lib/studio/saving";
 import type { ComponentInternalInstance, VNode } from "vue";
 import type { Heard } from "./heard";
 import { NONE } from "./sounds";

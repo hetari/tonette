@@ -7,7 +7,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import type { FilePreset } from "@/lib/changes";
+import type { FilePreset } from "@/lib/studio/changes";
 import { packageName, packageVersion } from "@/lib/site";
 import { Unclear, type Notes } from "./code";
 import { Project, type Aliases } from "./find";

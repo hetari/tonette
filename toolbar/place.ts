@@ -1,4 +1,4 @@
-import type { Where } from "@/lib/parts";
+import type { Where } from "@/lib/studio/parts";
 import { everything, originOf, steady, type Spot } from "./find";
 import { provenAt } from "./source";
 

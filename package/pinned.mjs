@@ -157,7 +157,7 @@ export async function check(root) {
   const { outputFiles } = await build({
     absWorkingDir: root,
     stdin: {
-      contents: `export { whole } from "@/lib/whole";
+      contents: `export { whole } from "@/lib/studio/whole";
 export { controls } from "@/lib/sound/controls";
 export { defaults } from "@/lib/sound/engine";
 export { originals, presets } from "@/lib/sound/sounds";`,

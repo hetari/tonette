@@ -20,7 +20,7 @@ import {
   isPicked,
   toggleLink,
   useStudio,
-} from "@/lib/store";
+} from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 
 export function Group({

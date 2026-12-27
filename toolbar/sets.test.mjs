@@ -11,15 +11,15 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { outputFiles } = await build({
   absWorkingDir: root,
   stdin: {
-    contents: `export { whole } from "@/lib/whole";
-export { complete, withChanges } from "@/lib/changes";
+    contents: `export { whole } from "@/lib/studio/whole";
+export { complete, withChanges } from "@/lib/studio/changes";
 export { defaults, length, schedule } from "@/lib/sound/engine";
-export { pack, same, unpack } from "@/lib/saved";
+export { pack, same, unpack } from "@/lib/studio/saved";
 export { groups } from "@/lib/sound/controls";
 export { applyLinks } from "@/lib/sound/family";
 export { applyMix } from "@/lib/sound/set";
 export { applyOwn } from "@/lib/sound/family";
-export { partSound } from "@/lib/parts";
+export { partSound } from "@/lib/studio/parts";
 export { originals, soundIds } from "@/lib/sound/sounds";
 export { loudnessOf } from "@/lib/sound/struck/model";
 export { prepare } from "@/lib/sound/struck/real";

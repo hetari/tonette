@@ -1,4 +1,4 @@
-import type { Hover } from "@/lib/changes";
+import type { Hover } from "@/lib/studio/changes";
 import { down, up, type SoundId } from "@/lib/sound/sounds";
 import {
   getReady,
