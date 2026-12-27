@@ -1,7 +1,7 @@
 "use client";
 
 import { CopyButton } from "@/components/copy-button";
-import type { Sound } from "@/lib/engine";
+import type { Sound } from "@/lib/sound/engine";
 import {
   differs,
   shownIn,

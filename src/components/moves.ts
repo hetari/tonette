@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import { animate } from "@/lib/motion";
+import { animate } from "@/lib/sound/motion";
 import { onPreview } from "@/lib/store";
 
 /** Moves an element with the panel's sound each time it plays. */

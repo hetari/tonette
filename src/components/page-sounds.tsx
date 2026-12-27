@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { play } from "@/lib/engine";
+import { play } from "@/lib/sound/engine";
 import { playWith, useStudio } from "@/lib/store";
 import { claim, listen } from "../../toolbar/listen";
 import { isMuted, setSounds } from "../../toolbar/sounds";

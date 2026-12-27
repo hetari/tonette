@@ -10,7 +10,7 @@ const sound = (settings: Partial<Sound>): Sound => ({
  * The sounds the page's examples play, one for each job an interface has.
  * Each is a starting point: the panel edits a copy (src/lib/store.ts). Some
  * have a click or cutoff they don't use yet, for when a change to another
- * sound turns theirs on (src/lib/match.ts).
+ * sound turns theirs on (src/lib/sound/match.ts).
  */
 export const drafts = {
   tap: sound({
@@ -641,7 +641,7 @@ export const soundNames: Record<SoundId, string> = {
   disconnect: "Disconnect",
 };
 
-/** Characters for the whole set. Each is how Tap sounds in it (src/lib/match.ts). */
+/** Characters for the whole set. Each is how Tap sounds in it (src/lib/sound/match.ts). */
 export const presets: {
   name: string;
   sound: Sound;

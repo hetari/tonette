@@ -14,7 +14,7 @@ import {
   type SetId,
 } from "@/lib/library/library";
 import { prepareSome } from "@/lib/library/library-player";
-import { PATIENT, playAlone } from "@/lib/play-files";
+import { PATIENT, playAlone } from "@/lib/sound/play-files";
 import { track } from "@/lib/track";
 import { useTakes } from "@/lib/library/use-takes";
 import { whenNear } from "@/lib/when-near";

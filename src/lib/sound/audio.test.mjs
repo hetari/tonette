@@ -6,7 +6,7 @@ import { build } from "esbuild";
 // happens to the sounds asked for until then.
 
 const { outputFiles } = await build({
-  entryPoints: ["src/lib/engine.ts"],
+  entryPoints: ["src/lib/sound/engine.ts"],
   bundle: true,
   write: false,
   format: "esm",

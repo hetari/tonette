@@ -5,15 +5,15 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
-const src = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const src = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const { outputFiles } = await build({
   absWorkingDir: src,
   stdin: {
-    contents: `export { perform, touchesFor } from "@/lib/struck/jobs";
-export { materials } from "@/lib/struck/objects";
-export { analyse, distance } from "@/lib/check";
-export { levelOf, QUIET, SHARP_UNDER } from "@/lib/limits";
-export { soundIds } from "@/lib/sounds";`,
+    contents: `export { perform, touchesFor } from "@/lib/sound/struck/jobs";
+export { materials } from "@/lib/sound/struck/objects";
+export { analyse, distance } from "@/lib/sound/check";
+export { levelOf, QUIET, SHARP_UNDER } from "@/lib/sound/limits";
+export { soundIds } from "@/lib/sound/sounds";`,
     resolveDir: src,
   },
   bundle: true,

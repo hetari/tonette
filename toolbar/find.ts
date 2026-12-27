@@ -6,7 +6,7 @@ import {
   type Where,
 } from "@/lib/parts";
 import { soundGroups } from "@/lib/examples";
-import { soundIds, soundNames, type SoundId } from "@/lib/sounds";
+import { soundIds, soundNames, type SoundId } from "@/lib/sound/sounds";
 import {
   ANY,
   FIELD,

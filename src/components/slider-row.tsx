@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { snap, toPosition, toValue, type Slider } from "@/lib/controls";
+import { snap, toPosition, toValue, type Slider } from "@/lib/sound/controls";
 import { cn } from "@/lib/utils";
 
 // How far the pointer moves before it's a drag. A finger might be scrolling,

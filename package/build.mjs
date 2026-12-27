@@ -37,7 +37,7 @@ const { packageName, packageVersion, homeUrl } = await (async () => {
   }).outputText;
   return import(`data:text/javascript,${encodeURIComponent(js)}`);
 })();
-const sources = read("src/lib/sounds.ts");
+const sources = read("src/lib/sound/sounds.ts");
 const [, listed] = sources.match(
   /soundNames: Record<SoundId, string> = \{([^}]*)\}/,
 );
@@ -179,7 +179,7 @@ const [, changeTypes] = declarationsOf("src/lib/changes.ts")
   .replaceAll("SoundId", "SoundName")
   .match(/(export type PresetName[^]*?)\/\*\* What an app gives/);
 
-const vanillaTypes = `${declarationsOf("src/lib/engine.ts")
+const vanillaTypes = `${declarationsOf("src/lib/sound/engine.ts")
   .match(/export interface (Sound|PlayOptions) \{[^]*?\n\}/g)
   .join("\n\n")
   .replace("export interface PlayOptions", "interface EngineOptions")}
@@ -270,7 +270,7 @@ export declare function soundSettings(
   options?: { labels?: SettingsLabels },
 ): () => void;
 
-${declarationsOf("src/lib/motion.ts")
+${declarationsOf("src/lib/sound/motion.ts")
   .replace(/^import .*\n/m, "")
   .trim()}
 

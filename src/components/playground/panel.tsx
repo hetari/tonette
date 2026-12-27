@@ -26,8 +26,8 @@ import styles from "@/components/panel.module.css";
 import { Segmented } from "@/components/segmented";
 import { SliderRow } from "@/components/slider-row";
 import { Waveform } from "@/components/waveform";
-import { controls, groups, type Control } from "@/lib/controls";
-import { length, type Sound } from "@/lib/engine";
+import { controls, groups, type Control } from "@/lib/sound/controls";
+import { length, type Sound } from "@/lib/sound/engine";
 import {
   edit,
   exampleOf,

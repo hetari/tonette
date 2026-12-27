@@ -1,10 +1,10 @@
 import { complete, type FilePreset, type Given } from "./changes";
-import { isFile } from "./engine";
-import { askAbout, withPreset } from "./files";
+import { isFile } from "./sound/engine";
+import { askAbout, withPreset } from "./sound/files";
 import listed from "./library/library-list.json";
-import type { Sounds } from "./match";
+import type { Sounds } from "./sound/match";
 import type { Part, Parts } from "./parts";
-import { originals, soundIds } from "./sounds";
+import { originals, soundIds } from "./sound/sounds";
 
 // The library's presets in the panel. All it has of them is this list: their
 // files stay where the library is, and one is only asked for once someone

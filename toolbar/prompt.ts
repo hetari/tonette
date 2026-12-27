@@ -4,7 +4,7 @@ import {
   type SoundChange,
   type WholeChange,
 } from "@/lib/changes";
-import type { Sound } from "@/lib/engine";
+import type { Sound } from "@/lib/sound/engine";
 import {
   changedOnly,
   hasOwn,
@@ -18,7 +18,7 @@ import {
 import { same } from "@/lib/saved";
 import { movedTo } from "@/lib/saving";
 import { packageName } from "@/lib/site";
-import { soundIds, soundNames, type SoundId } from "@/lib/sounds";
+import { soundIds, soundNames, type SoundId } from "@/lib/sound/sounds";
 import { newsFor, withPicked, type Panel, type Saving } from "./changes";
 import { allOf, partOf } from "./find";
 import { declared } from "./heard";

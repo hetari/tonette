@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Given } from "@/lib/changes";
 import { changedOnly, type Parts } from "@/lib/parts";
 import { same } from "@/lib/saved";
-import { soundIds, type SoundId } from "@/lib/sounds";
+import { soundIds, type SoundId } from "@/lib/sound/sounds";
 import { starting, useStudio } from "@/lib/store";
 import { allOf, everything, shown, usualOf } from "./find";
 import { declared } from "./heard";

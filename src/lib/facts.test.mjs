@@ -7,7 +7,7 @@ const { outputFiles } = await build({
   stdin: {
     contents: `
       export { GET } from "@/app/llms.txt/route";
-      export { controls } from "@/lib/controls";
+      export { controls } from "@/lib/sound/controls";
       export { exampleGroups } from "@/lib/examples";
       export { soundTotal } from "@/lib/facts";
       export { moments, sets, things } from "@/lib/library/library";

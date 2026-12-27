@@ -12,7 +12,7 @@ import {
   IconCheckmark2Medium,
   IconChevronDownMedium,
 } from "@/components/icons";
-import type { ChoiceControl } from "@/lib/controls";
+import type { ChoiceControl } from "@/lib/sound/controls";
 import { cn } from "@/lib/utils";
 
 /**

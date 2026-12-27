@@ -1,5 +1,5 @@
 import { audio } from "./engine";
-import { isMuted } from "../../toolbar/sounds";
+import { isMuted } from "../../../toolbar/sounds";
 
 // Plays files, through the same audio as the rest of the site, so the mute
 // button and the care for iPhones hold for them too.

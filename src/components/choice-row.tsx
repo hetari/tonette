@@ -1,7 +1,7 @@
 "use client";
 
 import { Segmented } from "@/components/segmented";
-import type { ChoiceControl } from "@/lib/controls";
+import type { ChoiceControl } from "@/lib/sound/controls";
 
 /** A setting with a few named options, the same size as a slider's row. */
 export function ChoiceRow({

@@ -158,9 +158,9 @@ export async function check(root) {
     absWorkingDir: root,
     stdin: {
       contents: `export { whole } from "@/lib/whole";
-export { controls } from "@/lib/controls";
-export { defaults } from "@/lib/engine";
-export { originals, presets } from "@/lib/sounds";`,
+export { controls } from "@/lib/sound/controls";
+export { defaults } from "@/lib/sound/engine";
+export { originals, presets } from "@/lib/sound/sounds";`,
       resolveDir: join(root, "src"),
     },
     bundle: true,

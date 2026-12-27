@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { IconChevronDownMedium } from "@/components/icons";
 import { SoundMenu } from "@/components/sound-menu";
 import type { Given } from "@/lib/changes";
-import { fetched } from "@/lib/files";
-import type { Sounds } from "@/lib/match";
+import { fetched } from "@/lib/sound/files";
+import type { Sounds } from "@/lib/sound/match";
 import { follow, fromLibrary, kinds, pickedIn } from "@/lib/panel-presets";
 import { same } from "@/lib/saved";
-import { originals } from "@/lib/sounds";
+import { originals } from "@/lib/sound/sounds";
 import { applyPreset, hearFirst, ownFiles, read, useStudio } from "@/lib/store";
-import { setNamed, setNames } from "@/lib/struck/sets";
+import { setNamed, setNames } from "@/lib/sound/struck/sets";
 import { cn } from "@/lib/utils";
 
 /** Pointed at for this long, in milliseconds, and not on the way to another. */

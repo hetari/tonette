@@ -1,6 +1,6 @@
 import { isMuted, play } from "../../toolbar/sounds";
-import { isAwake, rouse, type Sound } from "./engine";
-import { originals } from "./sounds";
+import { isAwake, rouse, type Sound } from "./sound/engine";
+import { originals } from "./sound/sounds";
 
 /** From the first of December until Twelfth Night, wherever someone is. */
 export function isChristmas(now: Date) {

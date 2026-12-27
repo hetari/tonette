@@ -7,23 +7,23 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { outputFiles } = await build({
   absWorkingDir: root,
   stdin: {
     contents: `export { whole } from "@/lib/whole";
 export { complete, withChanges } from "@/lib/changes";
-export { defaults, length, schedule } from "@/lib/engine";
+export { defaults, length, schedule } from "@/lib/sound/engine";
 export { pack, same, unpack } from "@/lib/saved";
-export { groups } from "@/lib/controls";
-export { applyLinks } from "@/lib/family";
-export { applyMix } from "@/lib/set";
-export { applyOwn } from "@/lib/family";
+export { groups } from "@/lib/sound/controls";
+export { applyLinks } from "@/lib/sound/family";
+export { applyMix } from "@/lib/sound/set";
+export { applyOwn } from "@/lib/sound/family";
 export { partSound } from "@/lib/parts";
-export { originals, soundIds } from "@/lib/sounds";
-export { loudnessOf } from "@/lib/struck/model";
-export { prepare } from "@/lib/struck/real";
-export { comesAs, setNamed } from "@/lib/struck/sets";
+export { originals, soundIds } from "@/lib/sound/sounds";
+export { loudnessOf } from "@/lib/sound/struck/model";
+export { prepare } from "@/lib/sound/struck/real";
+export { comesAs, setNamed } from "@/lib/sound/struck/sets";
 export { inPanel, newsFor, withNews } from "./toolbar/changes";`,
     resolveDir: root,
   },
@@ -130,7 +130,7 @@ for (const [name, count] of Object.entries(SETS))
 
 // An app keeps its sounds, so once a set is out it can't change. `PIN=1 pnpm
 // test` writes down a new one: never do that to make this pass.
-const PINNED = new URL("pinned.json", import.meta.url);
+const PINNED = new URL("../src/lib/sound/struck/pinned.json", import.meta.url);
 test("they sound as they always have", () => {
   const now = {};
   for (const name of Object.keys(SETS))

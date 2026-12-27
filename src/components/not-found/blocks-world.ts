@@ -24,8 +24,8 @@ import { paint } from "@/components/playground/colours";
 import type { Start, World } from "@/components/playground/in-3d";
 import { isStill } from "@/components/playground/loop";
 import { studio } from "@/components/playground/studio";
-import type { Sound } from "@/lib/engine";
-import { originals } from "@/lib/sounds";
+import type { Sound } from "@/lib/sound/engine";
+import { originals } from "@/lib/sound/sounds";
 import { play } from "../../../toolbar/sounds";
 
 const blocks = [

@@ -27,8 +27,8 @@ export interface SliderControl extends Shared {
   /** Even steps by ear rather than by number, for pitches and long times. */
   log?: boolean;
   /**
-   * How sounds move together in it (src/lib/match.ts), and how one that
-   * differs from the set follows it (src/lib/set.ts). Without one, each covers
+   * How sounds move together in it (src/lib/sound/match.ts), and how one that
+   * differs from the set follows it (src/lib/sound/set.ts). Without one, each covers
    * the same share of the way to the slider's end.
    *
    * - shift: all slide the same distance, so pitches keep their intervals

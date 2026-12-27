@@ -17,10 +17,10 @@ import {
   IconVolumeFull,
 } from "@/components/icons";
 import { Bars, useLevels } from "@/components/waveform";
-import { controls, snap, toPosition, toValue } from "@/lib/controls";
-import type { SliderControl } from "@/lib/controls";
-import { length } from "@/lib/engine";
-import { originals, soundNames } from "@/lib/sounds";
+import { controls, snap, toPosition, toValue } from "@/lib/sound/controls";
+import type { SliderControl } from "@/lib/sound/controls";
+import { length } from "@/lib/sound/engine";
+import { originals, soundNames } from "@/lib/sound/sounds";
 import { cn } from "@/lib/utils";
 
 const slider = (key: "pitch" | "decay" | "notes") =>

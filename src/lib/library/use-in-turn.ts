@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { wake } from "../engine";
+import { wake } from "../sound/engine";
 import { fileOf, sets, type SetId } from "./library";
-import { alone, loadFile, playAlone } from "../play-files";
+import { alone, loadFile, playAlone } from "../sound/play-files";
 
 /** The quiet between two of them, in milliseconds. */
 const GAP = 350;

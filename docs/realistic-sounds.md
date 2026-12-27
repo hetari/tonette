@@ -2,7 +2,7 @@
 
 [Tonette](../README.md) / Realistic sounds
 
-How to make a sound that seems to come from a real thing, step by step, and the research behind each step. The code is in `src/lib/struck`, and the preset Keys is made with it.
+How to make a sound that seems to come from a real thing, step by step, and the research behind each step. The code is in `src/lib/sound/struck`, and the preset Keys is made with it.
 
 - [The steps](#the-steps)
 - [The model](#the-model)

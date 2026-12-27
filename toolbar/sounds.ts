@@ -7,9 +7,9 @@ import {
   wake,
   type PlayOptions as EngineOptions,
   type Sound,
-} from "@/lib/engine";
-import { animate } from "@/lib/motion";
-import { originals, type SoundId } from "@/lib/sounds";
+} from "@/lib/sound/engine";
+import { animate } from "@/lib/sound/motion";
+import { originals, type SoundId } from "@/lib/sound/sounds";
 
 // What plays in someone's app. The panel hears about it from here, so that
 // nothing of the panel is needed when it isn't there.
@@ -30,9 +30,9 @@ function getReal(some: (Partial<Sound> | undefined)[]) {
   const real = some.filter((sound) => sound && isReal(sound));
   const files = real.filter((sound) => isFile(sound!));
   if (files.length)
-    void import("@/lib/files").then(({ prepare }) => prepare(files));
+    void import("@/lib/sound/files").then(({ prepare }) => prepare(files));
   if (real.length > files.length)
-    void import("@/lib/struck/real").then(({ prepare }) =>
+    void import("@/lib/sound/struck/real").then(({ prepare }) =>
       prepare(real.filter((sound) => !isFile(sound!))),
     );
 }

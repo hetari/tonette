@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/button";
 import { IconArrowRotateClockwise } from "@/components/icons";
 import { Swap } from "@/components/swap";
-import { up } from "@/lib/sounds";
+import { up } from "@/lib/sound/sounds";
 import { playAfter, trigger } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Meter, useLater } from "./shared";

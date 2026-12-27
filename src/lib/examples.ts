@@ -1,4 +1,4 @@
-import type { SoundId } from "./sounds";
+import type { SoundId } from "./sound/sounds";
 
 /** The live examples, in page order: their words and the sounds they play. */
 export const exampleGroups = [

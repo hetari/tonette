@@ -15,11 +15,11 @@ const root = resolve(here, "../..");
 const withFiles = {
   name: "with-files",
   setup({ onLoad, onResolve }) {
-    onResolve({ filter: /(^@\/lib|^\.|toolbar)\/sounds$/ }, () => ({
+    onResolve({ filter: /(^@\/lib\/sound|^\.|toolbar)\/sounds$/ }, () => ({
       path: resolve(here, "sounds.ts"),
     }));
     // Only its care for browsers is needed, and none of what makes sounds.
-    onLoad({ filter: /src\/lib\/engine\.ts$/ }, ({ path }) => ({
+    onLoad({ filter: /src\/lib\/sound\/engine\.ts$/ }, ({ path }) => ({
       loader: "ts",
       contents: readFileSync(path, "utf8").replaceAll(
         /^(const \w+ = )(\w+\()/gm,

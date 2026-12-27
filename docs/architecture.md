@@ -42,7 +42,7 @@ Tonette is a site and an npm package. The sounds are edited and played in the br
 
 ## The engine
 
-`src/lib/engine.ts` is the synthesizer, and `src/lib/motion.ts` makes the movement. The site and the package both use them as they are.
+`src/lib/sound/engine.ts` is the synthesizer, and `src/lib/sound/motion.ts` makes the movement. The site and the package both use them as they are.
 
 Every function they export needs its return type written out, as the package's types are made from them.
 
@@ -113,7 +113,7 @@ Vue only says which file an element is from, and Save has to know which of sever
 
 The panel's list of presets is `src/components/preset-row.tsx`, on the site and in the toolbar. Of those in the library it only has the names (`library-list.json`), and `src/lib/panel-presets.ts` makes one into sounds that play from the library's address. It's told apart from an app's own preset by that address. On Save, `helper/bring.ts` puts the files and the lines for them in the app first, all of it or nothing, with what `helper/add.ts` does for the command. Then `arrived` in `toolbar/changes.ts` has the panel, and its undo, go by the app's own files.
 
-`helper/cli.ts` is `npx tonette add`, which puts [a preset from the library](using-the-sounds.md#a-preset-from-the-library) in an app. [Development](development.md#the-command) has more about it. What plays its files, `src/lib/file-sound.ts` and what goes with it, is only loaded in an app that has a preset.
+`helper/cli.ts` is `npx tonette add`, which puts [a preset from the library](using-the-sounds.md#a-preset-from-the-library) in an app. [Development](development.md#the-command) has more about it. What plays its files, `src/lib/sound/file-sound.ts` and what goes with it, is only loaded in an app that has a preset.
 
 `package/settings.ts` is the switch and the volume slider that apps can show the people who use them. `<SoundSettings />`, for React and for Vue, and `soundSettings` are all made from it.
 

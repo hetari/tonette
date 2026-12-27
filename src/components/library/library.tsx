@@ -37,7 +37,7 @@ import {
   prepareChoosing,
   prepareSome,
 } from "@/lib/library/library-player";
-import { playAlone } from "@/lib/play-files";
+import { playAlone } from "@/lib/sound/play-files";
 import { track } from "@/lib/track";
 import { useInTurn } from "@/lib/library/use-in-turn";
 import { useWake } from "@/lib/library/use-wake";

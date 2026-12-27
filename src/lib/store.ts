@@ -6,10 +6,10 @@ import {
   play as playSound,
   type PlayOptions,
   type Sound,
-} from "./engine";
-import { prepare } from "./struck/real";
-import type { Sounds } from "./match";
-import { controls } from "./controls";
+} from "./sound/engine";
+import { prepare } from "./sound/struck/real";
+import type { Sounds } from "./sound/match";
+import { controls } from "./sound/controls";
 import { designSound, startingDesign } from "./design";
 import {
   applyLinks,
@@ -23,7 +23,7 @@ import {
   settle,
   type Family,
   type Links,
-} from "./family";
+} from "./sound/family";
 import { hoverFrom } from "./changes";
 import {
   hasOwn,
@@ -44,8 +44,8 @@ import {
   setFrom,
   withValues,
   type Mix,
-} from "./set";
-import { originals, soundIds, soundNames, type SoundId } from "./sounds";
+} from "./sound/set";
+import { originals, soundIds, soundNames, type SoundId } from "./sound/sounds";
 
 /** The work on the other side of one change. */
 interface Step extends Work {

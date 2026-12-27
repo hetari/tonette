@@ -6,7 +6,7 @@ import { Wave } from "@/components/library/wave";
 import { SoundPills } from "@/components/library/sound-pills";
 import { fileOf, sets } from "@/lib/library/library";
 import { prepareSome } from "@/lib/library/library-player";
-import { PATIENT, playAlone } from "@/lib/play-files";
+import { PATIENT, playAlone } from "@/lib/sound/play-files";
 import { track } from "@/lib/track";
 import { useWake } from "@/lib/library/use-wake";
 

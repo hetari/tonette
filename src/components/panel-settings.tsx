@@ -6,10 +6,10 @@ import { MenuRow } from "@/components/menu-row";
 import { LinkButton } from "@/components/link-button";
 import { chosenIn, NOT_THERE, PresetRow } from "@/components/preset-row";
 import { SliderRow } from "@/components/slider-row";
-import { groups, shownFor, type Control } from "@/lib/controls";
-import type { Sound } from "@/lib/engine";
-import { mixControls } from "@/lib/set";
-import { soundIds } from "@/lib/sounds";
+import { groups, shownFor, type Control } from "@/lib/sound/controls";
+import type { Sound } from "@/lib/sound/engine";
+import { mixControls } from "@/lib/sound/set";
+import { soundIds } from "@/lib/sound/sounds";
 import {
   clearEdits,
   current,

@@ -25,7 +25,7 @@ import {
   type MomentId,
 } from "@/lib/library/library";
 import { prepareSome } from "@/lib/library/library-player";
-import { PATIENT, playAlone } from "@/lib/play-files";
+import { PATIENT, playAlone } from "@/lib/sound/play-files";
 import { track } from "@/lib/track";
 import { useInTurn } from "@/lib/library/use-in-turn";
 import { useTakes } from "@/lib/library/use-takes";

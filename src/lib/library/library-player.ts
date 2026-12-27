@@ -1,5 +1,5 @@
 import { fileOf, sets, type SetId } from "./library";
-import { loadFile, playPath } from "../play-files";
+import { loadFile, playPath } from "../sound/play-files";
 
 /** Has a few sounds of a preset ready, so that a press is heard at once. */
 export const prepareSome = (set: SetId, sounds: string[], take?: number) =>

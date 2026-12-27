@@ -1,4 +1,4 @@
-import type { PresetName } from "../changes";
+import type { PresetName } from "../../changes";
 import { isReal, type Sound } from "../engine";
 import { levelOf, limits, outline } from "../limits";
 import type { Sounds } from "../match";

@@ -8,22 +8,22 @@ import { build } from "esbuild";
 const { outputFiles } = await build({
   stdin: {
     contents: `
-      export { allChanges, withPreset } from "@/lib/files";
-      export { asItComes } from "@/lib/file-sound";
-      export { shape, fadeFor } from "@/lib/shape-file";
+      export { allChanges, withPreset } from "@/lib/sound/files";
+      export { asItComes } from "@/lib/sound/file-sound";
+      export { shape, fadeFor } from "@/lib/sound/shape-file";
       export { complete, withChanges } from "@/lib/changes";
       export { whole } from "@/lib/whole";
-      export { originals, soundIds, down, up } from "@/lib/sounds";
-      export { applyOwn } from "@/lib/family";
-      export { applyMix, flat } from "@/lib/set";
-      export { setNamed } from "@/lib/struck/sets";
+      export { originals, soundIds, down, up } from "@/lib/sound/sounds";
+      export { applyOwn } from "@/lib/sound/family";
+      export { applyMix, flat } from "@/lib/sound/set";
+      export { setNamed } from "@/lib/sound/struck/sets";
       export { arrived, inPanel, newsFor, ownOf, withNews, withPicked } from "./toolbar/changes";
       export { fromLibrary, kinds, pickedIn, follow } from "@/lib/panel-presets";
       export { movedTo } from "@/lib/saving";
-      export { shownFor, controls } from "@/lib/controls";
-      export { applyLinks } from "@/lib/family";
+      export { shownFor, controls } from "@/lib/sound/controls";
+      export { applyLinks } from "@/lib/sound/family";
       export { partSound } from "@/lib/parts";
-      export { schedule, length } from "@/lib/engine";
+      export { schedule, length } from "@/lib/sound/engine";
     `,
     resolveDir: ".",
   },

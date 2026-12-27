@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { length, type Sound } from "@/lib/engine";
-import { peaks, render } from "@/lib/render";
+import { length, type Sound } from "@/lib/sound/engine";
+import { peaks, render } from "@/lib/sound/render";
 import { onPreview } from "@/lib/store";
 
 const BARS = 64;

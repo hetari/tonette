@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { IconChevronDownMedium } from "@/components/icons";
 import { SoundMenu } from "@/components/sound-menu";
 import { soundGroups } from "@/lib/examples";
-import { soundNames, type SoundId } from "@/lib/sounds";
+import { soundNames, type SoundId } from "@/lib/sound/sounds";
 import { useStudio } from "@/lib/store";
 import { cn } from "@/lib/utils";
 

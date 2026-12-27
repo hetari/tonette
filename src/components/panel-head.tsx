@@ -10,10 +10,10 @@ import {
 } from "@/components/icons";
 import { SoundPicker } from "@/components/sound-picker";
 import { Waveform } from "@/components/waveform";
-import { length } from "@/lib/engine";
+import { length } from "@/lib/sound/engine";
 import { same } from "@/lib/saved";
 import { plain } from "@/lib/parts";
-import { soundNames, type SoundId } from "@/lib/sounds";
+import { soundNames, type SoundId } from "@/lib/sound/sounds";
 import {
   current,
   pick,

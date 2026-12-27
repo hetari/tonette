@@ -68,17 +68,17 @@ In development, [Agentation](https://agentation.com) sits at the bottom left. Op
 
 ## Add a setting
 
-1. Add it to `Sound` and `defaults` in `src/lib/engine.ts`.
+1. Add it to `Sound` and `defaults` in `src/lib/sound/engine.ts`.
 2. Use it in `schedule`, in the same file.
-3. Describe it in `src/lib/controls.ts`: its group, range, unit and what it does.
+3. Describe it in `src/lib/sound/controls.ts`: its group, range, unit and what it does.
 
 Its default has to leave a sound as it is without the setting, and every sound and preset there is has to keep that default, or `pnpm build:package` stops. The panel, the reference on the site and the package pick it up from there. Add it to [Designing a sound](designing-a-sound.md#every-setting) as well.
 
 ## Add a sound
 
-1. Add it to `drafts` and `soundNames` in `src/lib/sounds.ts`, and to the table in `package/README.md`.
+1. Add it to `drafts` and `soundNames` in `src/lib/sound/sounds.ts`, and to the table in `package/README.md`.
 2. Give it an example in `src/lib/examples.ts`, and build that in `src/components/examples/`.
-3. If it plays often, add it to its list in `src/lib/limits.ts`. If it repeats quickly, add it to `QUICK` in `src/lib/match.ts` too.
+3. If it plays often, add it to its list in `src/lib/sound/limits.ts`. If it repeats quickly, add it to `QUICK` in `src/lib/sound/match.ts` too.
 4. Run the sound checker on the site. The originals should have nothing to fix.
 5. Run `pnpm test`. The site counts its sounds, and this names each line in the guides where the number is now wrong.
 

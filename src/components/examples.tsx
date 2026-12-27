@@ -43,7 +43,7 @@ import {
 } from "@/components/examples/writing";
 import { IconSettingsSliderHor } from "@/components/icons";
 import { exampleGroups, type ExampleId } from "@/lib/examples";
-import { soundNames, type SoundId } from "@/lib/sounds";
+import { soundNames, type SoundId } from "@/lib/sound/sounds";
 import { openEditor, useStudio } from "@/lib/store";
 import { cn } from "@/lib/utils";
 

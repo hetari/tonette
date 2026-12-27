@@ -1,5 +1,5 @@
-import { defaults, isFile, unnamed, type Sound } from "./engine";
-import type { SoundId } from "./sounds";
+import { defaults, isFile, unnamed, type Sound } from "./sound/engine";
+import type { SoundId } from "./sound/sounds";
 
 // What an app's code says about its sounds, as short as the change was: "Glass,
 // two semitones up, and Tap a little longer". The package works the sounds out

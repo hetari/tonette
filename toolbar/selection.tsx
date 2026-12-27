@@ -20,7 +20,7 @@ import {
   type Part,
   type Parts,
 } from "@/lib/parts";
-import { soundNames, type SoundId } from "@/lib/sounds";
+import { soundNames, type SoundId } from "@/lib/sound/sounds";
 import {
   hearFirst,
   keepUp,

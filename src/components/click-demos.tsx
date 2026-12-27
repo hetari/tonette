@@ -2,8 +2,8 @@
 
 import { useRef } from "react";
 import { buttonClass } from "@/components/button";
-import { render, toWav } from "@/lib/render";
-import { originals } from "@/lib/sounds";
+import { render, toWav } from "@/lib/sound/render";
+import { originals } from "@/lib/sound/sounds";
 import { isMuted } from "../../toolbar/sounds";
 
 /** The guide's own code, to press. These two make their sound themselves. */

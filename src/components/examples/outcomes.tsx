@@ -10,7 +10,7 @@ import {
   IconTrophy,
 } from "@/components/icons";
 import { Swap } from "@/components/swap";
-import { down } from "@/lib/sounds";
+import { down } from "@/lib/sound/sounds";
 import { trigger } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { FIELD, Meter, useLater } from "./shared";

@@ -30,7 +30,7 @@ const worlds = {
     "This brings three.js. Load it with import(), as in-3d.tsx is given.",
 };
 const play = {
-  regex: "(^|/)lib/engine$",
+  regex: "(^|/)lib/sound/engine$",
   importNames: ["play"],
   message: "The mute button wouldn't silence this. Play it through the store.",
 };
