@@ -2,19 +2,24 @@ import { parse } from "node:path";
 
 // What an app can import, a row for each. The build takes its code, its place in
 // `exports` and what it needs of the app from here. What people's editors show
-// about it is in `types/`, under the name that the code's file has.
+// about it is in `package/types/`, under the name that the code's file has.
 export const entries = [
   {
     at: ".",
-    code: "package/index.tsx",
+    code: "package/react/index.tsx",
     runs: "browser",
     // For React's server components, which leave this one to the browser.
     client: true,
     peers: { react: ">=18", "react-dom": ">=18" },
   },
-  { at: "./vue", code: "package/vue.ts", runs: "browser", peers: { vue: "*" } },
-  { at: "./vanilla", code: "package/vanilla.ts", runs: "browser" },
-  { at: "./plain", code: "package/plain.ts", runs: "browser" },
+  {
+    at: "./vue",
+    code: "package/vue/vue.ts",
+    runs: "browser",
+    peers: { vue: "*" },
+  },
+  { at: "./vanilla", code: "package/core/vanilla.ts", runs: "browser" },
+  { at: "./plain", code: "package/core/plain.ts", runs: "browser" },
   // What runs in the app's dev server.
   { at: "./next", code: "helper/next.ts", runs: "server" },
   { at: "./vite", code: "helper/vite.ts", runs: "server" },

@@ -58,7 +58,7 @@ Every change goes through `change()` in `store.ts`, with a label. That's what ma
 
 ## Installing
 
-`package/build.mjs` makes the npm package in `dist`. It has these parts:
+`package/build/build.mjs` makes the npm package in `dist`. It has these parts:
 
 | File           | What it is                                                               |
 | -------------- | ------------------------------------------------------------------------ |
@@ -70,9 +70,9 @@ Every change goes through `change()` in `store.ts`, with a label. That's what ma
 | `panel.js`     | The panel. `<Sounds />` loads it in development, and production drops it |
 | `own-react.js` | The React that the panel brings where an app has none                    |
 
-The panel is made with React, and never brings one to an app that has it. `react.ts` holds the one it uses: `app-react.ts` lends it the app's, and `own-react.ts` the one that comes along. The build has the panel's files read React from there.
+The panel is made with React, and never brings one to an app that has it. In `package/panel/`, `react.ts` holds the one it uses: `app-react.ts` lends it the app's, and `own-react.ts` the one that comes along. The build has the panel's files read React from there.
 
-What an app can import is one table, `package/entries.mjs`. The build takes the code to bundle, `exports` and the peer dependencies from it. The types are in `package/types/`, a file for each entry and one for what React and Vue share. They become the `.d.ts` files, with what they import from `src/` written out in them (`package/types.mjs`). `check.ts` there compares each with its code, both ways, so an option that's only in one of the two is an error.
+What an app can import is one table, `package/build/entries.mjs`. The build takes the code to bundle, `exports` and the peer dependencies from it. The types are in `package/types/`, a file for each entry and one for what React and Vue share. They become the `.d.ts` files, with what they import from `src/` written out in them (`package/build/types.mjs`). `check.ts` there compares each with its code, both ways, so an option that's only in one of the two is an error.
 
 The build also puts together the licences of what's inside the panel, and `package.json`. It stops if the types and the code differ, the README misses a sound or the changelog misses the version.
 
@@ -83,7 +83,7 @@ An app says what's different in `changes`, in a few words: Glass, two semitones 
 > [!IMPORTANT]
 > A project's `sounds` leave out every setting that has its default. So the `defaults` in `engine.ts` can never change, or sounds people already have would change with them. The original sounds can, in a new version of the package: `<Sounds />` alone plays whatever that version has.
 >
-> The same words in `changes` have to give the same sounds for good. `package/pinned.mjs` has the build stop when they don't.
+> The same words in `changes` have to give the same sounds for good. `package/pins/pinned.mjs` has the build stop when they don't.
 
 ## The playground
 
@@ -119,7 +119,7 @@ The panel's list of presets is `src/components/panel/preset-row.tsx`, on the sit
 
 `helper/cli.ts` is `npx tonette add`, which puts [a preset from the library](using-the-sounds.md#a-preset-from-the-library) in an app. [Development](development.md#the-command) has more about it. What plays its files, `src/lib/sound/file-sound.ts` and what goes with it, is only loaded in an app that has a preset.
 
-`package/settings.ts` is the switch and the volume slider that apps can show the people who use them. `<SoundSettings />`, for React and for Vue, and `soundSettings` are all made from it.
+`package/core/settings.ts` is the switch and the volume slider that apps can show the people who use them. `<SoundSettings />`, for React and for Vue, and `soundSettings` are all made from it.
 
 In the panel, `toolbar/origin.ts` says which component an element is and where it's written. It asks the files in `toolbar/frameworks/`, one each for React, Vue and Svelte, and nothing outside those knows what a framework keeps on an element. `find.ts` finds what someone points at and everything like it from that, `picked.ts` makes what can be changed about it, and `suggest.ts` has the sounds to choose from first. `source.ts` turns a place in what the browser runs into one in the file that was written. [Development](development.md#add-a-framework) has how to add another.
 
@@ -144,7 +144,13 @@ The first two keys use the name the project had at first, so what people saved t
 
 ```text
 docs/                        these guides, and their pictures in images/
-package/                     what's published on npm: its entries, their types, README and build
+package/                     what's published on npm, with its README
+  core/                      what works without a framework, and what React and Vue are made from
+  react/, vue/               what each of those two adds
+  panel/                     which React the panel runs on: the app's, or one that comes along
+  types/                     what people's editors show about it
+  build/                     what makes it, and the table of what an app can import
+  pins/                      the sounds that can't change, and what compares them
 runtime/                     what listens to an app and plays, also in production
 toolbar/                     the panel in an app, in development only
 helper/                      what an app's dev server runs, for Update and Save

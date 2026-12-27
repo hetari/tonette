@@ -9,7 +9,7 @@ import { setNamed } from "../sound/struck/sets";
 
 // Works out all the sounds from what an app's code says about them together.
 // People's apps depend on what comes out: the same words must always give the
-// same sounds. `package/pinned.json.gz` has them, and the build compares.
+// same sounds. `package/pins/pinned.json.gz` has them, and the build compares.
 
 const between = (value: number, most: number) =>
   Math.min(Math.max(Math.round(value) || 0, -most), most);

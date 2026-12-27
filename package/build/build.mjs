@@ -16,10 +16,10 @@ import { fileURLToPath } from "node:url";
 import { build, transform } from "esbuild";
 import ts from "typescript";
 import { entries, peers } from "./entries.mjs";
-import { check, saying } from "./pinned.mjs";
+import { check, saying } from "../pins/pinned.mjs";
 import { checkMade, checkTypes, typesFrom } from "./types.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const out = join(root, "dist");
 const read = (file) => readFileSync(join(root, file), "utf8");
 
@@ -66,7 +66,7 @@ const entriesOf = (where) => entries.filter(({ runs }) => runs === where);
 
 /**
  * An app with React lends the panel its own, and any other gets one that comes
- * along, so what the panel imports from it is read from there (package/react.ts).
+ * along, so what the panel imports from it is read from there (package/panel/react.ts).
  */
 const REACT = {
   react: "react",
@@ -79,15 +79,21 @@ const lentReact = {
   setup(build) {
     const filter = /^react(-dom)?(\/(jsx-runtime|client))?$/;
     build.onResolve({ filter }, ({ path, importer }) => {
-      if (/[\\/](package[\\/]own-react\.ts$|node_modules[\\/])/.test(importer))
+      if (
+        /[\\/](package[\\/]panel[\\/]own-react\.ts$|node_modules[\\/])/.test(
+          importer,
+        )
+      )
         return undefined;
-      return /[\\/]package[\\/](index\.tsx|app-react\.ts)$/.test(importer)
+      return /[\\/]package[\\/](react[\\/]index\.tsx|panel[\\/]app-react\.ts)$/.test(
+        importer,
+      )
         ? { path, external: true }
         : { path, namespace: "lent" };
     });
     build.onLoad({ filter: /.*/, namespace: "lent" }, ({ path }) => ({
       resolveDir: root,
-      contents: `import { held } from "./package/react.ts";\n${Object.keys(
+      contents: `import { held } from "./package/panel/react.ts";\n${Object.keys(
         require(path),
       )
         .filter((name) => !name.startsWith("__"))
@@ -111,7 +117,7 @@ const result = await build({
   absWorkingDir: root,
   entryPoints: [
     ...entriesOf("browser").map(({ code }) => code),
-    "package/own-react.ts",
+    "package/panel/own-react.ts",
     "toolbar/panel.tsx",
   ],
   outdir: out,
@@ -342,5 +348,5 @@ writeFileSync(
 console.log(`${packageName} ${packageVersion} is ready in:\n${out}`);
 if (added.length)
   console.log(
-    `Not pinned yet: ${added.join(", ")}. When you publish it, run \`node package/pin.mjs\` first.`,
+    `Not pinned yet: ${added.join(", ")}. When you publish it, run \`node package/pins/pin.mjs\` first.`,
   );

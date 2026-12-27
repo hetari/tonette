@@ -5,8 +5,8 @@ import {
   play,
   setMuted,
   setVolume,
-} from "../runtime/sounds";
-import type { SettingsLabels } from "./types/vanilla";
+} from "../../runtime/sounds";
+import type { SettingsLabels } from "../types/vanilla";
 
 // A switch and a slider for an app's own settings page, so that the people who
 // use it can turn its sounds off or down. It has the app's font and colour.

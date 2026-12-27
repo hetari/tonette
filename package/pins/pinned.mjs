@@ -48,7 +48,7 @@ const casesOf = (presets) =>
 // each a setting that's off in one set only. A real change shows in several.
 const ROUNDED = 10;
 
-export const since = (root) => join(root, "package/pinned-since.jsonl");
+export const since = (root) => join(root, "package/pins/pinned-since.jsonl");
 
 const codeOf = (text) => createHash("sha256").update(text).digest("hex");
 
@@ -138,9 +138,12 @@ export function withLines(was, lines) {
 /** Everything that's pinned. */
 function pinned(root) {
   const text = gunzipSync(
-    readFileSync(join(root, "package/pinned.json.gz")),
+    readFileSync(join(root, "package/pins/pinned.json.gz")),
   ).toString();
-  const code = readFileSync(join(root, "package/pinned.txt"), "utf8").trim();
+  const code = readFileSync(
+    join(root, "package/pins/pinned.txt"),
+    "utf8",
+  ).trim();
   if (codeOf(text) !== code)
     throw new Error("pinned.json.gz isn't what pinned.txt has the code of.");
   const sets = JSON.parse(text);
@@ -190,4 +193,4 @@ export { originals, presets } from "@/lib/sound/sounds";`,
 
 /** What to say about differences, with the first few of them. */
 export const saying = (differences) =>
-  `The sounds that come from an app's \`changes\` aren't what they were. See package/pinned.mjs.\n${differences.slice(0, 5).join("\n")}${differences.length > 5 ? `\nand ${differences.length - 5} more` : ""}`;
+  `The sounds that come from an app's \`changes\` aren't what they were. See package/pins/pinned.mjs.\n${differences.slice(0, 5).join("\n")}${differences.length > 5 ? `\nand ${differences.length - 5} more` : ""}`;

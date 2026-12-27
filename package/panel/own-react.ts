@@ -7,5 +7,5 @@ import { lend } from "./react";
 /** The panel, with a React that comes along. */
 export function panel() {
   lend({ react, jsx, dom, client });
-  return import("../toolbar/panel");
+  return import("../../toolbar/panel");
 }

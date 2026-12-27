@@ -8,18 +8,18 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { listen } from "../runtime/listen";
+import { listen } from "../../runtime/listen";
 import {
   getVolume,
   isMuted,
   onSettings,
   setMuted,
   setVolume,
-} from "../runtime/sounds";
-import { give } from "./give";
-import { connect, css, LABELS, NAME } from "./settings";
-import type { ToGive, ToListen } from "./start";
-import type { SoundSettingsProps, SoundsProps } from "./types/index";
+} from "../../runtime/sounds";
+import { give } from "../core/give";
+import { connect, css, LABELS, NAME } from "../core/settings";
+import type { ToGive, ToListen } from "../core/start";
+import type { SoundSettingsProps, SoundsProps } from "../types/index";
 
 export {
   animate,
@@ -29,7 +29,7 @@ export {
   setMuted,
   setVolume,
   sounds,
-} from "./vanilla";
+} from "../core/vanilla";
 
 /**
  * Put it in the layout once. The app then sounds, and during development it
@@ -65,7 +65,7 @@ export function Sounds({
     if (process.env.NODE_ENV !== "production") {
       let gone = false;
       let remove: (() => void) | undefined;
-      void import("./app-react")
+      void import("../panel/app-react")
         .then(({ panel }) => panel())
         .then(({ mount }) => {
           if (!gone)

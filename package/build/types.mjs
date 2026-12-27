@@ -5,11 +5,11 @@ import { promisify } from "node:util";
 import { format } from "prettier";
 import ts from "typescript";
 
-// The package's .d.ts files, from the ones in `types/`.
+// The package's .d.ts files, from the ones in `package/types/`.
 
 const FOLDER = "package/types";
 
-/** Stops if what `types/` says isn't what the code does (`types/check.ts`). */
+/** Stops if what `package/types/` says isn't what the code does (`check.ts` there). */
 export async function checkTypes(root) {
   const tsc = join(root, "node_modules/typescript/bin/tsc");
   await promisify(execFile)(process.execPath, [tsc, "-p", FOLDER], {

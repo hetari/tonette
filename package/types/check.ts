@@ -38,11 +38,14 @@ type Taking<All> = {
 };
 
 export type Checks = [
-  None<Different<typeof import("../vanilla"), typeof import("./vanilla")>>,
-  None<Different<typeof import("../plain"), typeof import("./plain")>>,
-  None<Different<typeof import("../index"), typeof import("./index")>>,
+  None<Different<typeof import("../core/vanilla"), typeof import("./vanilla")>>,
+  None<Different<typeof import("../core/plain"), typeof import("./plain")>>,
+  None<Different<typeof import("../react/index"), typeof import("./index")>>,
   None<
-    Different<Taking<typeof import("../vue")>, Taking<typeof import("./vue")>>
+    Different<
+      Taking<typeof import("../vue/vue")>,
+      Taking<typeof import("./vue")>
+    >
   >,
   None<Unfit<typeof import("../../helper/next"), typeof import("./next")>>,
   None<Unfit<typeof import("../../helper/vite"), typeof import("./vite")>>,

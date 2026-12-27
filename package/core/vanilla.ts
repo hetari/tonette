@@ -1,6 +1,6 @@
 import type { Sound } from "@/lib/sound/engine";
 import { originals, type SoundId } from "@/lib/sound/sounds";
-import { claim, listen } from "../runtime/listen";
+import { claim, listen } from "../../runtime/listen";
 import {
   getVolume,
   isMuted,
@@ -8,9 +8,9 @@ import {
   setMuted,
   setSounds,
   setVolume,
-} from "../runtime/sounds";
+} from "../../runtime/sounds";
 import { begin } from "./start";
-import type { PlayOptions, StartOptions } from "./types/vanilla";
+import type { PlayOptions, StartOptions } from "../types/vanilla";
 
 // Everything that works without React.
 
@@ -40,6 +40,8 @@ export function play(
 export function start(options: StartOptions = {}) {
   // Builds for production drop all of this, and the panel's file with it.
   if (process.env.NODE_ENV !== "production")
-    return begin(options, async () => (await import("./own-react")).panel());
+    return begin(options, async () =>
+      (await import("../panel/own-react")).panel(),
+    );
   return begin(options);
 }

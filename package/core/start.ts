@@ -1,7 +1,7 @@
-import { listen } from "../runtime/listen";
-import type { mount as Mount } from "../toolbar/panel";
+import { listen } from "../../runtime/listen";
+import type { mount as Mount } from "../../toolbar/panel";
 import { give } from "./give";
-import type { Options, StartOptions } from "./types/vanilla";
+import type { Options, StartOptions } from "../types/vanilla";
 
 type All<T> = { [K in keyof Required<T>]: T[K] };
 /** All that `listen` takes, so that a new option has to be handed on. */

@@ -104,7 +104,7 @@ Then ears decide. Keys was compared with older sounds in blind tests, without na
 
 ## What must not change
 
-- **Existing sounds stay as they are,** and so do the presets. Anything made this way needs a new name, and an app has to choose it. `package/pinned.mjs` checks this for the settings, and `pinned.json` for what's played.
+- **Existing sounds stay as they are,** and so do the presets. Anything made this way needs a new name, and an app has to choose it. `package/pins/pinned.mjs` checks this for the settings, and `pinned.json` for what's played.
 - **No audio files,** and nothing copied from anyone's recordings. Only measure recordings that we made or may use.
 - **It has to stay quick.** On a recent Mac, working out a play mostly takes 1 to 3 ms. A phone will need more, so `real.ts` works them out ahead.
 

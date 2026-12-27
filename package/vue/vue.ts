@@ -20,11 +20,11 @@ import {
   onSettings,
   setMuted,
   setVolume,
-} from "../runtime/sounds";
-import { connect, css, LABELS, NAME } from "./settings";
-import type { SettingsLabels, SoundSet, StartOptions } from "./types/vanilla";
-import type { SoundSettingsProps, SoundsProps } from "./types/vue";
-import { start } from "./vanilla";
+} from "../../runtime/sounds";
+import { connect, css, LABELS, NAME } from "../core/settings";
+import type { SettingsLabels, SoundSet, StartOptions } from "../types/vanilla";
+import type { SoundSettingsProps, SoundsProps } from "../types/vue";
+import { start } from "../core/vanilla";
 
 export {
   animate,
@@ -34,7 +34,7 @@ export {
   setMuted,
   setVolume,
   sounds,
-} from "./vanilla";
+} from "../core/vanilla";
 
 /**
  * Put it in App.vue once. The app then sounds, and during development it has
