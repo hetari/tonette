@@ -23,6 +23,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
 const read = (file) => readFileSync(join(root, file), "utf8");
 
+// It takes longest, so it goes on beside the rest. If it finds something, that
+// ends the build, and nothing is written before it's done.
+const checked = checkTypes(root);
+
 // Tailwind's compiler comes with the plugin the site uses.
 const require = createRequire(import.meta.url);
 const tailwind = createRequire(require.resolve("@tailwindcss/postcss"));
@@ -216,9 +220,8 @@ function notices() {
 
 // What runs in the app's dev server, so none of it is in the browser.
 // Each asks for the next one only once it's needed.
-const [types, , helper, saver] = await Promise.all([
+const [types, helper, saver] = await Promise.all([
   typesFrom(root, ids),
-  checkTypes(root),
   ...[
     {
       ...Object.fromEntries(
@@ -247,9 +250,12 @@ const [types, , helper, saver] = await Promise.all([
   ),
 ]);
 
+checkMade(out, types);
+const css = await styles();
+await checked;
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-const css = await styles();
 const clients = entries
   .filter(({ client }) => client)
   .map(({ name }) => `${name}.js`);
@@ -270,7 +276,6 @@ for (const { path, text } of result.outputFiles) {
 for (const { path, text } of [...helper.outputFiles, ...saver.outputFiles])
   writeFileSync(path, text);
 for (const [name, text] of types) writeFileSync(join(out, name), text);
-checkMade(types.map(([name]) => join(out, name)));
 writeFileSync(join(out, "THIRD-PARTY-LICENSES.txt"), notices());
 copyFileSync(join(root, "package/README.md"), join(out, "README.md"));
 for (const file of ["LICENSE", "CHANGELOG.md"])

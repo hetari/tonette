@@ -1,4 +1,4 @@
-import type { MomentId } from "../library/library";
+import type { MomentId } from "../../../library/moments.mjs";
 import goingWith from "../library/library-sounds.json";
 import type { Changes, Given, SoundChange } from "../studio/changes";
 import { isFile, learnFiles, type Clip, type Sound } from "./engine";

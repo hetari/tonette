@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { format } from "prettier";
 import ts from "typescript";
@@ -102,14 +102,29 @@ export async function typesFrom(root, ids) {
 }
 
 /** Stops if the finished ones need something that isn't there. */
-export function checkMade(files) {
-  const program = ts.createProgram(files, {
+export function checkMade(out, types) {
+  // They aren't written yet, so this has them as they'll be.
+  const made = new Map([
+    [join(out, "package.json"), '{ "type": "module" }'],
+    ...types.map(([name, text]) => [join(out, name), text]),
+  ]);
+  const options = {
     strict: true,
     noEmit: true,
     target: ts.ScriptTarget.ES2022,
     module: ts.ModuleKind.NodeNext,
     types: [],
-  });
+  };
+  const host = ts.createCompilerHost(options);
+  const { fileExists, readFile } = host;
+  const isOurs = (file) => dirname(file) === out;
+  host.fileExists = (file) =>
+    isOurs(file) ? made.has(file) : fileExists(file);
+  host.readFile = (file) => (isOurs(file) ? made.get(file) : readFile(file));
+  host.directoryExists = undefined;
+
+  const files = types.map(([name]) => join(out, name));
+  const program = ts.createProgram(files, options, host);
   const wrong = files.flatMap((file) => {
     const source = program.getSourceFile(file);
     return [
@@ -117,12 +132,5 @@ export function checkMade(files) {
       ...program.getSemanticDiagnostics(source),
     ];
   });
-  if (wrong.length)
-    throw new Error(
-      ts.formatDiagnostics(wrong, {
-        getCanonicalFileName: (file) => file,
-        getCurrentDirectory: () => process.cwd(),
-        getNewLine: () => "\n",
-      }),
-    );
+  if (wrong.length) throw new Error(ts.formatDiagnostics(wrong, host));
 }

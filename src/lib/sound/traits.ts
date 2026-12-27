@@ -1,4 +1,4 @@
-import type { MomentId } from "../library/library";
+import type { MomentId } from "../../../library/moments.mjs";
 import type { SoundId } from "./sounds";
 
 // What a set is worked out from besides its settings. An app needs this in
