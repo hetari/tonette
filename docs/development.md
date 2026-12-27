@@ -223,7 +223,7 @@ The site is dark, quiet and flat.
 - Movement stays under 300 ms and only uses opacity and transforms, apart from the panel as it opens. Reduced motion is respected everywhere.
 - Text is [Allo](https://www.npmjs.com/package/allo-font), and code is Geist Mono.
 
-`AGENTS.md` has the full list, with the reasons behind the parts that are easy to break.
+`AGENTS.md` and the ones it lists, beside the code, have the full list, with the reasons behind the parts that are easy to break.
 
 ## Stars and downloads
 

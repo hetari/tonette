@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
-// Rules from AGENTS.md, which has the reasons, that an import can break.
+// Rules from the AGENTS.md files, which have the reasons, that an import can break.
 const icons = {
   regex: "^(central-icons|@central-icons-react)(/|$)",
   message: "Import icons from @/components/icons, and add new ones there.",

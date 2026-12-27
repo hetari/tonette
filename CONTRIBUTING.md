@@ -23,7 +23,7 @@ pnpm install
 pnpm dev    # the site at http://localhost:3000
 ```
 
-[Architecture](docs/architecture.md) explains how it fits together, and [Development](docs/development.md) the scripts, adding a sound, and releases. `AGENTS.md` has the rules that are easy to break without knowing, with the reasons.
+[Architecture](docs/architecture.md) explains how it fits together, and [Development](docs/development.md) the scripts, adding a sound, and releases. `AGENTS.md` has the rules that are easy to break without knowing, with the reasons. It starts with a list of the ones beside the code, such as `toolbar/AGENTS.md`: read those for what you change.
 
 ## Pull requests
 
