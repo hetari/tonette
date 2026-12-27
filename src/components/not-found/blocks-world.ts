@@ -4,11 +4,9 @@ import {
   Euler,
   Mesh,
   MeshPhysicalMaterial,
-  Plane,
   PlaneGeometry,
   ShadowMaterial,
   SRGBColorSpace,
-  Vector3,
 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import {
@@ -21,6 +19,7 @@ import {
 } from "@/components/not-found/tumble";
 import { brickOf, plastic } from "@/components/playground/brick-shape";
 import { paint } from "@/components/playground/colours";
+import { grab } from "@/components/playground/grab";
 import type { Start, World } from "@/components/playground/in-3d";
 import { isStill } from "@/components/playground/loop";
 import { studio } from "@/components/playground/studio";
@@ -251,82 +250,30 @@ export function makeBlocks({ canvas, box, wake }: Start): BlocksWorld {
     return moving;
   }
 
-  const meshes = all.map(({ mesh }) => mesh);
-  const hit = (e: { clientX: number; clientY: number }) => {
-    const [found] = stage.aim(e).intersectObjects(meshes, false);
-    return (
-      found && {
-        point: found.point,
-        i: meshes.findIndex((mesh) => mesh === found.object),
-      }
-    );
-  };
-
-  let held:
-    | {
-        i: number;
-        pointer: number;
-        plane: Plane;
-        x: number;
-        y: number;
-        moved: boolean;
-      }
-    | undefined;
-  const onDown = (e: PointerEvent) => {
-    if (held || e.button) return;
-    const found = hit(e);
-    if (!found) return;
-    canvas.setPointerCapture(e.pointerId);
-    held = {
-      i: found.i,
-      pointer: e.pointerId,
-      // It moves in the plane it's in, the way you're looking at it.
-      plane: new Plane().setFromNormalAndCoplanarPoint(
-        new Vector3(0, 0, 1),
-        found.point,
-      ),
-      x: e.clientX,
-      y: e.clientY,
-      moved: false,
-    };
-    const cube = cubes[found.i];
-    world.hold(cube, found.point);
-    play({ ...TAKE, pan: panOf(cube) }, { transpose: OWN[found.i] });
-    canvas.style.cursor = "grabbing";
-    wake();
-  };
-  const onMove = (e: PointerEvent) => {
-    if (!held) {
-      if (e.pointerType === "mouse") canvas.style.cursor = hit(e) ? "grab" : "";
-      return;
-    }
-    if (e.pointerId !== held.pointer) return;
-    // Let go of where the page couldn't see it.
-    if (!e.buttons) return onUp(e);
-    if (Math.hypot(e.clientX - held.x, e.clientY - held.y) > 4)
-      held.moved = true;
-    if (!held.moved) return;
-    const at = stage.aim(e).ray.intersectPlane(held.plane, new Vector3());
-    if (!at) return;
-    at.y = Math.max(at.y, 0.1);
-    world.pull(at);
-  };
-  const onUp = (e: PointerEvent) => {
-    if (e.pointerId !== held?.pointer) return;
-    const { i, moved } = held;
-    held = undefined;
-    canvas.style.cursor = "";
-    world.letGo();
-    if (!moved && e.type === "pointerup") toss(i);
-    wake();
-  };
   // The page has nothing to scroll, so a finger that goes up or down is a
   // throw as well.
   canvas.style.touchAction = "pinch-zoom";
-  canvas.addEventListener("pointerdown", onDown);
-  canvas.addEventListener("pointermove", onMove);
-  canvas.addEventListener("pointerup", onUp);
-  canvas.addEventListener("pointercancel", onUp);
+  let taken = 0;
+  grab({
+    canvas,
+    stage,
+    meshes: all.map(({ mesh }) => mesh),
+    take(i, at) {
+      taken = i;
+      world.hold(cubes[i], at);
+      play({ ...TAKE, pan: panOf(cubes[i]) }, { transpose: OWN[i] });
+      wake();
+    },
+    pull(at) {
+      at.y = Math.max(at.y, 0.1);
+      world.pull(at);
+    },
+    drop(pressed) {
+      world.letGo();
+      if (pressed) toss(taken);
+      wake();
+    },
+  });
 
   const either = () => (Math.random() < 0.5 ? -1 : 1);
   function toss(i: number) {

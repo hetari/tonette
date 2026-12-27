@@ -20,6 +20,7 @@ const in3d = [
   "src/components/playground/balls-world.ts",
   "src/components/playground/brick-shape.ts",
   "src/components/playground/bricks-world.ts",
+  "src/components/playground/grab.ts",
   "src/components/playground/studio.ts",
   "src/components/playground/traced.ts",
 ];
