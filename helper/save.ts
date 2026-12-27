@@ -317,6 +317,7 @@ function wordsOn(element: Tree.JSXElement): string | undefined {
       words += ` ${child.expression.value}`;
     else if (child.type === "JSXElement") {
       const inner = wordsOn(child);
+      if (inner === undefined) return undefined;
       // An icon has none, and says nothing about the rest.
       if (inner) words += ` ${inner}`;
     } else return undefined;

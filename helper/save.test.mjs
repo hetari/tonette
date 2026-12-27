@@ -1557,3 +1557,85 @@ test("Vue: without its compiler nothing is written", () => {
   assert.notEqual(app.save({}, TAP).changes, true);
   assert.match(app.read("src/App.vue"), /<Sounds \/>/);
 });
+
+// ---- The same in React and in Vue ----
+
+/** Whether Save writes to the button in this, for all of them and for one. */
+function saves(kind, code, mark = {}) {
+  const isVue = kind === "Vue";
+  const name = isVue ? "src/A.vue" : "src/a.tsx";
+  const app = project({
+    [name]: isVue
+      ? component(code)
+      : `export const A = () => (\n  <>\n    ${code}\n  </>\n);\n`,
+  });
+  const text = app.read(name);
+  const place = placeIn(app, name, "<button", "button");
+  return [false, true].map((only) => {
+    writeFileSync(join(app.root, name), text);
+    const { marks } = app.save({}, {}, [like({ ...place, only, ...mark })]);
+    if (marks.length)
+      assert.equal(
+        app.read(name),
+        text.replace("<button", `<button data-sound="like"`),
+      );
+    else app.untouched();
+    return marks.length === 1;
+  });
+}
+const ALL = [true, true];
+const NOT_ONE = [true, false];
+const NEITHER = [false, false];
+
+/** What it is, what the page says, and what may be written: for all, for one. */
+function inBoth(cases) {
+  const got = {};
+  const wanted = {};
+  for (const [what, react, vue, may, mark] of cases) {
+    got[what] = [saves("React", react, mark), saves("Vue", vue, mark)];
+    wanted[what] = [may, may];
+  }
+  assert.deepEqual(got, wanted);
+}
+
+test("React and Vue: words that are worked out, however deep", () => {
+  const save3 = { text: "Save 3" };
+  inBoth([
+    [
+      "right on it",
+      `<button>Save {n}</button>`,
+      `<button>Save {{ n }}</button>`,
+      NOT_ONE,
+      save3,
+    ],
+    [
+      "in something on it",
+      `<button>Save <b>{n}</b></button>`,
+      `<button>Save <b>{{ n }}</b></button>`,
+      NOT_ONE,
+      save3,
+    ],
+    [
+      "deeper",
+      `<button>Save <i><b>{n}</b></i></button>`,
+      `<button>Save <i><b>{{ n }}</b></i></button>`,
+      NOT_ONE,
+      save3,
+    ],
+    [
+      // What's there now is no sign of what's there later.
+      "and empty for now",
+      `<button>Save <b>{n}</b></button>`,
+      `<button>Save <b>{{ n }}</b></button>`,
+      NOT_ONE,
+      { text: "Save" },
+    ],
+    [
+      "in a label",
+      `<button>Save <Icon aria-label={n} /></button>`,
+      `<button>Save <Icon :aria-label="n" /></button>`,
+      NOT_ONE,
+      save3,
+    ],
+  ]);
+});
