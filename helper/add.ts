@@ -26,7 +26,6 @@ import {
   addHelper,
   entryFor,
   FILE,
-  helperLines,
   linesFor,
   madeWith,
   playedNow,
@@ -334,8 +333,7 @@ export async function add(
     by = `${packageName} ${packageVersion}`;
   }
 
-  // Nuxt only serves a public folder that was there as it started.
-  const restart = made.name === "Nuxt" && !existsSync(join(root, made.files));
+  const restart = !!made.needsFiles && !existsSync(join(root, made.files));
   const folder = join(root, placeFor(made, found.id));
   putFiles(folder, files);
 
@@ -370,16 +368,17 @@ export async function add(
   done.isOn = !!isOn;
   if (!isOn) done.left.push(byHand(root, made, preset, notes, done));
   // The panel saves and updates with this. Without it, it still works.
-  if (/^(Next\.js|Nuxt)$/.test(made.name) || uses("vite")) {
+  const { helper } = made;
+  if (helper) {
     const isIn = sure(() => {
       const plan = new Plan();
-      addHelper(project(), made, plan);
+      addHelper(project(), helper, plan);
       carryOut(plan);
     });
     if (!isIn)
       done.left.push({
-        what: `For Save and Update in the panel, put this in your ${/^(Next\.js|Nuxt)$/.test(made.name) ? made.name : "Vite"} config:`,
-        lines: helperLines(made),
+        what: `For Save and Update in the panel, put this in your ${helper.name} config:`,
+        lines: helper.lines,
       });
   }
   return done;

@@ -202,11 +202,60 @@ function entryOf(project: Project) {
   return path;
 }
 
+/** The config that the helper goes in. */
+interface HelperConfig {
+  /** Whose it is, in words. */
+  name: string;
+  /** What its file starts with, and what the helper for it is called. */
+  kind: "next" | "nuxt" | "vite";
+  /** What to import there, and what to call it where that's taken. */
+  brings?: [what: string, other: string];
+  /** The list that it goes in. Without one, it goes around the config. */
+  into?: string;
+  /** What to write there by hand. */
+  lines: string[];
+}
+
+const NEXT: HelperConfig = {
+  name: "Next.js",
+  kind: "next",
+  brings: ["withTonette", "withSounds"],
+  lines: [
+    `import { withTonette } from "${packageName}/next";`,
+    "",
+    "export default withTonette(nextConfig);",
+  ],
+};
+const NUXT: HelperConfig = {
+  name: "Nuxt",
+  kind: "nuxt",
+  // It takes the name of one, and finds it by itself.
+  into: "modules",
+  lines: [
+    `export default defineNuxtConfig({ modules: ["${packageName}/nuxt"] });`,
+  ],
+};
+const VITE: HelperConfig = {
+  name: "Vite",
+  kind: "vite",
+  brings: ["tonette", "sounds"],
+  into: "plugins",
+  lines: [
+    `import { tonette } from "${packageName}/vite";`,
+    "",
+    "export default defineConfig({ plugins: [tonette()] });",
+  ],
+};
+
 /** What the project is made with, by what it installs. */
 export interface Made {
   name: string;
   /** The folder that the browser gets as it is. */
   files: string;
+  /** Whether it only serves that if it was there as it started. */
+  needsFiles?: boolean;
+  /** Where the helper goes, for Save and Update in the panel. */
+  helper?: HelperConfig;
   react: boolean;
   /** Whether it goes in a template, as in React and not as a call. */
   vue?: boolean;
@@ -235,10 +284,12 @@ function homeInNuxt(root: string) {
 
 export function madeWith(root: string, uses: (name: string) => boolean): Made {
   const react = uses("react");
+  const helper = uses("vite") ? VITE : undefined;
   if (uses("next"))
     return {
       name: "Next.js",
       files: "public",
+      helper: NEXT,
       react,
       where: "at the end of <body> in app/layout.tsx",
       find: (project) => {
@@ -254,6 +305,7 @@ export function madeWith(root: string, uses: (name: string) => boolean): Made {
     return {
       name: "SvelteKit",
       files: "static",
+      helper,
       react: false,
       where: "in src/hooks.client.ts, which you can make if it isn't there",
     };
@@ -262,6 +314,8 @@ export function madeWith(root: string, uses: (name: string) => boolean): Made {
     return {
       name: "Nuxt",
       files: "public",
+      needsFiles: true,
+      helper: NUXT,
       react: false,
       vue: true,
       home,
@@ -275,6 +329,7 @@ export function madeWith(root: string, uses: (name: string) => boolean): Made {
     return {
       name: "Astro",
       files: "public",
+      helper,
       react: false,
       where: "in a <script> of the layout that all pages have",
     };
@@ -282,6 +337,7 @@ export function madeWith(root: string, uses: (name: string) => boolean): Made {
     return {
       name: "React Router",
       files: "public",
+      helper,
       react,
       where: "at the end of <body> in app/root.tsx",
       find: (project) =>
@@ -291,6 +347,7 @@ export function madeWith(root: string, uses: (name: string) => boolean): Made {
     return {
       name: "TanStack Start",
       files: "public",
+      helper,
       react,
       where: "at the end of <body> in src/routes/__root.tsx",
       find: (project) =>
@@ -311,6 +368,7 @@ export function madeWith(root: string, uses: (name: string) => boolean): Made {
     return {
       name: isOld ? "Create React App" : "Vite",
       files: "public",
+      helper,
       react,
       where: react
         ? "beside <App /> in the file that starts your app, like src/main.tsx"
@@ -501,20 +559,15 @@ export function turnOn(
 // ---- Save and Update ----
 
 /** Puts the helper in the config, so that Save writes in the app's code. */
-export function addHelper(project: Project, made: Made, plan: Plan) {
-  const isNext = made.name === "Next.js";
-  const isNuxt = made.name === "Nuxt";
-  const kind = isNext ? "next" : isNuxt ? "nuxt" : "vite";
+export function addHelper(project: Project, config: HelperConfig, plan: Plan) {
+  const { kind, brings, into } = config;
   const names = ending([`${kind}.config`], CONFIGS);
   const file = project.open(only(there(project, names), "Not one config."));
   const from = `${packageName}/${kind}`;
   if (file.text.includes(from)) return;
-  const what = isNext ? "withTonette" : "tonette";
-  const name = nameFor(file, what, isNext ? "withSounds" : "sounds");
+  const name = brings && nameFor(file, ...brings);
   const { quote } = styleOf(file.text);
-  // Nuxt takes the name of one, and finds it by itself.
-  const said = isNuxt ? `${quote}${from}${quote}` : `${name}()`;
-  if (isNext) {
+  if (!into) {
     const given = file.tree.body.find(
       (each) => each.type === "ExportDefaultDeclaration",
     )?.declaration;
@@ -526,11 +579,12 @@ export function addHelper(project: Project, made: Made, plan: Plan) {
       { start: end, end, text: ")" },
     ]);
   } else {
+    const said = name ? `${name}()` : `${quote}${from}${quote}`;
     // The config's own list, and not one of something in it.
     const lists = nodesOf(file).flatMap(({ node, around }) =>
       node.type === "ObjectProperty" &&
       node.key.type === "Identifier" &&
-      node.key.name === (isNuxt ? "modules" : "plugins") &&
+      node.key.name === into &&
       node.value.type === "ArrayExpression" &&
       around.filter(({ type }) => type === "ObjectExpression").length === 1
         ? [node.value as Tree.ArrayExpression & Node]
@@ -551,24 +605,6 @@ export function addHelper(project: Project, made: Made, plan: Plan) {
       ]);
     }
   }
-  if (!isNuxt) bringIn(file, what, name, from, plan);
+  if (brings) bringIn(file, brings[0], name!, from, plan);
   return basename(file.path);
 }
-
-/** What to write in the config by hand. */
-export const helperLines = ({ name }: Made) =>
-  name === "Next.js"
-    ? [
-        `import { withTonette } from "${packageName}/next";`,
-        "",
-        "export default withTonette(nextConfig);",
-      ]
-    : name === "Nuxt"
-      ? [
-          `export default defineNuxtConfig({ modules: ["${packageName}/nuxt"] });`,
-        ]
-      : [
-          `import { tonette } from "${packageName}/vite";`,
-          "",
-          "export default defineConfig({ plugins: [tonette()] });",
-        ];
