@@ -6,7 +6,8 @@ import { soundIds, type SoundId } from "@/lib/sound/sounds";
 import { starting, useStudio } from "@/lib/studio/store";
 import { allOf, everything, shown, usualOf } from "./find";
 import { declared } from "./heard";
-import { ANY, FIELD, givenTo, type Options } from "../runtime/listen";
+import type { Options } from "../package/types/vanilla";
+import { ANY, FIELD, givenTo } from "../runtime/listen";
 import { NONE, onPlay } from "../runtime/sounds";
 
 // Which sounds this app uses, so the panel lists those and not all 44. A sound

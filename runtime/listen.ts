@@ -7,21 +7,12 @@ import {
   NONE,
   play as playSound,
   playHover,
-  type PlayOptions,
 } from "./sounds";
+import type { Options, PlayOptions } from "../package/types/vanilla";
 
 // Works out what someone just did in an app, from the element they pressed and
 // what changed right after, and plays one sound for it. What changes without a
 // press, a click or a key stays silent.
-
-export interface Options {
-  /** Plain links sound like buttons. Off unless asked for. */
-  links?: boolean;
-  /** Typing in a field sounds. Off unless asked for. */
-  typing?: boolean;
-  /** Pointing at a button or a link sounds. Off unless asked for. */
-  hover?: Hover;
-}
 
 export const KINDS = {
   toggle: "[role=switch], input[type=checkbox][switch]",

@@ -72,7 +72,9 @@ Every change goes through `change()` in `store.ts`, with a label. That's what ma
 
 The panel is made with React, and never brings one to an app that has it. `react.ts` holds the one it uses: `app-react.ts` lends it the app's, and `own-react.ts` the one that comes along. The build has the panel's files read React from there.
 
-The build also puts together the types, the licences of what's inside the panel, and `package.json`. It stops if the README misses a sound or the changelog misses the version.
+What an app can import is one table, `package/entries.mjs`. The build takes the code to bundle, `exports` and the peer dependencies from it. The types are in `package/types/`, a file for each entry and one for what React and Vue share. They become the `.d.ts` files, with what they import from `src/` written out in them (`package/types.mjs`). `check.ts` there compares each with its code, both ways, so an option that's only in one of the two is an error.
+
+The build also puts together the licences of what's inside the panel, and `package.json`. It stops if the types and the code differ, the README misses a sound or the changelog misses the version.
 
 The site gives everyone the same line for their agent, and the same command. What's changed in its panel stays there. `toolbar/prompt.ts` writes the prompt people copy from the toolbar in their own app, and the package's README says how to put it in code.
 
@@ -138,7 +140,7 @@ The first two keys use the name the project had at first, so what people saved t
 
 ```text
 docs/                        these guides, and their pictures in images/
-package/                     what's published on npm: its entries, README and build
+package/                     what's published on npm: its entries, their types, README and build
 runtime/                     what listens to an app and plays, also in production
 toolbar/                     the panel in an app, in development only
 helper/                      what an app's dev server runs, for Update and Save

@@ -20,10 +20,10 @@ import {
   onSettings,
   setMuted,
   setVolume,
-  type SoundSet,
 } from "../runtime/sounds";
-import { connect, css, LABELS, NAME, type SettingsLabels } from "./settings";
-import type { StartOptions } from "./start";
+import { connect, css, LABELS, NAME } from "./settings";
+import type { SettingsLabels, SoundSet, StartOptions } from "./types/vanilla";
+import type { SoundSettingsProps, SoundsProps } from "./types/vue";
 import { start } from "./vanilla";
 
 export {
@@ -50,7 +50,7 @@ export const Sounds = defineComponent({
     typing: Boolean,
     // In this order, or `<Sounds hover />` would be an empty text.
     hover: [Boolean, Object] as PropType<Hover>,
-  },
+  } satisfies Record<keyof SoundsProps, unknown>,
   setup(props) {
     let stop: (() => void) | undefined;
     // What's written in a template is a new object every time, so it goes by
@@ -116,7 +116,7 @@ export const SoundSettings = defineComponent({
   props: {
     /** What it says, in another language or other words. */
     labels: Object as PropType<SettingsLabels>,
-  },
+  } satisfies Record<keyof SoundSettingsProps, unknown>,
   setup(props) {
     const root = shallowRef<HTMLElement>();
     let stop: (() => void) | undefined;

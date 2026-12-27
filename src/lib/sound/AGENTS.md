@@ -2,7 +2,7 @@
 
 For `src/lib/sound/`.
 
-- `src/lib/sound/engine.ts` and `src/lib/sound/motion.ts` go into the package with their types. Every function they export needs an explicit return type, or its build fails.
+- `Sound` in `src/lib/sound/engine.ts` and all of `src/lib/sound/motion.ts` go into the package's types with their comments, so write those for the people who use it. Every function that `motion.ts` exports needs an explicit return type, or the package's build fails.
 - Rendering is repeatable: `render.ts` gives the noise the same start every time, so the checker always says the same. Keep random numbers out of anything it measures.
 - The checker's limits in `limits.ts` were measured on the original sounds, which must have nothing to fix, and Fix all must leave nothing on every preset.
 - A material (`MATERIALS` in `engine.ts`) is a table of measured pitch ratios, not something tuned by ear. Its fade is one rule: each pitch lasts as long as the lowest divided by its ratio. `outline` reads the same table, so change both together and compare them with `check.ts`.

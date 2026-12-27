@@ -5,24 +5,14 @@ import {
   play as playSound,
   rouse,
   wake,
-  type PlayOptions as EngineOptions,
   type Sound,
 } from "@/lib/sound/engine";
 import { animate } from "@/lib/sound/motion";
-import { originals, type SoundId } from "@/lib/sound/sounds";
+import { originals } from "@/lib/sound/sounds";
+import type { PlayOptions, SoundSet } from "../package/types/vanilla";
 
 // What plays in someone's app. The panel hears about it from here, so that
 // nothing of the panel is needed when it isn't there.
-
-/** The sounds that differ, and any under a name of your own. */
-export type SoundSet = { [K in SoundId]?: Partial<Sound> } & {
-  [name: string]: Partial<Sound> | undefined;
-};
-
-export interface PlayOptions extends EngineOptions {
-  /** An element to move with the sound. */
-  on?: Element | null;
-}
 
 /** Loads what plays real things, which only an app that has some needs. */
 function getReal(some: (Partial<Sound> | undefined)[]) {

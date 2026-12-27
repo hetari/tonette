@@ -1,4 +1,5 @@
-import { begin, type StartOptions } from "./start";
+import { begin } from "./start";
+import type { StartOptions } from "./types/vanilla";
 
 // For a page that nothing builds: `tonette/vanilla`, but it can only tell by
 // the address whether someone is working on it.

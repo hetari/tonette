@@ -6,19 +6,20 @@ import {
   useMemo,
   useRef,
   useSyncExternalStore,
+  type ReactNode,
 } from "react";
-import type { Changes, FilePreset } from "@/lib/studio/changes";
-import { listen, type Options } from "../runtime/listen";
+import { listen } from "../runtime/listen";
 import {
   getVolume,
   isMuted,
   onSettings,
   setMuted,
   setVolume,
-  type SoundSet,
 } from "../runtime/sounds";
 import { give } from "./give";
-import { connect, css, LABELS, NAME, type SettingsLabels } from "./settings";
+import { connect, css, LABELS, NAME } from "./settings";
+import type { ToGive, ToListen } from "./start";
+import type { SoundSettingsProps, SoundsProps } from "./types/index";
 
 export {
   animate,
@@ -29,15 +30,6 @@ export {
   setVolume,
   sounds,
 } from "./vanilla";
-
-export interface SoundsProps extends Options {
-  /** A preset of the library, as `npx tonette add` puts it in the app. */
-  preset?: FilePreset;
-  /** The sounds that differ, and any under a name of your own. */
-  sounds?: SoundSet;
-  /** What's changed about the sounds, as the panel says it. */
-  changes?: Changes;
-}
 
 /**
  * Put it in the layout once. The app then sounds, and during development it
@@ -50,7 +42,7 @@ export function Sounds({
   links,
   typing,
   hover: given,
-}: SoundsProps) {
+}: SoundsProps): ReactNode {
   // One that's written right there is a new one every time.
   const said = typeof given === "object" ? JSON.stringify(given) : given;
   const hover = useMemo(
@@ -60,8 +52,14 @@ export function Sounds({
         : said,
     [said],
   );
-  useEffect(() => listen({ links, typing, hover }), [links, typing, hover]);
-  useEffect(() => give({ preset, sounds, changes }), [preset, sounds, changes]);
+  useEffect(
+    () => listen({ links, typing, hover } satisfies ToListen),
+    [links, typing, hover],
+  );
+  useEffect(
+    () => give({ preset, sounds, changes } satisfies ToGive),
+    [preset, sounds, changes],
+  );
   useEffect(() => {
     // Builds for production drop all of this, and the panel's file with it.
     if (process.env.NODE_ENV !== "production") {
@@ -101,17 +99,14 @@ export function useVolume() {
   ] as const;
 }
 
-export interface SoundSettingsProps {
-  /** What it says, in another language or other words. */
-  labels?: SettingsLabels;
-  className?: string;
-}
-
 /**
  * A switch and a volume slider for the app's settings page, for the people who
  * use it. It remembers what they choose in their browser.
  */
-export function SoundSettings({ labels, className }: SoundSettingsProps) {
+export function SoundSettings({
+  labels,
+  className,
+}: SoundSettingsProps): ReactNode {
   const stop = useRef<() => void>(undefined);
   // Before it's seen, as only the browser knows what they chose.
   const ref = useCallback((root: HTMLDivElement | null) => {

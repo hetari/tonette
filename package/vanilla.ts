@@ -1,6 +1,6 @@
 import type { Sound } from "@/lib/sound/engine";
 import { originals, type SoundId } from "@/lib/sound/sounds";
-import { claim, listen, type Options } from "../runtime/listen";
+import { claim, listen } from "../runtime/listen";
 import {
   getVolume,
   isMuted,
@@ -8,15 +8,13 @@ import {
   setMuted,
   setSounds,
   setVolume,
-  type PlayOptions,
-  type SoundSet,
 } from "../runtime/sounds";
-import { begin, type StartOptions } from "./start";
+import { begin } from "./start";
+import type { PlayOptions, StartOptions } from "./types/vanilla";
 
 // Everything that works without React.
 
 export { animate, motion, motionCss } from "@/lib/sound/motion";
-export type { Options, PlayOptions, SoundSet };
 export { getVolume, isMuted, listen, setMuted, setSounds, setVolume };
 export { soundSettings } from "./settings";
 

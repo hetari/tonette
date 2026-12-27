@@ -72,7 +72,8 @@ import { hovers } from "./pointing";
 import { allFound } from "./place";
 import { inCode, isDone, promptFor, toMark } from "./prompt";
 import { saveAll, type Saved } from "./save";
-import { setPanelHover, type Options } from "../runtime/listen";
+import type { Options } from "../package/types/vanilla";
+import { setPanelHover } from "../runtime/listen";
 import { ROW, usePlaying, useSelection } from "./selection";
 import styles from "./panel.module.css";
 import {

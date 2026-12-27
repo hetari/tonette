@@ -1,17 +1,13 @@
-import type { Changes, FilePreset } from "@/lib/studio/changes";
-import { listen, type Options } from "../runtime/listen";
+import { listen } from "../runtime/listen";
 import type { mount as Mount } from "../toolbar/panel";
-import type { SoundSet } from "../runtime/sounds";
 import { give } from "./give";
+import type { Options, StartOptions } from "./types/vanilla";
 
-export interface StartOptions extends Options {
-  /** A preset of the library, as `npx tonette add` puts it in the app. */
-  preset?: FilePreset;
-  /** The sounds that differ, and any under a name of your own. */
-  sounds?: SoundSet;
-  /** What's changed about the sounds, as the panel says it. */
-  changes?: Changes;
-}
+type All<T> = { [K in keyof Required<T>]: T[K] };
+/** All that `listen` takes, so that a new option has to be handed on. */
+export type ToListen = All<Options>;
+/** The same for what's about the sounds, which is the rest. */
+export type ToGive = All<Omit<StartOptions, keyof Options>>;
 
 let stop: (() => void) | undefined;
 
@@ -29,8 +25,8 @@ export function begin(
   stop?.();
   let gone = false;
   let remove: (() => void) | undefined;
-  const deaf = listen({ links, typing, hover });
-  const given = give({ preset, sounds, changes });
+  const deaf = listen({ links, typing, hover } satisfies ToListen);
+  const given = give({ preset, sounds, changes } satisfies ToGive);
   void panel?.().then(({ mount }) => {
     if (!gone)
       remove = mount({ preset, sounds, changes, hover }, { links, typing });

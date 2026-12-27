@@ -17,8 +17,8 @@ import {
   OURS as SILENT,
   usualKind,
   type Kind,
-  type Options,
 } from "../runtime/listen";
+import type { Options } from "../package/types/vanilla";
 import { AT, AT_KEY, readMark, ROOT_KEY } from "@/lib/studio/saving";
 import type { ComponentInternalInstance, VNode } from "vue";
 import type { Heard } from "./heard";

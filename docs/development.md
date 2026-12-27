@@ -43,7 +43,7 @@ The site is at [localhost:3000](http://localhost:3000). Once it's installed, it 
 
 Before you push, run `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check` and `pnpm build`.
 
-For every pull request and every push to `main`, GitHub runs `test`, `lint`, `format:check` and `build:package` (`.github/workflows/checks.yml`). It leaves out `typecheck` and `build`, as those use the [icons](#icons), and a pull request from a fork has no licence key. So those two are only checked where someone runs them.
+For every pull request and every push to `main`, GitHub runs `test`, `lint`, `format:check` and `build:package` (`.github/workflows/checks.yml`). It leaves out `typecheck` and `build`, as those use the [icons](#icons), and a pull request from a fork has no licence key. So those two are only checked where someone runs them. `build:package` does check the types of all that goes into the package, with the panel's own icons, so what the package says about itself can't go wrong unseen.
 
 ## Icons
 
@@ -84,6 +84,15 @@ Its default has to leave a sound as it is without the setting, and every sound a
 6. Run `pnpm test`. The site counts its sounds, and this names each line in the guides where the number is now wrong.
 
 Give the new sound its own `pitch`, `clickTone`, `clickLength` and `cutoff`, even where they can't be heard yet. That's what keeps it different from the rest when a preset turns those parts up.
+
+## Add an option
+
+For `<Sounds />` and `start`, or something else an app can use.
+
+1. Add it to `Options` or `StartOptions` in `package/types/vanilla.ts`, with a comment for the people who use it. `pnpm typecheck` then names each place in `package/` that has to hand it on. What `listen` or `give` does with it is up to you: nothing can tell that it's left unused there.
+2. Say what it does in `package/README.md`.
+
+Something new to import, like `tonette/vue`, is a row in `package/entries.mjs`. The build then asks for its types, in `package/types/` under the same name, and for a line in `check.ts` there that compares them with its code.
 
 ## What's pinned
 

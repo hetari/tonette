@@ -53,13 +53,8 @@ import {
 } from "./find";
 import type { Heard } from "./heard";
 import { isFine, type Missing } from "./missing";
-import {
-  canHover,
-  givenTo,
-  hoversItself,
-  setNames,
-  type Options,
-} from "../runtime/listen";
+import { canHover, givenTo, hoversItself, setNames } from "../runtime/listen";
+import type { Options } from "../package/types/vanilla";
 import { Outlines } from "./outlines";
 import { Picker } from "./picker";
 import { lookingFor, placeOf } from "./place";
