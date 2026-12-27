@@ -454,19 +454,19 @@ writeFileSync(join(out, "index.d.ts"), types);
 writeFileSync(join(out, "vue.d.ts"), vueTypes);
 writeFileSync(
   join(out, "next.d.ts"),
-  `/** Goes around the Next.js config, so that Update in the panel installs it. */
+  `/** Goes around the Next.js config, so that Save and Update work in the panel. */
 export declare function withTonette<T>(config: T): T;
 `,
 );
 writeFileSync(
   join(out, "vite.d.ts"),
-  `/** For \`plugins\` in the Vite config, so that Update in the panel installs it. */
+  `/** For \`plugins\` in the Vite config, so that Save and Update work in the panel. */
 export declare function tonette(): { name: string };
 `,
 );
 writeFileSync(
   join(out, "nuxt.d.ts"),
-  `/** For \`modules\` in the Nuxt config, so that Update in the panel installs it. */
+  `/** For \`modules\` in the Nuxt config, so that Save and Update work in the panel. */
 export default function tonette(options: unknown, nuxt: any): void;
 `,
 );

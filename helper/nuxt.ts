@@ -1,4 +1,5 @@
-import { resolve } from "node:path";
+import { existsSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { addLines, type Config } from "./lines";
 import { serve } from "./server";
 
@@ -29,11 +30,20 @@ export default function tonette(_options: unknown, nuxt: Nuxt) {
   );
   // Nuxt can answer before Vite does, so this has an address of its own. A
   // process of its own as well, as this one keeps the code it has read.
-  const { address, close } = serve(
-    root,
-    () => void nuxt.callHook("restart", { hard: true }),
-    { aliases, waits: true },
-  );
+  const restart = () => void nuxt.callHook("restart", { hard: true });
+  // Nuxt only serves this folder if it's there as it starts, and the first
+  // preset that's saved can be what makes it.
+  const files = join(root, "public");
+  let isServed = existsSync(files);
+  const { address, close } = serve(root, restart, {
+    aliases,
+    waits: true,
+    saved() {
+      if (isServed || !existsSync(files)) return;
+      isServed = true;
+      restart();
+    },
+  });
   // Or the old one keeps the port when Nuxt starts again.
   nuxt.hook("close", close);
   // Where the panel finds it (toolbar/helper.ts).

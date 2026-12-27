@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 import type * as Tree from "@babel/types";
 import type { FilePreset } from "@/lib/changes";
 import { packageName, site } from "@/lib/site";
@@ -22,6 +22,7 @@ import {
   objectFor,
   Project,
   startsIn,
+  type Aliases,
   type File,
   type Start,
   type TagStart,
@@ -33,7 +34,7 @@ import { add, besideFile, bringIn, nameFor, nameIn, type Plan } from "./plan";
 // Save, it only does what it's certain about.
 
 /** The file with the preset in it, and what it's called in there. */
-const FILE = "sound-preset";
+export const FILE = "sound-preset";
 const NAME = "preset";
 const OTHER = "soundPreset";
 
@@ -218,10 +219,27 @@ export interface Made {
   react: boolean;
   /** Whether it goes in a template, as in React and not as a call. */
   vue?: boolean;
+  /** Its folder that `~` leads to, where that's certain, as in Nuxt. */
+  home?: string;
+  /** What the ones like it lead to, when no tsconfig.json says so. */
+  aliases?: Aliases;
   /** Where it goes, in words, for whoever has to do it by hand. */
   where: string;
   /** Where it goes, if that's certain. */
   find?: (project: Project) => [File, Put?];
+}
+
+const CONFIGS = ["ts", "mts", "js", "mjs"];
+
+/** Where Nuxt has its app.vue, which `~` leads to unless the config differs. */
+function homeInNuxt(root: string) {
+  const says = CONFIGS.map((type) => join(root, `nuxt.config.${type}`))
+    .filter((file) => existsSync(file))
+    .some((file) => /\b(srcDir|alias)\b/.test(readFileSync(file, "utf8")));
+  if (says) return undefined;
+  return [join(root, "app"), root].find((folder) =>
+    existsSync(join(folder, "app.vue")),
+  );
 }
 
 export function madeWith(root: string, uses: (name: string) => boolean): Made {
@@ -248,15 +266,20 @@ export function madeWith(root: string, uses: (name: string) => boolean): Made {
       react: false,
       where: "in src/hooks.client.ts, which you can make if it isn't there",
     };
-  if (uses("nuxt"))
+  if (uses("nuxt")) {
+    const home = homeInNuxt(root);
     return {
       name: "Nuxt",
       files: "public",
       react: false,
       vue: true,
-      where:
-        "in your app.vue, the imports in its <script setup> and the tag in its <template>",
+      home,
+      aliases: home
+        ? { "~": home, "@": home, "~~": root, "@@": root }
+        : undefined,
+      where: `in ${home ? relative(root, join(home, "app.vue")) : "your app.vue"}, the imports in its <script setup> and the tag in its <template>`,
     };
+  }
   if (uses("astro"))
     return {
       name: "Astro",
@@ -498,8 +521,6 @@ export function turnOn(
 }
 
 // ---- Save and Update ----
-
-const CONFIGS = ["ts", "mts", "js", "mjs"];
 
 /** Puts the helper in the config, so that Save writes in the app's code. */
 export function addHelper(project: Project, made: Made, plan: Plan) {

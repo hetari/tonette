@@ -87,7 +87,7 @@ Now press something. That's half of it: every button has the same tap, as nothin
 
 ### Vue and Nuxt
 
-Everything here is the same in Vue, from `tonette/vue`. Never import from `tonette` itself there: that's the one for React. In Vue, `<Sounds />` goes in `src/App.vue`. In Nuxt 4 it's `app/app.vue`, and it's never imported by itself, so write the import there too:
+Everything here is the same in Vue, from `tonette/vue`. Never import from `tonette` itself there: that's the one for React. In Vue, `<Sounds />` goes in `src/App.vue`. In Nuxt 4 it's `app/app.vue`. Nuxt doesn't import it for you, so write the import there too:
 
 ```vue
 <script setup lang="ts">
@@ -100,7 +100,7 @@ import { Sounds } from "tonette/vue";
 </template>
 ```
 
-Keep what your template has, like `<NuxtLayout>` and `<NuxtPage />`, in place of `<RouterView />`. `<Sounds />` draws nothing in the app, so before or after it is the same.
+Keep what your template has, like `<NuxtLayout>` and `<NuxtPage />`, in place of `<RouterView />`. `<Sounds />` draws nothing in the app, so before or after it is the same, and it needs no `<ClientOnly>`.
 
 With Vue on Vite, the helper is the `tonette()` above, after `vue()`. In Nuxt it's a module, beside the ones that are there, and does nothing in production:
 
@@ -165,7 +165,25 @@ async function onSave() {
 </button>;
 ```
 
-In Vue, `play` is from `tonette/vue`, and the attributes are the same. On a component they need [one root to land on](#save-changes-from-the-panel), or `v-bind="$attrs"`.
+In Vue, import `play` from `tonette/vue` in each file that uses it. The attributes are the same, here for a form:
+
+```vue
+<script setup lang="ts">
+import { play } from "tonette/vue";
+
+function add() {
+  play(addTodo() ? "add" : "error");
+}
+</script>
+
+<template>
+  <form @submit.prevent="add">
+    <button data-sound="none" data-plays="add error">Add</button>
+  </form>
+</template>
+```
+
+On a component they need [one root to land on](#save-changes-from-the-panel), or `v-bind="$attrs"`.
 
 `data-plays` lists what the code plays for that button. It makes no sound: it's how the panel knows what to show for it.
 

@@ -25,6 +25,7 @@ import { Different, Locked, Plan } from "./plan";
 import {
   addHelper,
   entryFor,
+  FILE,
   helperLines,
   linesFor,
   madeWith,
@@ -61,6 +62,8 @@ export interface Done {
   from: string;
   /** Whether the package was put in, and with what. */
   installed?: string;
+  /** Whether a dev server that's running has to start again for them. */
+  restart: boolean;
   /** Where the sounds are, and how many files. */
   folder: string;
   files: number;
@@ -171,10 +174,15 @@ function sure<T>(run: () => T): { is: T } | undefined {
 
 /** Where the preset's file goes when nobody knows where the app starts. */
 function besideCode(root: string, made: Made) {
-  const folder = ["src", "app"].find((name) => existsSync(join(root, name)));
+  const folder =
+    made.home ??
+    ["src", "app"]
+      .map((name) => join(root, name))
+      .find((path) => existsSync(path)) ??
+    root;
   const typed = existsSync(join(root, "tsconfig.json"));
   return {
-    path: join(root, folder ?? "", `sound-preset.${typed ? "ts" : "js"}`),
+    path: join(folder, `${FILE}.${typed ? "ts" : "js"}`),
     typed,
     from: entryFor(made),
   };
@@ -304,7 +312,7 @@ export async function add(
   const found = await named(asked);
 
   // What the app has now, as another preset takes the place of that one.
-  const start = sure(() => playedNow(new Project(root)));
+  const start = sure(() => playedNow(new Project(root, made.aliases)));
   const now: Now | undefined = start?.is;
   const { preset, notes, files } = await gather(now, found, {
     only,
@@ -326,6 +334,8 @@ export async function add(
     by = `${packageName} ${packageVersion}`;
   }
 
+  // Nuxt only serves a public folder that was there as it started.
+  const restart = made.name === "Nuxt" && !existsSync(join(root, made.files));
   const folder = join(root, placeFor(made, found.id));
   putFiles(folder, files);
 
@@ -334,6 +344,7 @@ export async function add(
     isOn: false,
     from: now?.start.from ?? entryFor(made),
     installed: by,
+    restart,
     folder: relative(root, folder),
     files: files.size,
     made: [],
@@ -347,7 +358,7 @@ export async function add(
     for (const path of plan.carryOut())
       done[isNew(path) ? "made" : "wrote"].push(relative(root, path));
   };
-  const project = () => new Project(root);
+  const project = () => new Project(root, made.aliases);
   const isOn =
     start &&
     sure(() => {
@@ -387,14 +398,17 @@ function byHand(
     existsSync(path) &&
     sure(() => {
       const plan = new Plan();
-      rewrite(new Project(root), path, preset, notes, plan);
+      rewrite(new Project(root, made.aliases), path, preset, notes, plan);
       return plan.carryOut();
     });
   if (!isIn) writeFileSync(path, presetFile(preset, notes, typed, from));
   done[isIn ? "wrote" : "made"].push(relative(root, path));
   const file = relative(root, path);
   return {
-    what: `One thing is left for you. Put this ${made.where}, with the way to ${file} from there:`,
-    lines: linesFor(made, `./${file.replace(/\.[jt]s$/, "")}`),
+    what: `One thing is left for you. Put this ${made.where}${made.home ? "" : `, with the way to ${file} from there`}:`,
+    lines: linesFor(
+      made,
+      made.home ? `~/${FILE}` : `./${file.replace(/\.[jt]s$/, "")}`,
+    ),
   };
 }

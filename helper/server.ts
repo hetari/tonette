@@ -17,6 +17,8 @@ interface Options {
   aliases?: Aliases;
   /** Whether it waits for the port, where one can start before another ends. */
   waits?: boolean;
+  /** Runs once it has answered who saves. */
+  saved?: () => void;
 }
 
 /**
@@ -26,16 +28,19 @@ interface Options {
 export function serve(
   root: string,
   restart: () => void,
-  { aliases, waits }: Options = {},
+  { aliases, waits, saved }: Options = {},
 ) {
   const port = portFor(root);
   const key = keyFor(root);
   const answer = answering(root, key, restart, aliases);
   let again: ReturnType<typeof setTimeout> | undefined;
   let isOver = false;
-  const server = createServer(
-    (request, response) => void answer(request, response),
-  );
+  const server = createServer((request, response) => {
+    // A moment later, so that the page has its answer.
+    if (saved && request.method === "POST")
+      response.once("finish", () => setTimeout(saved, 100));
+    void answer(request, response);
+  });
   const listen = () => server.listen(port, "127.0.0.1");
   // Another of its processes has it already.
   server.on("error", () => {

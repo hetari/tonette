@@ -64,6 +64,11 @@ function report(done: Done) {
       "",
       `The files it had before, at ${before}, are still there. You can delete them.`,
     );
+  if (done.restart)
+    say(
+      "",
+      "If your dev server is running, start it again. It only looks for a public folder then, and this app had none.",
+    );
   say(
     "",
     `${isOn ? "Start your app and press something. Buttons" : "Then buttons"}, switches, tabs, menus and dialogs sound by themselves, and on localhost there's a panel at the bottom right to change any of it.`,

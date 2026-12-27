@@ -118,6 +118,7 @@ function app(uses, files, { has = packageVersion } = {}) {
     ...files,
   };
   for (const [name, text] of Object.entries(all)) {
+    if (text === undefined) continue;
     mkdirSync(dirname(join(root, name)), { recursive: true });
     writeFileSync(join(root, name), text);
   }
@@ -523,11 +524,13 @@ test("Nuxt: says what goes in app.vue, and adds its module", async () => {
   const done = await it.add("upright");
   assert.ok(!done.isOn);
   assert.equal(done.from, "tonette/vue");
+  // It had no public folder, and has one the next time.
+  assert.equal(done.restart, true);
   assert.equal(done.left.length, 1);
-  assert.match(done.left[0].what, /app\.vue/);
+  assert.match(done.left[0].what, /in app\/app\.vue, .*<template>:$/);
   assert.deepEqual(done.left[0].lines, [
     'import { Sounds } from "tonette/vue";',
-    'import { preset } from "./app/sound-preset";',
+    'import { preset } from "~/sound-preset";',
     "",
     '<Sounds :preset="preset" />',
   ]);
@@ -536,10 +539,34 @@ test("Nuxt: says what goes in app.vue, and adds its module", async () => {
     it.read("nuxt.config.ts"),
     /modules: \["@nuxt\/image", "tonette\/nuxt"\],\n {2}vite: \{ plugins: \[\] \}/,
   );
-  // Once is enough.
+  // Once is enough, and with those lines in, the next one is on right away.
   const was = it.read("nuxt.config.ts");
-  await it.add("glass");
+  const [sounds, preset, , tag] = done.left[0].lines;
+  writeFileSync(
+    join(it.root, "app/app.vue"),
+    `<script setup lang="ts">\n${sounds}\n${preset}\n</script>\n\n<template>\n  ${tag}\n  <NuxtPage />\n</template>\n`,
+  );
+  const next = await it.add("glass");
+  assert.ok(next.isOn && !next.left.length && !next.restart);
+  assert.match(it.read("app/sound-preset.ts"), /name: "Glass"/);
   assert.equal(it.read("nuxt.config.ts"), was);
+
+  // Somewhere else, it can't be certain where that leads.
+  const moved = nuxt(
+    `export default defineNuxtConfig({ srcDir: "web/", modules: [] });\n`,
+  );
+  const [there] = (await moved.add("upright")).left;
+  assert.match(there.what, /your app\.vue.* from there:$/);
+  assert.match(there.lines[1], /"\.\/app\/sound-preset"/);
+  // Before Nuxt 4 it was at the top.
+  const old = nuxt("export default defineNuxtConfig({ modules: [] });\n", {
+    "app.vue": "<template><NuxtPage /></template>\n",
+    "app/app.vue": undefined,
+    "app/router.options.ts": "export default {};\n",
+  });
+  const [here] = (await old.add("upright")).left;
+  assert.match(here.what, /in app\.vue, /);
+  assert.ok(old.has("sound-preset.ts") && !old.has("app/sound-preset.ts"));
 
   const none = nuxt("export default defineNuxtConfig({ ssr: true });\n");
   const [, config] = (await none.add("upright")).left;
