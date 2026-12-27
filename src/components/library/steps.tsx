@@ -146,13 +146,13 @@ export function Steps({ siteUrl, asked }: { siteUrl: string; asked: Asked[] }) {
           <SoundPills
             sounds={HEARD}
             heard={heard.sound}
-            onPlay={(sound) =>
-              play(
+            onPlay={(sound) => {
+              const preset =
                 now.presets.find((id) => id === (heard.preset || chosen)) ??
-                  now.presets[0],
-                sound,
-              )
-            }
+                now.presets[0];
+              play(preset, sound);
+              track("library_play", { set: preset, sound, way: "pill" });
+            }}
           />
         }
       >

@@ -7,6 +7,7 @@ import { PresetCard } from "@/components/library/preset-card";
 import { Swap } from "@/components/swap";
 import { apps, type SetId } from "@/lib/library";
 import type { suggest } from "@/lib/library-suggest";
+import { track } from "@/lib/track";
 import type { useInTurn } from "@/lib/use-in-turn";
 
 const and = (words: string[]) => new Intl.ListFormat("en-GB").format(words);
@@ -54,9 +55,11 @@ export function Fits({
         <button
           type="button"
           data-in-turn
-          onClick={() =>
-            turn.now ? turn.stop() : turn.play(presets.map(({ id }) => id))
-          }
+          onClick={() => {
+            if (turn.now) return turn.stop();
+            track("library_play_all", { what: "presets" });
+            turn.play(presets.map(({ id }) => id));
+          }}
           className={buttonClass("quiet", "pl-3")}
         >
           <Swap
