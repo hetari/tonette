@@ -38,6 +38,30 @@ export interface Work extends Family {
   pointing?: { [name: string]: boolean };
 }
 
+/** Copies the fields named here. TypeScript asks for every one of `T`. */
+export const only =
+  <T extends object>(fields: Record<keyof T, true>) =>
+  (from: T) =>
+    Object.fromEntries(
+      Object.keys(fields).map((key) => [key, from[key as keyof T]]),
+    ) as T;
+
+/**
+ * All of the work and nothing else. This is the one list of what's in it: what
+ * saves, reads, compares and undoes it goes by it.
+ */
+export const workOf = only<Work>({
+  base: true,
+  mix: true,
+  match: true,
+  parts: true,
+  hover: true,
+  pointing: true,
+  links: true,
+  edits: true,
+  detached: true,
+});
+
 export interface Match {
   /** As people say it: linear.app. None for CSS on its own. */
   site?: string;
@@ -79,31 +103,16 @@ export function same(a: unknown, b: unknown): boolean {
   );
 }
 
-export const pack = ({
-  base,
-  mix,
-  match,
-  parts,
-  hover,
-  pointing,
-  ...family
-}: Work): Saved => ({
+export const pack = (work: Work): Saved => ({
+  ...workOf(work),
   base: Object.fromEntries(
     soundIds.flatMap((id) => {
-      const changes = Object.entries(base[id]).filter(
+      const changes = Object.entries(work.base[id]).filter(
         ([key, value]) => value !== originals[id][key as keyof Sound],
       );
       return changes.length ? [[id, Object.fromEntries(changes)]] : [];
     }),
   ),
-  mix,
-  match,
-  parts,
-  hover,
-  pointing,
-  links: family.links,
-  edits: family.edits,
-  detached: family.detached,
 });
 
 function complete(changes: Differences | undefined, from: Sounds): Sounds {
@@ -269,15 +278,9 @@ export function unpack(saved: Saved | Apart | Before): Work {
   // A match saved before it had what was found is only its sounds now.
   if (!("base" in saved)) return link(convert(saved));
   if (!("links" in saved)) return { ...link(read(saved)), match: saved.match };
-  return {
+  return workOf({
+    ...saved,
     base: complete(saved.base, originals),
     mix: { ...flat, ...saved.mix },
-    links: saved.links,
-    edits: saved.edits,
-    detached: saved.detached,
-    match: saved.match,
-    parts: saved.parts,
-    hover: saved.hover,
-    pointing: saved.pointing,
-  };
+  });
 }

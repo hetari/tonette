@@ -189,7 +189,8 @@ src/
       check.ts               finds problems in the set, and fixes them
       render.ts              draws the waveform and makes the WAV file
     studio/                  what's being edited, kept and said in an app's code
-      store.ts               the sounds being edited, and their history
+      store.ts               the sounds being edited, and every way to change them
+      history.ts             undo and redo, and which changes count as one
       saved.ts               what the browser keeps, and older versions of it
       parts.ts               what someone picked on the page, and its sound
       changes.ts             what an app's code says is different, and the sounds from it

@@ -26,6 +26,15 @@ import {
 } from "../sound/family";
 import { hoverFrom } from "./changes";
 import {
+  aboutOf,
+  makeHistory,
+  type About,
+  type Kept,
+  type Made,
+  type Step,
+  type Steps,
+} from "./history";
+import {
   hasOwn,
   difference,
   howItDiffers,
@@ -36,7 +45,15 @@ import {
   type Part,
   type Parts,
 } from "./parts";
-import { pack, same, unpack, type Match, type Saved, type Work } from "./saved";
+import {
+  pack,
+  same,
+  unpack,
+  workOf,
+  type Match,
+  type Saved,
+  type Work,
+} from "./saved";
 import {
   applyMix,
   flat,
@@ -48,29 +65,7 @@ import {
 import { soundNames } from "../sound/about";
 import { originals, soundIds, type SoundId } from "../sound/sounds";
 
-/** The work on the other side of one change. */
-interface Step extends Work {
-  /** The change, as in "Undo Tap pitch". */
-  label: string;
-  /** What the panel shows for it. Left out, it stays where it is. */
-  about?: SoundId | "all";
-  /** The same for a part of an app, by its name. */
-  part?: string;
-  /** Whether the checker made it. */
-  fix?: boolean;
-}
-
-interface State extends Work {
-  /** The set as it came, with the sliders for all sounds. */
-  own: Sounds;
-  /** That, after the linked changes. */
-  set: Sounds;
-  /** What plays: the set, with what's different about single sounds. */
-  sounds: Sounds;
-  /** The changes undo goes back through, the latest one last. */
-  past: Step[];
-  /** The changes redo brings back, the next one last. */
-  future: Step[];
+interface State extends Kept {
   /** Whether the panel has all sounds, or only one. */
   all: boolean;
   /** That one, and with all sounds the last one played. */
@@ -84,8 +79,7 @@ interface State extends Work {
 // The name it had at first, so what people saved then still loads.
 const STORAGE_KEY = "ui-sounds";
 const HISTORY_KEY = "ui-sounds-history";
-// How many changes can be undone.
-const STEPS = 100;
+
 let initial: State = {
   base: originals,
   mix: flat,
@@ -104,7 +98,7 @@ let initial: State = {
 let lastOwn: { base: Sounds; mix: Mix; own: Sounds } | undefined;
 let lastSet: { own: Sounds; links: Links; set: Sounds } | undefined;
 /** Works out the sounds, and only the parts that changed. */
-function derive(work: Work): Pick<State, "own" | "set" | "sounds"> {
+function derive(work: Work): Made {
   const { base, mix, links } = work;
   if (lastOwn?.base !== base || lastOwn.mix !== mix)
     lastOwn = { base, mix, own: applyMix(base, mix) };
@@ -115,25 +109,19 @@ function derive(work: Work): Pick<State, "own" | "set" | "sounds"> {
   return { own, set, sounds: applyOwn(set, work) };
 }
 
-type SavedStep = Saved & Omit<Step, keyof Work>;
+type SavedStep = Saved & About;
 
-const packStep = ({ label, about, part, fix, ...work }: Step): SavedStep => ({
-  ...pack(work),
-  label,
-  about,
-  part,
-  fix,
+const packStep = (step: Step): SavedStep => ({
+  ...pack(step),
+  ...aboutOf(step),
 });
 
 const unpackStep = (saved: SavedStep): Step => ({
   ...unpack(saved),
-  label: saved.label,
-  about: saved.about,
-  part: saved.part,
-  fix: saved.fix,
+  ...aboutOf(saved),
 });
 
-function loadHistory(): Pick<State, "past" | "future"> {
+function loadHistory(): Steps {
   try {
     const { past, future } = JSON.parse(localStorage.getItem(HISTORY_KEY)!);
     return { past: past.map(unpackStep), future: future.map(unpackStep) };
@@ -217,62 +205,17 @@ export function useStudio() {
   return useSyncExternalStore(subscribe, get, () => initial);
 }
 
-// One drag is one change, however many values it goes through. So is a run of
-// key presses on the same control, and a double-click.
-const PAUSE = 800;
-const DOUBLE = 400;
-let press = 0;
-let pressedAt = -DOUBLE;
-let pressed = false;
-let stream: {
-  control: string;
-  press: number;
-  time: number;
-  /** Everything as it was when the drag began. */
-  start: State;
-} | null = null;
+const history = makeHistory<State>();
 
 if (typeof window !== "undefined") {
   window.addEventListener(
     "pointerdown",
-    ({ timeStamp }) => {
-      if (timeStamp - pressedAt > DOUBLE) press++;
-      pressedAt = timeStamp;
-      pressed = true;
-    },
+    ({ timeStamp }) => history.pressDown(timeStamp),
     true,
   );
   for (const end of ["pointerup", "pointercancel"])
-    window.addEventListener(end, () => (pressed = false), true);
+    window.addEventListener(end, history.letGo, true);
 }
-
-const workOf = ({
-  base,
-  mix,
-  links,
-  edits,
-  detached,
-  match,
-  parts,
-  hover,
-  pointing,
-}: Work): Work => ({
-  base,
-  mix,
-  links,
-  edits,
-  detached,
-  match,
-  parts,
-  hover,
-  pointing,
-});
-
-const sameSet = (a: Work, b: Work) =>
-  same(
-    [a.base, a.mix, a.links, a.detached, a.match, a.parts, a.hover, a.pointing],
-    [b.base, b.mix, b.links, b.detached, b.match, b.parts, b.hover, b.pointing],
-  );
 
 /**
  * Takes over what another tab has saved. Anything done here saves all of it
@@ -284,7 +227,7 @@ function takeOver({ key, newValue }: StorageEvent) {
   if (key === STORAGE_KEY)
     try {
       const work = workOf(unpack(JSON.parse(newValue)));
-      if (sameSet(work, state) && same(work.edits, state.edits)) return;
+      if (same(work, workOf(state))) return;
       state = { ...state, ...work, ...derive(work) };
     } catch {
       return;
@@ -293,7 +236,7 @@ function takeOver({ key, newValue }: StorageEvent) {
     state = { ...state, ...loadHistory() };
     savedPast = state.past;
   } else return;
-  stream = null;
+  history.end();
   listeners.forEach((listener) => listener());
 }
 
@@ -305,54 +248,25 @@ if (typeof window !== "undefined") {
   });
 }
 
-/** Where a drag began, if this is still the same one. */
-const startOf = (control: string | undefined) =>
-  stream?.control === control &&
-  stream?.press === press &&
-  (pressed || performance.now() - stream.time < PAUSE)
-    ? stream.start
-    : null;
-
 /**
  * Every change to the sounds goes through here, so all of them can be undone.
  * `control` is what's being dragged, for changes that come in a stream.
  */
-function change(
-  part: Partial<Work>,
-  { control, ...step }: Omit<Step, keyof Work> & { control?: string },
-) {
+function change(part: Partial<Work>, what: About & { control?: string }) {
   const now = get();
   const time = performance.now();
   const next: Work = { ...workOf(now), ...part };
-  const start = startOf(control);
-  const made = derive(next);
-
-  if (start && sameSet(start, next) && same(start.sounds, made.sounds)) {
-    // Dragged back to where it started: nothing happened.
-    stream = null;
-    const { own, set: before, sounds, past, future } = start;
-    return set({ ...workOf(start), own, set: before, sounds, past, future });
-  }
-  if (!start && sameSet(now, next) && same(now.edits, next.edits)) return;
-  stream = control ? { control, press, time, start: start ?? now } : null;
-  set({
-    ...next,
-    ...made,
-    ...(!start && {
-      past: [...now.past, { ...workOf(now), ...step }].slice(-STEPS),
-      future: [],
-    }),
-  });
+  const made = history.change(now, { ...next, ...derive(next) }, what, time);
+  if (made) set(made);
 }
 
-function step(from: "past" | "future", to: "past" | "future") {
+function step(from: keyof Steps, to: keyof Steps) {
   const now = get();
-  const taken = now[from].at(-1);
+  const taken = history.step(now, from, to);
   if (!taken) return;
-  const { label, about, part, fix } = taken;
-  const work = workOf(taken);
-  const shown = part && (taken.parts?.[part] ?? now.parts?.[part]);
-  stream = null;
+  const { work, steps } = taken;
+  const { label, about, part } = taken.about;
+  const shown = part && (work.parts?.[part] ?? now.parts?.[part]);
   set({
     ...work,
     ...derive(work),
@@ -365,8 +279,7 @@ function step(from: "past" | "future", to: "past" | "future") {
       : about
         ? undefined
         : now.picked,
-    [from]: now[from].slice(0, -1),
-    [to]: [...now[to], { ...workOf(now), label, about, part, fix }],
+    ...steps,
   });
   return label;
 }
@@ -528,7 +441,10 @@ function changeSetting(
   const { active } = now;
   const control = `${active} ${key}`;
   // From where the drag began, so nothing is lost on the way to an end.
-  const { links, edits, detached } = make(startOf(control) ?? now, active);
+  const { links, edits, detached } = make(
+    history.startOf(control, performance.now()) ?? now,
+    active,
+  );
   change(
     { links, edits, detached },
     {

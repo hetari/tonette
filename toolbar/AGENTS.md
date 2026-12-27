@@ -2,6 +2,7 @@
 
 For `toolbar/`, `runtime/`, `package/`, `src/components/panel/` and `src/lib/studio/`. Saving to people's code and the update notice are in `helper/AGENTS.md`.
 
+- A new field of what someone makes goes in `Work` and in the list under it, `workOf` in `src/lib/studio/saved.ts`: saving, comparing and undo go by that. `src/lib/studio/history.ts` has undo and drags, and gets the time from `store.ts`, so it's tested without a browser.
 - The closed panel is one button, "Edit" and "All sounds" or the sound's name. What's only useful with the settings in view stays in the panel. The panel always starts closed.
 - "Try it out" (`try-note.tsx`) comes once in every session, whatever someone made before: it's marked in `sessionStorage` as it appears, or once the panel opens, so a reload never repeats it. It goes when the panel opens. `try-note-ink.ts` has it as outlines, from Shantell Sans, so no font is loaded for it, and a mask follows the pen to write it in over 1.4 seconds. That's the one entrance that may take so long.
 - The panel has two levels: all sounds (presets and a few sliders) and one sound (every setting). Every setting is linked by default: changing it on one sound moves all of them (`src/lib/sound/family.ts`). It can be detached per setting of a sound, never per sound, and then nothing but its own slider, Reset, Clear edits and undo changes it. Linking it again keeps the difference, and must not change any other sound.
