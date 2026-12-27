@@ -18,7 +18,8 @@ import {
 import { same } from "@/lib/studio/saved";
 import { movedTo } from "@/lib/studio/saving";
 import { packageName } from "@/lib/site/site";
-import { soundIds, soundNames, type SoundId } from "@/lib/sound/sounds";
+import { soundNames } from "@/lib/sound/about";
+import { soundIds, type SoundId } from "@/lib/sound/sounds";
 import { newsFor, withPicked, type Panel, type Saving } from "./changes";
 import { allOf, partOf } from "./find";
 import { declared } from "./heard";

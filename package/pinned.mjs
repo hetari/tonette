@@ -152,7 +152,10 @@ function pinned(root) {
     : first;
 }
 
-/** Works everything out as it is now, and compares it with what's pinned. */
+/**
+ * Works everything out as it is now, and compares it with what's pinned.
+ * `ids` are all the sounds there are.
+ */
 export async function check(root) {
   const { outputFiles } = await build({
     absWorkingDir: root,
@@ -176,10 +179,13 @@ export { originals, presets } from "@/lib/sound/sounds";`,
   const now = Object.fromEntries(
     cases.map((all) => [JSON.stringify(all), whole(originals, all)]),
   );
-  return compare(pinned(root), JSON.parse(JSON.stringify(now)), {
-    defaults,
-    stepOf: (key) => controls.get(key)?.step ?? 0,
-  });
+  return {
+    ids: Object.keys(originals),
+    ...compare(pinned(root), JSON.parse(JSON.stringify(now)), {
+      defaults,
+      stepOf: (key) => controls.get(key)?.step ?? 0,
+    }),
+  };
 }
 
 /** What to say about differences, with the first few of them. */

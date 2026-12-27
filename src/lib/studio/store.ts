@@ -45,7 +45,8 @@ import {
   withValues,
   type Mix,
 } from "../sound/set";
-import { originals, soundIds, soundNames, type SoundId } from "../sound/sounds";
+import { soundNames } from "../sound/about";
+import { originals, soundIds, type SoundId } from "../sound/sounds";
 
 /** The work on the other side of one change. */
 interface Step extends Work {

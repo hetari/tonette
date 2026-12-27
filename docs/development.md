@@ -76,11 +76,12 @@ Its default has to leave a sound as it is without the setting, and every sound a
 
 ## Add a sound
 
-1. Add it to `drafts` and `soundNames` in `src/lib/sound/sounds.ts`, and to the table in `package/README.md`.
-2. Give it an example in `src/lib/site/examples.ts`, and build that in `src/components/home/examples/`.
-3. If it plays often, add it to its list in `src/lib/sound/limits.ts`. If it repeats quickly, add it to `QUICK` in `src/lib/sound/match.ts` too.
-4. Run the sound checker on the site. The originals should have nothing to fix.
-5. Run `pnpm test`. The site counts its sounds, and this names each line in the guides where the number is now wrong.
+1. Add it to `drafts` in `src/lib/sound/sounds.ts`. `pnpm typecheck` then names each place that has to know it, which are the next two.
+2. Say what it means: how often it plays in `src/lib/sound/traits.ts`, and its name, its group and what it's for in `src/lib/sound/about.ts`. The limits, the checker, the menus, the panel and `llms.txt` go by those. If it can be mixed up with one that means the opposite, add the two to `opposites` there. If a word on a button gives it away, add that to `MEANS` in `toolbar/find.ts`.
+3. Say what happens when something real plays it, in `jobs` in `src/lib/sound/struck/jobs.ts`.
+4. Give it an example in `src/lib/site/examples.ts`, and build that in `src/components/home/examples/`. Add it to the table in `package/README.md`, too.
+5. Run the sound checker on the site. The originals should have nothing to fix.
+6. Run `pnpm test`. The site counts its sounds, and this names each line in the guides where the number is now wrong.
 
 Give the new sound its own `pitch`, `clickTone`, `clickLength` and `cutoff`, even where they can't be heard yet. That's what keeps it different from the rest when a preset turns those parts up.
 

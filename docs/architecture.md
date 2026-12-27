@@ -178,6 +178,8 @@ src/
       tune.ts                puts a set on one scale and one beat
       ranges.ts              the slider ranges that tuning needs
       struck/                the preset that works out what's really struck
+      traits.ts              how often each plays, and what else a set goes by
+      about.ts               what each means, in words, for the panel and the site
       match.ts               gives every sound a preset's character
       limits.ts              how loud and long each sound can be
       check.ts               finds problems in the set, and fixes them

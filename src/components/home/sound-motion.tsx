@@ -7,7 +7,8 @@ import { useMoves } from "@/components/home/moves";
 import { designSound, easings, startingDesign } from "@/lib/matching/design";
 import { animate, motion, motionCss } from "@/lib/sound/motion";
 import { setFrom } from "@/lib/sound/set";
-import { soundNames, type SoundId } from "@/lib/sound/sounds";
+import { soundNames } from "@/lib/sound/about";
+import type { SoundId } from "@/lib/sound/sounds";
 import {
   current,
   playOther,

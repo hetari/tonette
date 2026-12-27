@@ -1,10 +1,11 @@
+import { groupTitles } from "../sound/about";
 import type { SoundId } from "../sound/sounds";
 
 /** The live examples, in page order: their words and the sounds they play. */
 export const exampleGroups = [
   {
     id: "press",
-    title: "Pressing",
+    title: groupTitles.press,
     examples: [
       {
         id: "buttons",
@@ -66,7 +67,7 @@ export const exampleGroups = [
   },
   {
     id: "write",
-    title: "Writing",
+    title: groupTitles.write,
     examples: [
       {
         id: "typing",
@@ -104,7 +105,7 @@ export const exampleGroups = [
   },
   {
     id: "move",
-    title: "Moving",
+    title: groupTitles.move,
     examples: [
       {
         id: "reorder",
@@ -129,7 +130,7 @@ export const exampleGroups = [
   },
   {
     id: "open",
-    title: "Opening",
+    title: groupTitles.open,
     examples: [
       {
         id: "menus",
@@ -153,7 +154,7 @@ export const exampleGroups = [
   },
   {
     id: "outcome",
-    title: "Outcomes",
+    title: groupTitles.outcome,
     examples: [
       {
         id: "success",
@@ -197,7 +198,7 @@ export const exampleGroups = [
   },
   {
     id: "wait",
-    title: "Waiting",
+    title: groupTitles.wait,
     examples: [
       {
         id: "upload",
@@ -228,7 +229,7 @@ export const exampleGroups = [
   },
   {
     id: "people",
-    title: "People",
+    title: groupTitles.people,
     examples: [
       {
         id: "notifications",
@@ -261,7 +262,7 @@ export const exampleGroups = [
     ],
   },
 ] as const satisfies readonly {
-  id: string;
+  id: keyof typeof groupTitles;
   title: string;
   examples: readonly {
     id: string;
@@ -273,9 +274,3 @@ export const exampleGroups = [
 
 export type ExampleId =
   (typeof exampleGroups)[number]["examples"][number]["id"];
-
-/** Every sound under its group's title, for the panel's list. */
-export const soundGroups = exampleGroups.map(({ title, examples }) => ({
-  title,
-  sounds: examples.flatMap(({ sounds }): readonly SoundId[] => sounds),
-}));

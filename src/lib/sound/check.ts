@@ -1,29 +1,14 @@
+import { opposites, soundNames } from "./about";
 import type { Sound } from "./engine";
 import { length } from "./engine";
 import { controls, toPosition, toValue, type SliderControl } from "./controls";
 import { levelOf, limits, QUIET, SHARP_UNDER } from "./limits";
 import { render } from "./render";
-import { soundIds, soundNames, type SoundId } from "./sounds";
+import { soundIds, type SoundId } from "./sounds";
 import { nearestPitch } from "./tune";
 
 // Listens to the finished audio instead of reading the settings, so it hears
 // what people will: two sounds with different settings can still sound alike.
-
-// Mixing these up means misreading what happened, so they have to be further
-// apart than the rest.
-const OPPOSITES: [SoundId, SoundId][] = [
-  ["success", "failure"],
-  ["success", "error"],
-  ["success", "warning"],
-  ["accept", "error"],
-  ["error", "warning"],
-  ["failure", "warning"],
-  ["complete", "failure"],
-  ["record", "stop"],
-  ["connect", "disconnect"],
-  ["answer", "hangup"],
-  ["info", "warning"],
-];
 
 // Average difference in decibels, over what can be heard of either sound. The
 // same sound a semitone higher is about 3.5 away, and two semitones about 7.
@@ -246,7 +231,7 @@ export async function check(sounds: Record<SoundId, Sound>) {
       },
     });
   };
-  for (const [a, b] of OPPOSITES) alike(a, b, OPPOSITE_ALIKE);
+  for (const [a, b] of opposites) alike(a, b, OPPOSITE_ALIKE);
 
   for (const id of soundIds) {
     const { loudness, heardFor, sharpness } = results[id];
@@ -326,7 +311,7 @@ export async function check(sounds: Record<SoundId, Sound>) {
 
   soundIds.forEach((a, i) => {
     for (const b of soundIds.slice(i + 1))
-      if (!OPPOSITES.some((pair) => pair.includes(a) && pair.includes(b)))
+      if (!opposites.some((pair) => pair.includes(a) && pair.includes(b)))
         alike(a, b, ALIKE);
   });
   return problems;

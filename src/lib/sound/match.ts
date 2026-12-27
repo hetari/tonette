@@ -1,6 +1,7 @@
 import { controls, toPosition, toValue, type SliderControl } from "./controls";
 import type { Sound } from "./engine";
 import { drafts, soundIds, type SoundId } from "./sounds";
+import { traits } from "./traits";
 
 // Keeps the sounds a family. Giving them all a character doesn't copy its
 // settings to each: it's a move, and every sound makes that move from its own
@@ -117,31 +118,6 @@ const APART = [
   "volume",
 ] as const;
 
-// They play many times a second, so they stay one note whatever the preset.
-export const QUICK: SoundId[] = [
-  "tick",
-  "type",
-  "step",
-  "digit",
-  "progress",
-  "count",
-];
-
-// Their slide says which way something went, so they keep it unless the
-// preset has one of its own.
-const SLIDES: SoundId[] = [
-  "open",
-  "expand",
-  "dialog",
-  "like",
-  "delete",
-  "lift",
-  "drop",
-  "refresh",
-  "send",
-  "answer",
-];
-
 /** Whether a slide goes on for as long as the sound does. */
 export const slidesOn = ({ bend, bendTime, decay }: Sound) =>
   bend !== 0 && bendTime >= decay;
@@ -224,7 +200,7 @@ export function inCharacter(preset: Sound): Sounds {
     const longer = original.decay / drafts.tap.decay;
     sound.decay = within("decay", ease(preset.decay * longer, preset.decay));
 
-    if (original.notes > 1 || QUICK.includes(id)) {
+    if (original.notes > 1 || traits[id].quick) {
       sound.notes = original.notes;
       sound.interval = original.interval;
       sound.gap = original.gap;
@@ -234,7 +210,7 @@ export function inCharacter(preset: Sound): Sounds {
         "bendTime",
         (preset.bendTime * sound.decay) / preset.decay,
       );
-    if (SLIDES.includes(id) && preset.bend === 0) {
+    if (traits[id].slides && preset.bend === 0) {
       if (preset.material === "none") {
         sound.bend = original.bend;
         sound.bendTime = original.bendTime;
@@ -247,7 +223,7 @@ export function inCharacter(preset: Sound): Sounds {
       }
     }
     // An old console says which way it went with the notes it runs through.
-    if (preset.wave === "pulse" && SLIDES.includes(id) && original.notes === 1)
+    if (preset.wave === "pulse" && traits[id].slides && original.notes === 1)
       sound.interval = -Math.sign(original.bend) * Math.abs(preset.interval);
     // With no tone the click is the whole sound, so it's as long as the tone
     // would have been: short for typing, long for a notification.
@@ -271,7 +247,7 @@ export function inCharacter(preset: Sound): Sounds {
         const way =
           original.notes > 1
             ? original.interval
-            : SLIDES.includes(id)
+            : traits[id].slides
               ? -original.bend
               : 0;
         sound.swell = within(

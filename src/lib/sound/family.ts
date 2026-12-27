@@ -1,6 +1,6 @@
 import { controls } from "./controls";
 import { unnamed, type Sound } from "./engine";
-import { applyMoves, moveTo, QUICK, type Moves, type Sounds } from "./match";
+import { applyMoves, moveTo, type Moves, type Sounds } from "./match";
 import {
   applyEdits,
   editBetween,
@@ -10,6 +10,7 @@ import {
   type SoundEdits,
 } from "./set";
 import { soundIds, type SoundId } from "./sounds";
+import { traits } from "./traits";
 import { BEAT, nearestInterval, nearestPitch, onBeat } from "./tune";
 
 // Every setting of every sound is linked: changing it on one changes it on
@@ -50,7 +51,7 @@ function isSwapped(key: Key) {
 /** Sounds with the same group change together. */
 export const groupOf = (own: Sounds, id: SoundId, key: Key) =>
   // Some play many times a second, so a second note elsewhere isn't for them.
-  key === "notes" && QUICK.includes(id)
+  key === "notes" && traits[id].quick
     ? `quick ${own[id][key]}`
     : `${own[id][key]}`;
 

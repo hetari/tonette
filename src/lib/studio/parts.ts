@@ -1,4 +1,5 @@
 import { madeFrom } from "./changes";
+import { about } from "../sound/about";
 import { isReal, type Sound } from "../sound/engine";
 import type { Sounds } from "../sound/match";
 import type { Place } from "./saving";
@@ -134,21 +135,9 @@ export const nameInCode = (key: string, part: Part) =>
 export const changedOnly = (parts: Parts): Parts =>
   Object.fromEntries(Object.entries(parts).filter(([, one]) => isChanged(one)));
 
-/** The sounds for something that can also fail. */
-const CAN_FAIL: SoundId[] = [
-  "copy",
-  "success",
-  "send",
-  "delete",
-  "add",
-  "undo",
-  "accept",
-  "complete",
-];
-
 /** Whether its sound is for what comes of a press, and not for the press. */
 export const isOutcome = ({ from, where }: Part) =>
-  !!where?.asks && !!from && CAN_FAIL.includes(from);
+  !!where?.asks && !!from && !!about[from]?.canFail;
 
 /** What a part plays. */
 export const partSound = (sounds: Sounds, part: Part): Sound =>

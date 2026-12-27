@@ -20,7 +20,8 @@ import { Bars, useLevels } from "@/components/panel/waveform";
 import { controls, snap, toPosition, toValue } from "@/lib/sound/controls";
 import type { SliderControl } from "@/lib/sound/controls";
 import { length } from "@/lib/sound/engine";
-import { originals, soundNames } from "@/lib/sound/sounds";
+import { soundNames } from "@/lib/sound/about";
+import { originals } from "@/lib/sound/sounds";
 import { cn } from "@/lib/utils";
 
 const slider = (key: "pitch" | "decay" | "notes") =>

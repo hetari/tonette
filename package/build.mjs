@@ -37,11 +37,11 @@ const { packageName, packageVersion, homeUrl } = await (async () => {
   }).outputText;
   return import(`data:text/javascript,${encodeURIComponent(js)}`);
 })();
-const sources = read("src/lib/sound/sounds.ts");
-const [, listed] = sources.match(
-  /soundNames: Record<SoundId, string> = \{([^}]*)\}/,
-);
-const ids = [...listed.matchAll(/^\s*(\w+):/gm)].map(([, id]) => id);
+
+// The same few words in an app's code have to give the same sounds for good, or
+// an update would change them.
+const { ids, differences, added } = await check(root);
+if (differences.length) throw new Error(saying(differences));
 
 // What people read about it has to be about this version.
 for (const id of ids)
@@ -49,11 +49,6 @@ for (const id of ids)
     throw new Error(`package/README.md doesn't mention the sound "${id}".`);
 if (!read("CHANGELOG.md").includes(`## ${packageVersion}`))
   throw new Error(`CHANGELOG.md has nothing about ${packageVersion}.`);
-
-// The same few words in an app's code have to give the same sounds for good, or
-// an update would change them.
-const { differences, added } = await check(root);
-if (differences.length) throw new Error(saying(differences));
 
 /**
  * An app with React lends the panel its own, and any other gets one that comes
@@ -132,6 +127,26 @@ const result = await build({
 for (const file of Object.keys(result.metafile.inputs))
   if (/^src\/lib\/site\/track\.ts$|node_modules\/three\//.test(file))
     throw new Error(`${file} is only for the site, and got into the package.`);
+
+// The panel and its words are only for development, so what an app loads in
+// production can't have any of them. Its own chunks do, and it's asked for by name.
+const { outputs } = result.metafile;
+const loaded = ["index.js", "vue.js", "vanilla.js", "plain.js"].map(
+  (name) => `dist/${name}`,
+);
+for (const path of loaded) {
+  const { imports, inputs } = outputs[path];
+  for (const file of Object.keys(inputs))
+    if (/^toolbar\/|^src\/lib\/sound\/about\.ts$/.test(file))
+      throw new Error(`${file} is for the panel, and got into ${path}.`);
+  for (const next of imports)
+    if (
+      !next.external &&
+      !loaded.includes(next.path) &&
+      !/\/(panel|own-react)\.js$/.test(next.path)
+    )
+      loaded.push(next.path);
+}
 
 /** Only the classes used by what went into the panel. */
 async function styles() {

@@ -7,6 +7,7 @@ const { outputFiles } = await build({
   stdin: {
     contents: `
       export { GET } from "@/app/llms.txt/route";
+      export { soundGroups } from "@/lib/sound/about";
       export { controls } from "@/lib/sound/controls";
       export { exampleGroups } from "@/lib/site/examples";
       export { soundTotal } from "@/lib/site/facts";
@@ -28,6 +29,7 @@ const {
   examples,
   moments,
   sets,
+  soundGroups,
   soundTotal,
   things,
 } = await import(
@@ -151,6 +153,16 @@ const pages = globSync("src/app/**/page.tsx")
   .filter((file) => !file.includes("["))
   .filter((file) => !readFileSync(file, "utf8").includes("index: false"))
   .map((file) => file.slice("src/app".length, -"/page.tsx".length) || "/");
+
+test("every sound has an example, in its own group", () => {
+  assert.deepEqual(
+    exampleGroups.map(({ title, examples }) => ({
+      title,
+      sounds: examples.flatMap(({ sounds }) => sounds),
+    })),
+    soundGroups,
+  );
+});
 
 test("llms.txt has every page", async () => {
   const text = await GET().text();

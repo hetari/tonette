@@ -13,7 +13,8 @@ import { Waveform } from "@/components/panel/waveform";
 import { length } from "@/lib/sound/engine";
 import { same } from "@/lib/studio/saved";
 import { plain } from "@/lib/studio/parts";
-import { soundNames, type SoundId } from "@/lib/sound/sounds";
+import { soundNames } from "@/lib/sound/about";
+import type { SoundId } from "@/lib/sound/sounds";
 import {
   current,
   pick,

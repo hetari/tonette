@@ -8,7 +8,6 @@ import {
 import { Segmented } from "@/components/segmented";
 import { SoundMenu } from "@/components/panel/sound-menu";
 import { SwitchTrack } from "@/components/switch";
-import { soundGroups } from "@/lib/site/examples";
 import {
   changedOnly,
   hasOwn,
@@ -20,7 +19,8 @@ import {
   type Part,
   type Parts,
 } from "@/lib/studio/parts";
-import { soundNames, type SoundId } from "@/lib/sound/sounds";
+import { about, soundGroups, soundNames } from "@/lib/sound/about";
+import type { SoundId } from "@/lib/sound/sounds";
 import {
   hearFirst,
   keepUp,
@@ -39,7 +39,6 @@ import {
 import { cn } from "@/lib/utils";
 import {
   allOf,
-  DOES,
   mayDo,
   partOf,
   pickedFrom,
@@ -738,14 +737,14 @@ function SoundRow({
   const nameOf = (choice: Option) => {
     if (choice === "none") return "Silent";
     if (choice === "more") return "More sounds";
-    return (does && !all && DOES[choice]) || soundNames[choice];
+    return (does && !all && about[choice].does) || soundNames[choice];
   };
   // It's silent because nobody has said yet what it does.
   const isNew = does && value === "none" && !adjusted;
   const name = isNew
     ? "Choose"
-    : value !== "none" && does && DOES[value as SoundId]
-      ? DOES[value as SoundId]!
+    : value !== "none" && does && about[value as SoundId].does
+      ? about[value as SoundId].does!
       : nameOf(value);
   return (
     <SoundMenu<Option>
@@ -799,7 +798,8 @@ function SoundRow({
           setAll(true);
           return true;
         }
-        if (does && !all && choice in DOES) onAnswer(choice as SoundId);
+        if (does && !all && about[choice as SoundId]?.does)
+          onAnswer(choice as SoundId);
         else playInstead(choice === "none" ? null : choice);
       }}
       buttonClassName={cn(ROW, "hover:bg-control-hover")}

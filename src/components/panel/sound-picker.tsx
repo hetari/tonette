@@ -3,8 +3,8 @@
 import { useState, type ReactNode } from "react";
 import { IconChevronDownMedium } from "@/components/icons";
 import { SoundMenu } from "@/components/panel/sound-menu";
-import { soundGroups } from "@/lib/site/examples";
-import { soundNames, type SoundId } from "@/lib/sound/sounds";
+import { soundGroups, soundNames } from "@/lib/sound/about";
+import type { SoundId } from "@/lib/sound/sounds";
 import { useStudio } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
 

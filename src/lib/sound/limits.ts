@@ -1,27 +1,9 @@
 import { contacts, PAIR, passing, ringing, type Sound } from "./engine";
 import type { SoundId } from "./sounds";
+import { traits } from "./traits";
 
 // How loud and long a sound can be before it bothers people, and a quick way
 // to tell from its settings.
-
-/** How often a sound plays decides how long and loud it can be. */
-const CONSTANT: SoundId[] = ["tick", "type", "step", "digit", "progress"];
-const FREQUENT: SoundId[] = [
-  "tap",
-  "toggle",
-  "select",
-  "check",
-  "open",
-  "expand",
-  "swipe",
-  "lift",
-  "drop",
-  "copy",
-  "undo",
-  "send",
-  "like",
-  "count",
-];
 
 // Set by measuring the originals and every preset, which are just inside
 // them at the volume they come with.
@@ -35,12 +17,7 @@ export const QUIET = -42;
 /** How far under its limit a sharp sound has to stay. */
 export const SHARP_UNDER = 4;
 
-export const levelOf = (id: SoundId) =>
-  CONSTANT.includes(id)
-    ? limits.constant
-    : FREQUENT.includes(id)
-      ? limits.frequent
-      : limits.rare;
+export const levelOf = (id: SoundId) => limits[traits[id].often];
 
 const STEP = 0.01;
 /** Decibels, from a power. */

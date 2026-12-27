@@ -6,7 +6,7 @@ import {
   sites,
   versus,
 } from "@/lib/site/compare";
-import { soundGroups } from "@/lib/site/examples";
+import { soundGroups } from "@/lib/sound/about";
 import { soundTotal } from "@/lib/site/facts";
 import { howTos } from "@/lib/site/how-to";
 import {

@@ -5,8 +5,8 @@ import {
   type Parts,
   type Where,
 } from "@/lib/studio/parts";
-import { soundGroups } from "@/lib/site/examples";
-import { soundIds, soundNames, type SoundId } from "@/lib/sound/sounds";
+import { about, soundGroups, soundNames } from "@/lib/sound/about";
+import { soundIds, type SoundId } from "@/lib/sound/sounds";
 import {
   ANY,
   FIELD,
@@ -951,18 +951,6 @@ export interface Picked {
   asks: boolean;
 }
 
-/** What every control with the same usual sound is, together. */
-const TOGETHER: Partial<Record<SoundId, string>> = {
-  tap: "button",
-  toggle: "switch",
-  check: "checkbox",
-  select: "choice",
-  tick: "slider",
-  dialog: "dialog",
-  open: "menu",
-  expand: "accordion",
-};
-
 /** The sounds that go well with something, for the short list. */
 const SUITS: Record<string, SoundId[]> = {
   switch: ["toggle", "check", "tap", "select", "tick", "unlock"],
@@ -1000,18 +988,6 @@ export function suiting(
   );
 }
 
-/** What something does when it's pressed, and the sound that goes with it. */
-export const DOES: Partial<Record<SoundId, string>> = {
-  tap: "Just a press",
-  copy: "Copies",
-  success: "Saves",
-  send: "Sends",
-  add: "Adds",
-  delete: "Deletes",
-  undo: "Undoes",
-  like: "Likes",
-  open: "Opens",
-};
 /** What the words on it often mean. */
 const MEANS: [SoundId, RegExp][] = [
   ["copy", /\bcop(y|ied)\b/i],
@@ -1087,7 +1063,7 @@ export function pickedFrom(
     ? () => withAttribute(theirs[0])
     : () => allOf(where);
   const component = where.component;
-  const together = usual && TOGETHER[usual];
+  const together = usual && about[usual]?.control;
   const alike = elements();
   const count = shown(alike).length;
   const name = theirs?.[1].label ?? component ?? cap(word);

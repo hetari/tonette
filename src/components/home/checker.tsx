@@ -5,7 +5,8 @@ import { buttonClass } from "@/components/button";
 import { IconPlay } from "@/components/icons";
 import { check, fixAll, pause, type Problem } from "@/lib/sound/check";
 import type { Sounds } from "@/lib/sound/match";
-import { soundIds, soundNames } from "@/lib/sound/sounds";
+import { soundNames } from "@/lib/sound/about";
+import { soundIds } from "@/lib/sound/sounds";
 import {
   applyFix,
   playAfter,
