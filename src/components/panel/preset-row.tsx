@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { IconChevronDownMedium } from "@/components/icons";
-import { SoundMenu } from "@/components/sound-menu";
+import { SoundMenu } from "@/components/panel/sound-menu";
 import type { Given } from "@/lib/studio/changes";
 import { fetched } from "@/lib/sound/files";
 import type { Sounds } from "@/lib/sound/match";

@@ -1,7 +1,7 @@
-import { OutsideLink as To } from "@/components/outside-link";
+import { OutsideLink as To } from "@/components/page/outside-link";
 import { LinkPreviews } from "@/components/previews/link-previews";
-import { Entry } from "@/components/text";
-import { TextPage } from "@/components/text-page";
+import { Entry } from "@/components/page/text";
+import { TextPage } from "@/components/page/text-page";
 import { pageMetadata } from "@/lib/site/page-metadata";
 import { author, packageName, site } from "@/lib/site/site";
 

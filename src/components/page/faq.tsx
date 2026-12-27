@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { FaqData, type Question } from "@/components/faq-data";
+import { FaqData, type Question } from "@/components/page/faq-data";
 import { IconChevronDownMedium } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import styles from "./faq.module.css";

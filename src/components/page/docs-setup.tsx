@@ -1,7 +1,7 @@
 "use client";
 
 import { CopyButton } from "@/components/copy-button";
-import { command, prompt, SetupFiles } from "@/components/setup-files";
+import { command, prompt, SetupFiles } from "@/components/page/setup-files";
 import { track } from "@/lib/site/track";
 
 const copied = (method: "agent" | "manual", what: string) =>

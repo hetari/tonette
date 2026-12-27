@@ -1,10 +1,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ByHand, ForAgent } from "@/components/docs-setup";
-import { OutsideLink, textLinkClass } from "@/components/outside-link";
-import type { Section } from "@/components/section-nav";
-import { Code, CodeBlock, Entry, New, TextSection } from "@/components/text";
-import { TextPage } from "@/components/text-page";
+import { ByHand, ForAgent } from "@/components/page/docs-setup";
+import { OutsideLink, textLinkClass } from "@/components/page/outside-link";
+import type { Section } from "@/components/page/section-nav";
+import {
+  Code,
+  CodeBlock,
+  Entry,
+  New,
+  TextSection,
+} from "@/components/page/text";
+import { TextPage } from "@/components/page/text-page";
 import { soundTotal } from "@/lib/site/facts";
 import { sets } from "@/lib/library/library";
 import { pageMetadata } from "@/lib/site/page-metadata";

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { PageData } from "@/components/page-data";
-import type { Section } from "@/components/section-nav";
-import { TextPage } from "@/components/text-page";
+import { PageData } from "@/components/page/page-data";
+import type { Section } from "@/components/page/section-nav";
+import { TextPage } from "@/components/page/text-page";
 import type { HowTo } from "@/lib/site/how-to";
 
 const written = new Intl.DateTimeFormat("en-US", {

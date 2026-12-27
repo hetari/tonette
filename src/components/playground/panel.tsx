@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { buttonClass } from "@/components/button";
-import { ChoiceRow } from "@/components/choice-row";
+import { ChoiceRow } from "@/components/panel/choice-row";
 import { Collapse } from "@/components/collapse";
 import {
   IconArrowRotateCounterClockwise,
@@ -18,14 +18,14 @@ import {
   IconPlay,
   IconSettingsSliderHor,
 } from "@/components/icons";
-import { MenuRow } from "@/components/menu-row";
-import { useMorph } from "@/components/morph";
-import { MuteButton } from "@/components/mute-button";
-import { Group } from "@/components/panel-settings";
-import styles from "@/components/panel.module.css";
+import { MenuRow } from "@/components/panel/menu-row";
+import { useMorph } from "@/components/panel/morph";
+import { MuteButton } from "@/components/page/mute-button";
+import { Group } from "@/components/panel/panel-settings";
+import styles from "@/components/panel/panel.module.css";
 import { Segmented } from "@/components/segmented";
-import { SliderRow } from "@/components/slider-row";
-import { Waveform } from "@/components/waveform";
+import { SliderRow } from "@/components/panel/slider-row";
+import { Waveform } from "@/components/panel/waveform";
 import { controls, groups, type Control } from "@/lib/sound/controls";
 import { length, type Sound } from "@/lib/sound/engine";
 import {

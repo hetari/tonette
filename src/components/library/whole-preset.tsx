@@ -10,7 +10,7 @@ import { Shelf } from "@/components/library/shelf";
 import { SoundCard } from "@/components/library/sound-card";
 import { pillClass } from "@/components/library/sound-pills";
 import { Wave } from "@/components/library/wave";
-import { h2Class } from "@/components/wide-page";
+import { h2Class } from "@/components/page/wide-page";
 import { choosePreset } from "@/lib/library/chosen-preset";
 import {
   fileOf,

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { buttonClass } from "@/components/button";
 import { IconCupHot } from "@/components/icons";
-import { Links } from "@/components/links";
+import { Links } from "@/components/page/links";
 import { LinkPreviews } from "@/components/previews/link-previews";
 import {
   author,

@@ -6,7 +6,7 @@ import {
   IconSquareCursor,
 } from "@/components/icons";
 import { Segmented } from "@/components/segmented";
-import { SoundMenu } from "@/components/sound-menu";
+import { SoundMenu } from "@/components/panel/sound-menu";
 import { SwitchTrack } from "@/components/switch";
 import { soundGroups } from "@/lib/site/examples";
 import {

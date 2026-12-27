@@ -1,9 +1,15 @@
 import Link from "next/link";
-import { CodeDemo, FileDemo, LibraryDemo } from "@/components/click-demos";
-import { GuidePage } from "@/components/guide-page";
-import { OutsideLink, textLinkClass } from "@/components/outside-link";
-import { PageSounds } from "@/components/page-sounds";
-import { Code, CodeBlock, Entry, New, TextSection } from "@/components/text";
+import { CodeDemo, FileDemo, LibraryDemo } from "@/components/page/click-demos";
+import { GuidePage } from "@/components/page/guide-page";
+import { OutsideLink, textLinkClass } from "@/components/page/outside-link";
+import { PageSounds } from "@/components/page/page-sounds";
+import {
+  Code,
+  CodeBlock,
+  Entry,
+  New,
+  TextSection,
+} from "@/components/page/text";
 import { howTos } from "@/lib/site/how-to";
 import { pageMetadata } from "@/lib/site/page-metadata";
 import { packageName, site } from "@/lib/site/site";

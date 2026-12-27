@@ -7,7 +7,7 @@ import { IconChevronDownMedium } from "@/components/icons";
 import { down } from "@/lib/sound/sounds";
 import { trigger } from "@/lib/studio/store";
 import { cn } from "@/lib/utils";
-import { ANY } from "../../../toolbar/listen";
+import { ANY } from "../../../../toolbar/listen";
 
 const ACTIONS = ["Rename", "Duplicate", "Archive"];
 

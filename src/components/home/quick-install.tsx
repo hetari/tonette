@@ -8,8 +8,8 @@ import {
   IconCheckmark2Medium,
   IconSquareBehindSquare1,
 } from "@/components/icons";
-import { textLinkClass } from "@/components/outside-link";
-import { command, prompt } from "@/components/setup-files";
+import { textLinkClass } from "@/components/page/outside-link";
+import { command, prompt } from "@/components/page/setup-files";
 import { Swap } from "@/components/swap";
 import { track } from "@/lib/site/track";
 import { useCopy } from "@/lib/use-copy";

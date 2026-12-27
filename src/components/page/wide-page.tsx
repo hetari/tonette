@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { IconChevronLeftMedium } from "@/components/icons";
-import { SiteFooter } from "@/components/site-footer";
+import { SiteFooter } from "@/components/page/site-footer";
 import { site } from "@/lib/site/site";
 import { cn } from "@/lib/utils";
 

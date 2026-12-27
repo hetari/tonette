@@ -6,7 +6,7 @@ import { buttonClass } from "@/components/button";
 import { CommandButton } from "@/components/library/command";
 import { SoundPills } from "@/components/library/sound-pills";
 import { Wave } from "@/components/library/wave";
-import { nameLinkClass } from "@/components/outside-link";
+import { nameLinkClass } from "@/components/page/outside-link";
 import {
   fileOf,
   pageOf,

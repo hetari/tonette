@@ -1,7 +1,13 @@
 import Link from "next/link";
-import { GuidePage } from "@/components/guide-page";
-import { OutsideLink, textLinkClass } from "@/components/outside-link";
-import { Code, CodeBlock, Entry, New, TextSection } from "@/components/text";
+import { GuidePage } from "@/components/page/guide-page";
+import { OutsideLink, textLinkClass } from "@/components/page/outside-link";
+import {
+  Code,
+  CodeBlock,
+  Entry,
+  New,
+  TextSection,
+} from "@/components/page/text";
 import { howTos } from "@/lib/site/how-to";
 import { pageMetadata } from "@/lib/site/page-metadata";
 import { guides, packageName, site } from "@/lib/site/site";

@@ -1,6 +1,6 @@
-import { OutsideLink } from "@/components/outside-link";
-import { Code } from "@/components/text";
-import { TextPage } from "@/components/text-page";
+import { OutsideLink } from "@/components/page/outside-link";
+import { Code } from "@/components/page/text";
+import { TextPage } from "@/components/page/text-page";
 import { releases } from "@/lib/site/changelog";
 import { pageMetadata } from "@/lib/site/page-metadata";
 import { packageName, site } from "@/lib/site/site";

@@ -18,10 +18,10 @@ import { Shelf } from "@/components/library/shelf";
 import { SoundCard } from "@/components/library/sound-card";
 import { pillClass } from "@/components/library/sound-pills";
 import { thingCards } from "@/components/library/thing-cards";
-import { MuteButton } from "@/components/mute-button";
-import { textLinkClass } from "@/components/outside-link";
-import { SoundMenu } from "@/components/sound-menu";
-import { h2Class, topBarClass } from "@/components/wide-page";
+import { MuteButton } from "@/components/page/mute-button";
+import { textLinkClass } from "@/components/page/outside-link";
+import { SoundMenu } from "@/components/panel/sound-menu";
+import { h2Class, topBarClass } from "@/components/page/wide-page";
 import { choosePreset, useChosenPreset } from "@/lib/library/chosen-preset";
 import {
   byKind,

@@ -11,7 +11,7 @@ import {
   IconTrashCan,
 } from "@/components/icons";
 import { Segmented } from "@/components/segmented";
-import { SliderRow } from "@/components/slider-row";
+import { SliderRow } from "@/components/panel/slider-row";
 import { Swap } from "@/components/swap";
 import { SwitchTrack } from "@/components/switch";
 import type { Slider } from "@/lib/sound/controls";

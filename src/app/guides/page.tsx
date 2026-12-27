@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { textLinkClass } from "@/components/outside-link";
-import { PageData } from "@/components/page-data";
-import { TextPage } from "@/components/text-page";
+import { textLinkClass } from "@/components/page/outside-link";
+import { PageData } from "@/components/page/page-data";
+import { TextPage } from "@/components/page/text-page";
 import { howTos } from "@/lib/site/how-to";
 import { pageMetadata } from "@/lib/site/page-metadata";
 import { site } from "@/lib/site/site";

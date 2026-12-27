@@ -10,12 +10,12 @@ import {
 import { createRoot, type Root } from "react-dom/client";
 import { buttonClass } from "@/components/button";
 import { Collapse } from "@/components/collapse";
-import { HistoryKeys } from "@/components/history";
-import { useMorph } from "@/components/morph";
-import { PanelHead } from "@/components/panel-head";
-import { AllSounds, Group, Setting } from "@/components/panel-settings";
+import { HistoryKeys } from "@/components/panel/history";
+import { useMorph } from "@/components/panel/morph";
+import { PanelHead } from "@/components/panel/panel-head";
+import { AllSounds, Group, Setting } from "@/components/panel/panel-settings";
 import { SwitchTrack } from "@/components/switch";
-import shellStyles from "@/components/panel.module.css";
+import shellStyles from "@/components/panel/panel.module.css";
 import { controls, groups, type Control } from "@/lib/sound/controls";
 import {
   hoverFrom,

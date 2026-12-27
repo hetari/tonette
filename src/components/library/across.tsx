@@ -9,9 +9,9 @@ import { CommandButton } from "@/components/library/command";
 import { SoundCard } from "@/components/library/sound-card";
 import { SoundPills } from "@/components/library/sound-pills";
 import { Wave } from "@/components/library/wave";
-import { textLinkClass } from "@/components/outside-link";
+import { textLinkClass } from "@/components/page/outside-link";
 import { Swap } from "@/components/swap";
-import { h2Class, topBarClass } from "@/components/wide-page";
+import { h2Class, topBarClass } from "@/components/page/wide-page";
 import { choosePreset, useChosenPreset } from "@/lib/library/chosen-preset";
 import {
   fileOf,

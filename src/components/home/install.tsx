@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CopyButton } from "@/components/copy-button";
-import { textLinkClass } from "@/components/outside-link";
+import { textLinkClass } from "@/components/page/outside-link";
 import { Segmented } from "@/components/segmented";
-import { command, prompt, SetupFiles } from "@/components/setup-files";
+import { command, prompt, SetupFiles } from "@/components/page/setup-files";
 import { track } from "@/lib/site/track";
 import { cn } from "@/lib/utils";
 

@@ -1,8 +1,8 @@
 "use client";
 
 import type { ComponentType } from "react";
-import { Bag, Carousel, Reorder } from "@/components/examples/moving";
-import { Accordion, Dialog, Menus } from "@/components/examples/opening";
+import { Bag, Carousel, Reorder } from "@/components/home/examples/moving";
+import { Accordion, Dialog, Menus } from "@/components/home/examples/opening";
 import {
   Achievement,
   Failure,
@@ -10,13 +10,13 @@ import {
   Information,
   Success,
   Warning,
-} from "@/components/examples/outcomes";
+} from "@/components/home/examples/outcomes";
 import {
   Calls,
   Connection,
   Messages,
   Notifications,
-} from "@/components/examples/people";
+} from "@/components/home/examples/people";
 import {
   Buttons,
   Camera,
@@ -27,20 +27,20 @@ import {
   Sliders,
   Switches,
   Tabs,
-} from "@/components/examples/pressing";
+} from "@/components/home/examples/pressing";
 import {
   Countdown,
   Recording,
   Refresh,
   Upload,
-} from "@/components/examples/waiting";
+} from "@/components/home/examples/waiting";
 import {
   Checklists,
   Copying,
   Passcode,
   Typing,
   Undo,
-} from "@/components/examples/writing";
+} from "@/components/home/examples/writing";
 import { IconSettingsSliderHor } from "@/components/icons";
 import { exampleGroups, type ExampleId } from "@/lib/site/examples";
 import { soundNames, type SoundId } from "@/lib/sound/sounds";

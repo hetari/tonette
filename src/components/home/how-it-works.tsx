@@ -16,7 +16,7 @@ import {
   IconPlay,
   IconVolumeFull,
 } from "@/components/icons";
-import { Bars, useLevels } from "@/components/waveform";
+import { Bars, useLevels } from "@/components/panel/waveform";
 import { controls, snap, toPosition, toValue } from "@/lib/sound/controls";
 import type { SliderControl } from "@/lib/sound/controls";
 import { length } from "@/lib/sound/engine";

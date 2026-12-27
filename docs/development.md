@@ -77,7 +77,7 @@ Its default has to leave a sound as it is without the setting, and every sound a
 ## Add a sound
 
 1. Add it to `drafts` and `soundNames` in `src/lib/sound/sounds.ts`, and to the table in `package/README.md`.
-2. Give it an example in `src/lib/site/examples.ts`, and build that in `src/components/examples/`.
+2. Give it an example in `src/lib/site/examples.ts`, and build that in `src/components/home/examples/`.
 3. If it plays often, add it to its list in `src/lib/sound/limits.ts`. If it repeats quickly, add it to `QUICK` in `src/lib/sound/match.ts` too.
 4. Run the sound checker on the site. The originals should have nothing to fix.
 5. Run `pnpm test`. The site counts its sounds, and this names each line in the guides where the number is now wrong.
@@ -232,13 +232,13 @@ The stars in the Star button and the downloads beside it, at the top of the home
 - **Stars** come from GitHub, or from shields.io if GitHub says no.
 - **Downloads** are npm's, since the first version. npm adds a day once it's over, so the total moves once a day.
 
-From 1,000 downloads on, the page counts the newest ones in while someone watches (`src/components/downloads.tsx`). It starts at the total before npm's last day, or 3% under it after a very busy one, and takes a step every few seconds until it's there. So the movement isn't downloads happening right then, but the number never says more than npm does. A reload carries on where it was, and people who asked for less motion get the total at once.
+From 1,000 downloads on, the page counts the newest ones in while someone watches (`src/components/home/downloads.tsx`). It starts at the total before npm's last day, or 3% under it after a very busy one, and takes a step every few seconds until it's there. So the movement isn't downloads happening right then, but the number never says more than npm does. A reload carries on where it was, and people who asked for less motion get the total at once.
 
 Without an answer, the page leaves that number out, and the button only says Star.
 
 ## What's counted
 
-The live site has Google Analytics (`src/components/analytics.tsx`). Previews, a copy on your computer and the npm package don't. Google counts visits, moves between pages, scrolling and links to other sites by itself. These are ours, sent with `track()` from `src/lib/site/track.ts`:
+The live site has Google Analytics (`src/components/page/analytics.tsx`). Previews, a copy on your computer and the npm package don't. Google counts visits, moves between pages, scrolling and links to other sites by itself. These are ours, sent with `track()` from `src/lib/site/track.ts`:
 
 | Event                                     | When                                                             | With                                                                                                            |
 | ----------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |

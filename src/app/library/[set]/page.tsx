@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { buttonClass } from "@/components/button";
-import { Faq } from "@/components/faq";
+import { Faq } from "@/components/page/faq";
 import { IconArrowInbox } from "@/components/icons";
 import { Across } from "@/components/library/across";
 import { CommandButton } from "@/components/library/command";
@@ -12,10 +12,10 @@ import { KindLinks } from "@/components/library/kind-links";
 import { PresetCard } from "@/components/library/preset-card";
 import { SoundsData } from "@/components/library/library-data";
 import { WholePreset } from "@/components/library/whole-preset";
-import { MuteButton } from "@/components/mute-button";
-import { OutsideLink, textLinkClass } from "@/components/outside-link";
-import { PageData } from "@/components/page-data";
-import { WidePage, WideSection } from "@/components/wide-page";
+import { MuteButton } from "@/components/page/mute-button";
+import { OutsideLink, textLinkClass } from "@/components/page/outside-link";
+import { PageData } from "@/components/page/page-data";
+import { WidePage, WideSection } from "@/components/page/wide-page";
 import {
   moments,
   packSize,

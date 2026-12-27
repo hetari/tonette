@@ -9,18 +9,18 @@ import {
   useSyncExternalStore,
 } from "react";
 import { buttonClass } from "@/components/button";
-import { HistoryKeys } from "@/components/history";
+import { HistoryKeys } from "@/components/panel/history";
 import { IconArrowInbox, IconSettingsSliderHor } from "@/components/icons";
-import { useMorph } from "@/components/morph";
+import { useMorph } from "@/components/panel/morph";
 import { Collapse } from "@/components/collapse";
-import { MuteButton } from "@/components/mute-button";
-import { PanelHead } from "@/components/panel-head";
+import { MuteButton } from "@/components/page/mute-button";
+import { PanelHead } from "@/components/panel/panel-head";
 import {
   AllSounds,
   groupButtonClass,
   OneSound,
-} from "@/components/panel-settings";
-import { TryNote } from "@/components/try-note";
+} from "@/components/panel/panel-settings";
+import { TryNote } from "@/components/panel/try-note";
 import { downloadWav } from "@/lib/sound/download";
 import { exampleGroups } from "@/lib/site/examples";
 import type { SoundId } from "@/lib/sound/sounds";
@@ -32,9 +32,9 @@ import {
 } from "@/lib/studio/store";
 import { track } from "@/lib/site/track";
 import { cn } from "@/lib/utils";
-import { partOf, setUsual, usualKind } from "../../toolbar/find";
-import { pressed } from "../../toolbar/listen";
-import { usePlaying, useSelection } from "../../toolbar/selection";
+import { partOf, setUsual, usualKind } from "../../../toolbar/find";
+import { pressed } from "../../../toolbar/listen";
+import { usePlaying, useSelection } from "../../../toolbar/selection";
 import styles from "./panel.module.css";
 
 const WIDE = "(min-width: 56rem)";

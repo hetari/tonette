@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Collapse } from "@/components/collapse";
-import { Links } from "@/components/links";
-import { Underlined } from "@/components/pen";
+import { Links } from "@/components/page/links";
+import { Underlined } from "@/components/page/pen";
 import { newPage, pages } from "@/lib/site/site";
 import { cn } from "@/lib/utils";
 

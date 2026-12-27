@@ -1,11 +1,11 @@
 "use client";
 
 import type { ComponentProps, ReactNode } from "react";
-import { ChoiceRow } from "@/components/choice-row";
-import { MenuRow } from "@/components/menu-row";
-import { LinkButton } from "@/components/link-button";
-import { chosenIn, NOT_THERE, PresetRow } from "@/components/preset-row";
-import { SliderRow } from "@/components/slider-row";
+import { ChoiceRow } from "@/components/panel/choice-row";
+import { MenuRow } from "@/components/panel/menu-row";
+import { LinkButton } from "@/components/panel/link-button";
+import { chosenIn, NOT_THERE, PresetRow } from "@/components/panel/preset-row";
+import { SliderRow } from "@/components/panel/slider-row";
 import { groups, shownFor, type Control } from "@/lib/sound/controls";
 import type { Sound } from "@/lib/sound/engine";
 import { mixControls } from "@/lib/sound/set";

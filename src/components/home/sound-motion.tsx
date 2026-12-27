@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { buttonClass } from "@/components/button";
 import { CopyButton } from "@/components/copy-button";
-import { useMoves } from "@/components/moves";
+import { useMoves } from "@/components/home/moves";
 import { designSound, easings, startingDesign } from "@/lib/matching/design";
 import { animate, motion, motionCss } from "@/lib/sound/motion";
 import { setFrom } from "@/lib/sound/set";

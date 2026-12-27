@@ -61,7 +61,7 @@ const eslintConfig = defineConfig([
   never(in3d, icons, play),
   never(["src/components/icons.ts"], three, worlds, play),
   // It hands `play` to the store, and asks if the page is muted first.
-  never(["src/components/page-sounds.tsx"], icons, three, worlds),
+  never(["src/components/page/page-sounds.tsx"], icons, three, worlds),
   {
     files: ["{src,toolbar}/**/*.tsx"],
     rules: {

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FaqData, type Question } from "@/components/faq-data";
-import { OutsideLink, textLinkClass } from "@/components/outside-link";
-import { Code, New, TextSection } from "@/components/text";
-import { TextPage } from "@/components/text-page";
+import { FaqData, type Question } from "@/components/page/faq-data";
+import { OutsideLink, textLinkClass } from "@/components/page/outside-link";
+import { Code, New, TextSection } from "@/components/page/text";
+import { TextPage } from "@/components/page/text-page";
 import { soundTotal } from "@/lib/site/facts";
 import { pageMetadata } from "@/lib/site/page-metadata";
 import { guides, repo, site } from "@/lib/site/site";

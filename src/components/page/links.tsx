@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Circled } from "@/components/pen";
+import { Circled } from "@/components/page/pen";
 import { cn } from "@/lib/utils";
 
 const linkClass =

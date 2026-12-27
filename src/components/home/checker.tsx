@@ -13,7 +13,7 @@ import {
   undo,
   useStudio,
 } from "@/lib/studio/store";
-import { useLater } from "@/components/examples/shared";
+import { useLater } from "@/components/home/examples/shared";
 
 const FEW = 6;
 

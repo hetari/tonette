@@ -2,14 +2,14 @@
 
 import type { ComponentProps, ReactNode, RefObject } from "react";
 import { buttonClass } from "@/components/button";
-import { History } from "@/components/history";
+import { History } from "@/components/panel/history";
 import {
   IconArrowRotateCounterClockwise,
   IconCrossMedium,
   IconPlay,
 } from "@/components/icons";
-import { SoundPicker } from "@/components/sound-picker";
-import { Waveform } from "@/components/waveform";
+import { SoundPicker } from "@/components/panel/sound-picker";
+import { Waveform } from "@/components/panel/waveform";
 import { length } from "@/lib/sound/engine";
 import { same } from "@/lib/studio/saved";
 import { plain } from "@/lib/studio/parts";
