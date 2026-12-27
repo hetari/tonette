@@ -34,7 +34,7 @@ The site is at [localhost:3000](http://localhost:3000). Once it's installed, it 
 | `pnpm build`         | Builds the site for production                 |
 | `pnpm start`         | Serves that build                              |
 | `pnpm typecheck`     | Checks the types                               |
-| `pnpm lint`          | Runs ESLint                                    |
+| `pnpm lint`          | Runs ESLint, with a few rules from `AGENTS.md` |
 | `pnpm format`        | Formats every file with Prettier               |
 | `pnpm format:check`  | Says what isn't formatted, and changes nothing |
 | `pnpm test`          | Runs the tests                                 |
@@ -42,6 +42,8 @@ The site is at [localhost:3000](http://localhost:3000). Once it's installed, it 
 | `pnpm build:library` | Makes the library's sounds, and checks them    |
 
 Before you push, run `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check` and `pnpm build`.
+
+For every pull request and every push to `main`, GitHub runs `test`, `lint`, `format:check` and `build:package` (`.github/workflows/checks.yml`). It leaves out `typecheck` and `build`, as those use the [icons](#icons), and a pull request from a fork has no licence key. So those two are only checked where someone runs them.
 
 ## Icons
 
