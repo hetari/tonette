@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { sets, THINGS, thingSounds } from "@/lib/library";
-import { codeOf } from "@/lib/library-code";
+import { sets, THINGS, thingSounds } from "@/lib/library/library";
+import { codeOf } from "@/lib/library/library-code";
 import { originOf } from "@/lib/origin";
 import { when } from "../../../../../library/when.mjs";
 

@@ -5,7 +5,7 @@ import {
   prompts,
   promptText,
   tools,
-} from "@/lib/library-mcp";
+} from "@/lib/library/library-mcp";
 import {
   VIEW_TYPE,
   VIEW_URI,
@@ -13,7 +13,7 @@ import {
   viewHtml,
   viewMeta,
   VIEWS,
-} from "@/lib/library-view";
+} from "@/lib/library/library-view";
 import { originOf } from "@/lib/origin";
 import { site } from "@/lib/site";
 

@@ -16,10 +16,10 @@ import {
   soundCount,
   things,
   THINGS,
-} from "@/lib/library";
+} from "@/lib/library/library";
 import { links, morePages, packageName, pages, site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
-import { soundKinds } from "@/lib/sound-kinds";
+import { soundKinds } from "@/lib/library/sound-kinds";
 
 export const dynamic = "force-static";
 

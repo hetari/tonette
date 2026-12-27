@@ -5,7 +5,7 @@
 /** The panel's own presets, which are in there without any files. */
 const OWN = "panel";
 
-/** What goes in src/lib/library-list.json. */
+/** What goes in src/lib/library/library-list.json. */
 export const listFrom = ({ kinds, moments, sets }) => ({
   sounds: moments.map(({ id }) => id),
   kinds: kinds

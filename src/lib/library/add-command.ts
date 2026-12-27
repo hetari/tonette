@@ -1,5 +1,5 @@
 import type { SetId } from "./library";
-import { packageName } from "./site";
+import { packageName } from "../site";
 
 /**
  * What puts a preset in an app. With `@latest`, or npx would take the version

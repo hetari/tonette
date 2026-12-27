@@ -38,7 +38,7 @@ const it = await import(
 const library = JSON.parse(
   await (
     await import("node:fs/promises")
-  ).readFile("src/lib/library.json", "utf8"),
+  ).readFile("src/lib/library/library.json", "utf8"),
 );
 const { takes: upright } = {
   takes: Object.fromEntries(

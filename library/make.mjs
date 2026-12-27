@@ -1,6 +1,6 @@
 // Makes every sound: `node library/make.mjs`, or some sets or moments with
 // their names after it. Writes an MP3 of each to public/library, and what the
-// page and the MCP link say about them to src/lib/library.json, with the list for
+// page and the MCP link say about them to src/lib/library/library.json, with the list for
 // the panel in library-list.json. The WAVs they're made from stay in library/out, to listen to. Needs ffmpeg for the MP3s.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -157,9 +157,9 @@ async function makeSets(only) {
       ),
     })),
   };
-  writeFileSync("src/lib/library.json", JSON.stringify(library) + "\n");
+  writeFileSync("src/lib/library/library.json", JSON.stringify(library) + "\n");
   writeFileSync(
-    "src/lib/library-list.json",
+    "src/lib/library/library-list.json",
     JSON.stringify(listFrom(library)) + "\n",
   );
   console.log(`${jobs.length} sounds made`);

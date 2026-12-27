@@ -5,8 +5,15 @@ import { IconArrowInbox } from "@/components/icons";
 import { Agents } from "@/components/library/agents";
 import { CommandButton } from "@/components/library/command";
 import { Menu, rowClass } from "@/components/library/menu";
-import { useChosenPreset } from "@/lib/chosen-preset";
-import { ALL, packOf, packSize, sets, THINGS, type SetId } from "@/lib/library";
+import { useChosenPreset } from "@/lib/library/chosen-preset";
+import {
+  ALL,
+  packOf,
+  packSize,
+  sets,
+  THINGS,
+  type SetId,
+} from "@/lib/library/library";
 import { track } from "@/lib/track";
 
 // The ways to get the sounds: an agent that adds them, a command, or a zip. Each

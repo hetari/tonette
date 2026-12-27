@@ -6,7 +6,7 @@ import type { Section } from "@/components/section-nav";
 import { Code, CodeBlock, Entry, New, TextSection } from "@/components/text";
 import { TextPage } from "@/components/text-page";
 import { soundTotal } from "@/lib/facts";
-import { sets } from "@/lib/library";
+import { sets } from "@/lib/library/library";
 import { pageMetadata } from "@/lib/page-metadata";
 import { guides, site } from "@/lib/site";
 

@@ -1,5 +1,5 @@
 import { description, soundTotal } from "@/lib/facts";
-import { sets } from "@/lib/library";
+import { sets } from "@/lib/library/library";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 

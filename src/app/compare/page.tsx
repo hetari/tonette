@@ -10,7 +10,7 @@ import { Code } from "@/components/text";
 import { WidePage, WideSection } from "@/components/wide-page";
 import { checked, packages, sites, versus } from "@/lib/compare";
 import { soundTotal } from "@/lib/facts";
-import { moments, sets } from "@/lib/library";
+import { moments, sets } from "@/lib/library/library";
 import { pageMetadata } from "@/lib/page-metadata";
 import { packageName, repo, site } from "@/lib/site";
 

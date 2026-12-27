@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { wake } from "./engine";
+import { wake } from "../engine";
 
 /** Starts the audio as a press begins, as the first sound takes a while. */
 export function useWake() {

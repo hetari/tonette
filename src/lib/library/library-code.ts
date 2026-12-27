@@ -1,4 +1,4 @@
-import { codeFor } from "../../library/guide.mjs";
+import { codeFor } from "../../../library/guide.mjs";
 import { sets, THINGS, thingSounds, type Made } from "./library";
 import code from "./library-code.json";
 

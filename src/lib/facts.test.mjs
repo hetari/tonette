@@ -10,7 +10,7 @@ const { outputFiles } = await build({
       export { controls } from "@/lib/controls";
       export { exampleGroups } from "@/lib/examples";
       export { soundTotal } from "@/lib/facts";
-      export { moments, sets, things } from "@/lib/library";
+      export { moments, sets, things } from "@/lib/library/library";
       export { examples } from "@/lib/playground";
     `,
     resolveDir: "src/lib",

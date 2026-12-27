@@ -22,7 +22,7 @@ import { MuteButton } from "@/components/mute-button";
 import { textLinkClass } from "@/components/outside-link";
 import { SoundMenu } from "@/components/sound-menu";
 import { h2Class, topBarClass } from "@/components/wide-page";
-import { choosePreset, useChosenPreset } from "@/lib/chosen-preset";
+import { choosePreset, useChosenPreset } from "@/lib/library/chosen-preset";
 import {
   byKind,
   fileOf,
@@ -31,12 +31,16 @@ import {
   things,
   THINGS,
   thingSounds,
-} from "@/lib/library";
-import { playFile, prepareChoosing, prepareSome } from "@/lib/library-player";
+} from "@/lib/library/library";
+import {
+  playFile,
+  prepareChoosing,
+  prepareSome,
+} from "@/lib/library/library-player";
 import { playAlone } from "@/lib/play-files";
 import { track } from "@/lib/track";
-import { useInTurn } from "@/lib/use-in-turn";
-import { useWake } from "@/lib/use-wake";
+import { useInTurn } from "@/lib/library/use-in-turn";
+import { useWake } from "@/lib/library/use-wake";
 import { cn } from "@/lib/utils";
 
 const GROUPS = byKind.map(({ name, sets }) => ({
@@ -59,8 +63,8 @@ const USUAL = ["Button click", "Saved", "File deleted", "New message"];
 /** Three rows of what fits best. After that it's a guess. */
 const MOST = 9;
 
-type Engine = typeof import("@/lib/library-search");
-const loadEngine = () => import("@/lib/library-search");
+type Engine = typeof import("@/lib/library/library-search");
+const loadEngine = () => import("@/lib/library/library-search");
 
 /** The search, the presets, and everything they have a sound for. */
 export function Library({

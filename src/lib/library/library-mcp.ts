@@ -5,8 +5,8 @@ import {
   onlyFiles,
   packageRules,
   rules,
-} from "../../library/guide.mjs";
-import { when } from "../../library/when.mjs";
+} from "../../../library/guide.mjs";
+import { when } from "../../../library/when.mjs";
 import { addCommand } from "./add-command";
 import {
   byKind,

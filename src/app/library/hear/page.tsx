@@ -4,7 +4,7 @@ import { Hear } from "@/components/library/hear";
 import { MuteButton } from "@/components/mute-button";
 import { textLinkClass } from "@/components/outside-link";
 import { WidePage } from "@/components/wide-page";
-import { moments, sets } from "@/lib/library";
+import { moments, sets } from "@/lib/library/library";
 
 // Where an agent in a terminal sends someone to listen to what it suggests, as
 // in /library/hear?presets=upright,paper&sounds=click,success. It has nothing

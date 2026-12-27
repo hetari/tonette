@@ -6,7 +6,7 @@ import {
   sets,
   type LibrarySet,
   type MomentId,
-} from "@/lib/library";
+} from "@/lib/library/library";
 import { siteUrl } from "@/lib/site-url";
 
 const at = (path: string) => new URL(path, siteUrl).href;

@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { checked } from "@/lib/compare";
 import { howTos } from "@/lib/how-to";
-import { pageOf, sets } from "@/lib/library";
+import { pageOf, sets } from "@/lib/library/library";
 import { morePages, pages } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
-import { soundKinds } from "@/lib/sound-kinds";
+import { soundKinds } from "@/lib/library/sound-kinds";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

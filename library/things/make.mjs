@@ -1,7 +1,7 @@
 // Makes the sounds of real things: `node library/things/make.mjs`, or with
 // names after it for only those. Writes an MP3 of each take to
 // public/library/things, a WAV to library/out/things, to listen to, and what the
-// page says about them to src/lib/things.json. Needs ffmpeg for the MP3s.
+// page says about them to src/lib/library/things.json. Needs ffmpeg for the MP3s.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
@@ -15,7 +15,7 @@ import { sounds } from "./sounds.mjs";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const mp3s = `${root}public/library/things`;
 const wavs = `${root}library/out/things`;
-const list = `${root}src/lib/things.json`;
+const list = `${root}src/lib/library/things.json`;
 
 /** As the presets have it: `drawer-open`, `drawer-open-2` and so on. */
 const nameOf = (id, i) => (i ? `${id}-${i + 1}` : id);

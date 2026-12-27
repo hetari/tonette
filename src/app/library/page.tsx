@@ -11,13 +11,13 @@ import { OutsideLink, textLinkClass } from "@/components/outside-link";
 import { PageData } from "@/components/page-data";
 import { Code } from "@/components/text";
 import { WidePage, WideSection } from "@/components/wide-page";
-import { addCommand } from "@/lib/add-command";
-import { moments, sets, soundCount, things } from "@/lib/library";
-import { suggestFor } from "@/lib/library-search";
+import { addCommand } from "@/lib/library/add-command";
+import { moments, sets, soundCount, things } from "@/lib/library/library";
+import { suggestFor } from "@/lib/library/library-search";
 import { pageMetadata } from "@/lib/page-metadata";
 import { guides, site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
-import { kindOfSound } from "@/lib/sound-kinds";
+import { kindOfSound } from "@/lib/library/sound-kinds";
 
 const count = soundCount.toLocaleString("en");
 

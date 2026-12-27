@@ -21,7 +21,7 @@ import { Entry } from "@/components/text";
 import { groups } from "@/lib/controls";
 import { downloads, stars } from "@/lib/counts";
 import { exampleGroups } from "@/lib/examples";
-import { sets } from "@/lib/library";
+import { sets } from "@/lib/library/library";
 import { mixControls } from "@/lib/set";
 
 /** What the contents menu lists. */

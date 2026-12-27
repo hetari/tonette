@@ -1,4 +1,4 @@
-import type { MomentId } from "@/lib/library";
+import type { MomentId } from "@/lib/library/library";
 
 export interface DemoProps {
   /**

@@ -2,26 +2,26 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { build } from "esbuild";
-import { codeNow } from "../../library/code/build.mjs";
+import { codeNow } from "../../../library/code/build.mjs";
 import {
   automatic,
   codeFor,
   packageRules,
   rules,
-} from "../../library/guide.mjs";
-import { listFrom } from "../../library/list.mjs";
-import { when } from "../../library/when.mjs";
+} from "../../../library/guide.mjs";
+import { listFrom } from "../../../library/list.mjs";
+import { when } from "../../../library/when.mjs";
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-const { apps, feels, moments, sets } = read("src/lib/library.json");
-const things = read("src/lib/things.json").sounds;
+const { apps, feels, moments, sets } = read("src/lib/library/library.json");
+const things = read("src/lib/library/things.json").sounds;
 const names = [...moments, ...things].map(({ id }) => id);
 
 /** The site's own files, which Node can't read by themselves. */
 const { outputFiles } = await build({
   stdin: {
-    contents: `export * from "./library-ideas"; export * from "./library-suggest"; export { callTool } from "./library-mcp"; export * from "./library-search"; export * from "./library-words"; export { stem } from "./library-stem"; export * from "./preset-stories"; export * from "./sound-kinds"; export { originOf } from "./origin";`,
-    resolveDir: "src/lib",
+    contents: `export * from "./library-ideas"; export * from "./library-suggest"; export { callTool } from "./library-mcp"; export * from "./library-search"; export * from "./library-words"; export { stem } from "./library-stem"; export * from "./preset-stories"; export * from "./sound-kinds"; export { originOf } from "../origin";`,
+    resolveDir: "src/lib/library",
     loader: "ts",
   },
   bundle: true,
@@ -50,15 +50,15 @@ const {
 
 test("the code that comes with the files is up to date", async () => {
   assert.deepEqual(
-    read("src/lib/library-code.json"),
+    read("src/lib/library/library-code.json"),
     await codeNow(),
     "run node library/code/build.mjs",
   );
 });
 
 test("the panel lists every preset that isn’t its own", () => {
-  const list = listFrom(read("src/lib/library.json"));
-  assert.deepEqual(read("src/lib/library-list.json"), list);
+  const list = listFrom(read("src/lib/library/library.json"));
+  assert.deepEqual(read("src/lib/library/library-list.json"), list);
   const listed = list.kinds.flatMap(({ sets }) => sets);
   assert.equal(
     listed.length,
@@ -262,7 +262,7 @@ test("what's said about using them only names sounds that are there", () => {
   ))
     assert.ok(id === "none" || some.includes(id), id);
   for (const id of automatic) assert.ok(when[id], id);
-  const { js, types } = codeFor(read("src/lib/library-code.json"), {
+  const { js, types } = codeFor(read("src/lib/library/library-code.json"), {
     name: "Paper",
     takes: { click: 1, "toggle-on": 3 },
     from: "https://example.com/library",

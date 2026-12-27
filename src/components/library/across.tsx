@@ -12,7 +12,7 @@ import { Wave } from "@/components/library/wave";
 import { textLinkClass } from "@/components/outside-link";
 import { Swap } from "@/components/swap";
 import { h2Class, topBarClass } from "@/components/wide-page";
-import { choosePreset, useChosenPreset } from "@/lib/chosen-preset";
+import { choosePreset, useChosenPreset } from "@/lib/library/chosen-preset";
 import {
   fileOf,
   moments,
@@ -23,13 +23,13 @@ import {
   thingSounds,
   type LibrarySet,
   type MomentId,
-} from "@/lib/library";
-import { prepareSome } from "@/lib/library-player";
+} from "@/lib/library/library";
+import { prepareSome } from "@/lib/library/library-player";
 import { PATIENT, playAlone } from "@/lib/play-files";
 import { track } from "@/lib/track";
-import { useInTurn } from "@/lib/use-in-turn";
-import { useTakes } from "@/lib/use-takes";
-import { useWake } from "@/lib/use-wake";
+import { useInTurn } from "@/lib/library/use-in-turn";
+import { useTakes } from "@/lib/library/use-takes";
+import { useWake } from "@/lib/library/use-wake";
 import { cn } from "@/lib/utils";
 import { whenNear } from "@/lib/when-near";
 

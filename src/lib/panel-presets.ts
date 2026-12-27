@@ -1,7 +1,7 @@
 import { complete, type FilePreset, type Given } from "./changes";
 import { isFile } from "./engine";
 import { askAbout, withPreset } from "./files";
-import listed from "./library-list.json";
+import listed from "./library/library-list.json";
 import type { Sounds } from "./match";
 import type { Part, Parts } from "./parts";
 import { originals, soundIds } from "./sounds";

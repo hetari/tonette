@@ -22,12 +22,12 @@ import {
   pageOf,
   sets,
   type LibrarySet,
-} from "@/lib/library";
-import { near } from "@/lib/library-suggest";
+} from "@/lib/library/library";
+import { near } from "@/lib/library/library-suggest";
 import { pageMetadata } from "@/lib/page-metadata";
-import { stories } from "@/lib/preset-stories";
+import { stories } from "@/lib/library/preset-stories";
 import { guides, site } from "@/lib/site";
-import { soundKinds, type SoundKind } from "@/lib/sound-kinds";
+import { soundKinds, type SoundKind } from "@/lib/library/sound-kinds";
 
 // A page for each preset, and one for each kind of sound that people search
 // for. Everything on them is in the library too: these are the way in for
