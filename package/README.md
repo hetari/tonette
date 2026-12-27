@@ -253,7 +253,7 @@ import { preset } from "./sound-preset";
 <Sounds preset={preset} />;
 ```
 
-Without React that's `start({ preset })`. It says which files it changed. In Next.js, and in React and Vue apps with Vite, it does all of it. Elsewhere, or where it can't be sure, it says which lines to add.
+In a `.vue` file that's `<Sounds :preset="preset" />`, and with neither it's `start({ preset })`. It says which files it changed. In Next.js, and in React and Vue apps with Vite, it does all of it. In Nuxt it adds the module, and the preset once `<Sounds />` is in your `app.vue`. Elsewhere, or where it can't be sure, it says which lines to add.
 
 - **The names** are in `sound-preset.ts`, with what each is for. They go in `data-sound`, `data-plays` and `play()`. The names on this page work too: `tap` plays the preset's `click`.
 - **Only some of them** is `--only click,success`. Run it again with others to have those as well.

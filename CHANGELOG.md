@@ -6,18 +6,20 @@ What's new in the `tonette` package on npm. Before 1.0, a new middle number can 
 
 ## 0.1.7
 
-Vue and Nuxt have all that React and Next.js have. None of it changes the sounds you have.
+Vue and Nuxt have all that React and Next.js have. None of it changes the sounds you have. Thanks to [hetari](https://github.com/maybepratikk/tonette/pull/15), who built it.
 
 ### Added
 
 - `tonette/vue`, with `<Sounds />` and `<SoundSettings />` as Vue components. `useMuted` and `useVolume` give a ref that works with `v-model`. `start()` from `tonette/vanilla` still works in Vue.
 - `tonette/nuxt`, a module for **Update** and **Save** in Nuxt. It's one line in `nuxt.config.ts`, and does nothing in production.
+- `npx tonette add` and **Save** put a preset of the library on `<Sounds />` in a `.vue` file: `:preset="preset"`. In Nuxt the command adds the module to your config, and says what goes in `app.vue` if `<Sounds />` isn't there yet.
 - **Save** writes in the templates of `.vue` files: `:changes` and `hover` on `<Sounds>`, and a `data-sound` on the elements and components you picked. What it isn't certain about it leaves to Copy prompt, as in React.
 
 ### Improved
 
 - **Select** knows the line of an element in Vue, and not only its file. It takes the helper in your Vite or Nuxt config.
 - **Missing sounds** also finds things in Vue that have several click handlers.
+- After adding a preset, the command names the import that fits your app, like `tonette/vue`.
 
 ## 0.1.6 - 2026-12-26
 

@@ -33,12 +33,6 @@ Install tonette, set it up in my app and give each moment its own sound, as its 
 
 The package's README has what an agent needs to know. It also gives [moments in your app](../package/README.md#where-each-sound-goes) their own sound, like a finished save or a failed one, so look through what it changed.
 
-There's also a [skill](../skills/tonette/SKILL.md), for agents that take them. It knows the setup for React, Next.js, Vue, Nuxt, Svelte and others, so your agent also thinks of Tonette when you only ask for sounds:
-
-```bash
-npx skills add maybepratikk/tonette
-```
-
 ### By hand
 
 Install the package with one of these:
@@ -105,7 +99,7 @@ export default function App() {
 
 ### Vue and Nuxt
 
-These need version 0.1.6 or later. Import from `tonette/vue`, as `tonette` itself is for React:
+These need version 0.1.7 or later, which isn't on npm yet. Import from `tonette/vue`, as `tonette` itself is for React:
 
 ```vue
 <script setup lang="ts">

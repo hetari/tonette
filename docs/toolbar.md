@@ -227,7 +227,7 @@ What you change in the panel stays in your browser until it's in your code. Pres
 
 It changes nothing else in your files, and it never guesses. It leaves out what it can't be certain about, like one item of a list, a sound for when something has worked, or `changes` that your code works out. The panel then says how many are left, and **Copy prompt** has just those. In Svelte that's every element you picked, with the file it's in. In Next.js with webpack it's those in client components.
 
-In a `.vue` file it writes in the template, from version 0.1.6. There it also leaves out:
+In a `.vue` file it writes in the template, from version 0.1.7. There it also leaves out:
 
 - An element with a bound `:data-sound`, or with a whole object on it, like `v-bind="rest"`.
 - **Just this one**, for one item of a `v-for` or an element whose words come from your code.
@@ -338,7 +338,7 @@ It uses the package manager your project has: npm, pnpm, Yarn or Bun. It only ru
 
 Without the helper, **Update** copies the command. Paste it in your project's terminal, then restart your dev server. It's for npm. With another package manager it's `pnpm add tonette@latest`, `yarn add tonette@latest` or `bun add tonette@latest`.
 
-It asks npm when you open your app, come back to it or open the panel, on localhost only. Before 0.1.5 it asked once a day, so an older version can tell you up to a day late. The people who use your app never see it. The notice needs version 0.1.2 or later, and the helper 0.1.4, or 0.1.6 in Nuxt.
+It asks npm when you open your app, come back to it or open the panel, on localhost only. Before 0.1.5 it asked once a day, so an older version can tell you up to a day late. The people who use your app never see it. The notice needs version 0.1.2 or later, and the helper 0.1.4, or 0.1.7 in Nuxt.
 
 ## In production
 

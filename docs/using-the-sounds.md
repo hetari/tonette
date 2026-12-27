@@ -13,7 +13,7 @@ For what `<Sounds />` can't do by itself: playing from your code, moving things 
 - [As a sound file](#as-a-sound-file)
 - [Good to know](#good-to-know)
 
-In Vue and Nuxt, import all of this from `tonette/vue`.
+In Vue and Nuxt, import all of this from `tonette/vue`, from version 0.1.7.
 
 ## Play a sound
 
@@ -116,7 +116,7 @@ import { preset } from "./sound-preset";
 <Sounds preset={preset} />;
 ```
 
-It knows Next.js, React Router and Vite, and says which files it changed. It puts [the helper](toolbar.md#update-it) in your config too, for **Save** and **Update** in the panel. Where it can't be certain, it leaves your code alone and says which lines to add. Without React, that's `start({ preset })`.
+It knows Next.js, React Router and Vite, and says which files it changed. It puts [the helper](toolbar.md#update-it) in your config too, for **Save** and **Update** in the panel. Where it can't be certain, it leaves your code alone and says which lines to add. Without React, that's `start({ preset })`. In Vue and Nuxt, from version 0.1.7, it's `<Sounds :preset="preset" />`, and the command puts it there if `<Sounds />` is in a `.vue` file already.
 
 | To                                  | Add this                              |
 | ----------------------------------- | ------------------------------------- |

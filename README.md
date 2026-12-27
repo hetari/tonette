@@ -36,7 +36,7 @@ Buttons tap, switches click lower as they turn off, menus slide open. Tonette gi
 
 ## Quick start
 
-This is for React 18 or newer. [Vue and Nuxt](docs/getting-started.md#vue-and-nuxt) have the same from version 0.1.6, and Svelte and plain pages take [one line of their own](docs/using-the-sounds.md#without-react).
+This is for React 18 or newer. [Vue and Nuxt](docs/getting-started.md#vue-and-nuxt) have the same from version 0.1.7, which isn't on npm yet. Svelte and plain pages take [one line of their own](docs/using-the-sounds.md#without-react).
 
 ```bash
 npm install tonette
@@ -67,7 +67,7 @@ export default defineConfig({ plugins: [react(), tonette()] });
 ```
 
 ```ts
-// nuxt.config.ts, from version 0.1.6
+// nuxt.config.ts, from version 0.1.7
 export default defineNuxtConfig({ modules: ["tonette/nuxt"] });
 ```
 
@@ -84,7 +84,7 @@ On localhost, open the button at the bottom right to change a sound: pick a pres
 | Play what can't be seen from outside | `play("success")`                                                                 |
 | Give one element another sound       | `<button data-sound="delete">`                                                    |
 | Keep an element silent               | `<button data-sound="none">`                                                      |
-| Use it in Vue or Nuxt                | `import { Sounds } from "tonette/vue"`                                            |
+| Use it in Vue or Nuxt, from 0.1.7    | `import { Sounds } from "tonette/vue"`                                            |
 | Use it without React or Vue          | `import { start } from "tonette/vanilla"`, then `start()`                         |
 | Save a sound as a WAV file           | On the [website](https://tonette.maybepratik.com), open a sound and press **WAV** |
 
@@ -120,6 +120,10 @@ Not a web app? Every preset is also a folder of MP3s to download, free for any p
 - **It's early.** See [what has been tested](#project-status).
 
 ## What's new
+
+**0.1.7 · Not on npm yet**
+
+- **Vue and Nuxt, all of it.** `<Sounds />` and `<SoundSettings />` are [Vue components](docs/getting-started.md#vue-and-nuxt), Select knows the very line in your `.vue` file, and **Save** writes in its template. Nuxt has a module for it. Thanks to [hetari](https://github.com/maybepratikk/tonette/pull/15), who built it.
 
 **0.1.6 · 26 December 2026**
 
@@ -339,7 +343,7 @@ Tonette is new. Here's what has been tested so far:
 | Chrome, Safari and Firefox                          | ✅ Tested |
 | Real phones                                         | ✅ Tested |
 
-This is for 0.1.6, which isn't on npm yet:
+This is for 0.1.7, which isn't on npm yet:
 
 | Setup                                          | Status    |
 | ---------------------------------------------- | --------- |
